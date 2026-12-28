@@ -4,7 +4,7 @@ Learn. Practice. Listen. Revise. Succeed.
 
 Android app (Kotlin, Jetpack Compose, Material 3, MVVM, Hilt) for government exam preparation on an NCERT foundation.
 
-**Current state:** Phase 1 (foundation) source is written but **has never been built or run**. See `PROJECT_STATUS.md`. There is no APK yet; use one of the routes below to create it.
+**Current state:** Phase 1 (foundation) is verified: CI passed and the APK ran on a phone. Phase 2 (all screens, language and theme switching) is written but **not yet built or tested**. See `PROJECT_STATUS.md`.
 
 | Item | Value |
 |---|---|
@@ -14,18 +14,8 @@ Android app (Kotlin, Jetpack Compose, Material 3, MVVM, Hilt) for government exa
 
 ## Route A: GitHub Actions (nothing to install)
 
-1. Create a **private** GitHub repository.
-2. From this folder:
-   ```bash
-   git init
-   git add .
-   git update-index --chmod=+x gradlew
-   git commit -m "Phase 1 foundation"
-   git branch -M main
-   git remote add origin https://github.com/<your-account>/<your-repo>.git
-   git push -u origin main
-   ```
-   Upload with git rather than the web page: drag-and-drop can skip the hidden `.github` folder.
+1. Use a **private** GitHub repository.
+2. Commit your changes and push the branch with git (drag-and-drop upload can skip the hidden `.github` folder).
 3. Open the repository's **Actions** tab and the **Android CI** run.
 4. Wait for all jobs to pass, then download the `ncert-pathshala-ai-debug-apk` artifact from the run page and unzip it to get `app-debug.apk`.
 5. The tester APK is published only when the build, unit tests, lint and all emulator jobs pass. The `unverified-debug-apk` artifact is for developers only.
@@ -67,9 +57,9 @@ If a step fails, keep the log: it is the first real build feedback for this proj
 
 A debug APK is for testing only. Each build machine (including each CI run) may sign with a different debug key, so uninstall the old version if Android refuses an update.
 
-## See the app in Tamil
+## Language and theme
 
-Set the phone language to Tamil, or on Android 13+ use **Settings > Apps > NCERT Pathshala AI > Language**. An in-app language switch is Phase 2 work.
+Open **Settings** from Home or Profile to choose System default, English or Tamil, and System, Light or Dark.
 
 ## Structure
 
@@ -79,6 +69,6 @@ app/src/main/java/com/ncertpathshala/ai/
   data/      repository implementations
   di/        Hilt modules
   domain/    models and repository interfaces
-  feature/   home, learning, audio, practice, profile
+  feature/   one package per screen group (onboarding, auth, home, ... profile)
 ```
 Packages for database, network and other features are added by the phase that first needs them.

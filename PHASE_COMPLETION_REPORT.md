@@ -1,27 +1,32 @@
-# Phase 1 completion report
+# Phase completion reports
 
-**Result: BLOCKED. Phase 1 is not complete until it is built and verified.**
+## Phase 1: VERIFIED
+CI run #1 (commit 2ce00dd, branch phase1) succeeded: build, unit tests, lint, instrumented tests on API 24, 34 and 36. Installed on a real phone; Home and Learn worked. Listen, Practice and Profile, Back, Tamil, dark mode and large font have not been reported for the phone.
 
-## Implemented, not verified
-1. Gradle Kotlin DSL project with version catalog and wrapper.
-2. `MainActivity`, Hilt `Application` class.
-3. Material 3 theme, light and dark, following the system setting.
-4. Splash screen (AndroidX SplashScreen).
-5. Navigation Compose with bottom bar: Home, Learn, Listen, Practice, Profile.
-6. Dashboard foundation: ViewModel, StateFlow, repository bound by Hilt.
-7. Placeholder screens that state which later phase delivers the feature.
-8. English and draft Tamil strings; per-app language list for Android 13+.
-9. Original adaptive launcher icon.
-10. Unit tests, instrumented tests and a GitHub Actions workflow.
+## Phase 2: implemented, not verified
+1. The 24 screens of brief section 6 (the splash screen is the AndroidX system splash).
+2. Bottom navigation, with each tab keeping its own screens.
+3. In-app language (system, English, Tamil) through AppCompat per-app locales.
+4. In-app theme (system, light, dark), stored with DataStore.
+5. Reusable Material 3 components, including loading, empty and error states.
+6. Dashboard with all sections in the brief.
+7. "Coming soon" wording; no development phase numbers in the app.
 
-## Verification gate
+### What is real and what is not
+| Area | Behaviour now |
+|---|---|
+| Onboarding, language, theme, name, class, daily target, bookmarks, last subject, playback speed | Work and are stored on the device |
+| Login, registration, password reset | Input is validated; nothing is sent or saved |
+| Chapters | Coming soon, with a labelled sample path |
+| Topics, lesson, questions, quiz, test, result | Labelled sample data, not NCERT content; scores are not saved |
+| Audio and player | Coming soon; transport buttons are disabled |
+| AI assistant | No service connected; the question is not sent |
+| Previous-year questions | None shown until verified ones exist |
+| Analytics, downloads | Empty states; no invented figures |
+
 | Requirement | Status |
 |---|---|
-| Gradle sync succeeds | BLOCKED |
-| Debug build succeeds | BLOCKED |
-| Application launches | BLOCKED |
-| No critical startup errors | BLOCKED |
-| Basic navigation works | BLOCKED |
-
-## Not implemented (later phases)
-Phases 2 to 10 have not been started.
+| All screens compile | NOT RUN |
+| Navigation, language and theme switching | NOT RUN |
+| No major UI crashes | NOT RUN |
+| Compose UI tests | Written, NOT RUN |

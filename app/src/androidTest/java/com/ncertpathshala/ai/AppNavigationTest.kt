@@ -9,6 +9,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.ncertpathshala.ai.core.navigation.TopLevelDestination
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -18,6 +19,9 @@ import org.junit.runner.RunWith
 class AppNavigationTest {
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
+
+    @Before
+    fun setUp() = compose.startOnHome()
 
     @Test
     fun appLaunchesOnHome() {
@@ -52,5 +56,78 @@ class AppNavigationTest {
         Espresso.pressBack()
 
         compose.onNodeWithTag("screen_home").assertIsDisplayed()
+    }
+
+    @Test
+    fun homeTabReturnsToDashboardFromANestedScreen() {
+        compose.scrollAndClick("home_pyq")
+        compose.onNodeWithTag("screen_pyq").assertIsDisplayed()
+
+        compose.onNodeWithTag("nav_home").performClick()
+
+        compose.onNodeWithTag("screen_home").assertIsDisplayed()
+    }
+
+    @Test
+    fun eachTabKeepsItsOwnScreens() {
+        compose.onNodeWithTag("nav_learn").performClick()
+        compose.scrollAndClick("class_8")
+        compose.onNodeWithTag("nav_listen").performClick()
+
+        compose.onNodeWithTag("nav_learn").performClick()
+
+        compose.onNodeWithTag("screen_subjects").assertIsDisplayed()
+        // Choosing the current tab again goes back to its first screen.
+        compose.onNodeWithTag("nav_learn").performClick()
+        compose.onNodeWithTag("screen_learn").assertIsDisplayed()
+    }
+
+    @Test
+    fun audioButtonOnDownloadsReturnsToListen() {
+        compose.onNodeWithTag("nav_listen").performClick()
+        compose.scrollAndClick("listen_downloads")
+        compose.onNodeWithTag("screen_downloads").assertIsDisplayed()
+
+        compose.scrollAndClick("downloads_listen")
+
+        compose.onNodeWithTag("screen_listen").assertIsDisplayed()
+    }
+
+    @Test
+    fun learnPathReachesSampleContentAndQuestions() {
+        compose.onNodeWithTag("nav_learn").performClick()
+        compose.scrollAndClick("class_8")
+        compose.scrollAndClick("subject_PHYSICS")
+        compose.onNodeWithTag("screen_chapters").assertIsDisplayed()
+        compose.scrollAndClick("chapters_sample")
+        compose.scrollAndClick("sample_topic_1")
+        compose.onNodeWithTag("sample_notice").assertExists()
+        compose.scrollAndClick("content_qa")
+        compose.onNodeWithTag("screen_qa").assertIsDisplayed()
+    }
+
+    @Test
+    fun sampleTestCanBeSubmitted() {
+        compose.onNodeWithTag("nav_practice").performClick()
+        compose.scrollAndClick("practice_mock")
+        compose.scrollAndClick("mock_start")
+        compose.scrollAndClick("option_0")
+        compose.scrollAndClick("mock_submit")
+
+        compose.onNodeWithTag("screen_result").assertIsDisplayed()
+    }
+
+    @Test
+    fun profileLinksOpenAccountScreens() {
+        compose.onNodeWithTag("nav_profile").performClick()
+        compose.scrollAndClick("profile_login")
+        compose.onNodeWithTag("screen_login").assertIsDisplayed()
+        compose.scrollAndClick("auth_register")
+        compose.onNodeWithTag("screen_register").assertIsDisplayed()
+
+        Espresso.pressBack()
+
+        compose.scrollAndClick("auth_forgot")
+        compose.onNodeWithTag("screen_forgot_password").assertIsDisplayed()
     }
 }

@@ -3,27 +3,84 @@
 <resources>
     <string name="tagline">கற்க. பயிற்சி செய்க. கேட்க. மீள்பார்க்க. வெல்க.</string>
 
+    <!-- Navigation -->
     <string name="nav_home">முகப்பு</string>
     <string name="nav_learn">கற்றல்</string>
     <string name="nav_listen">கேட்டல்</string>
     <string name="nav_practice">பயிற்சி</string>
     <string name="nav_profile">சுயவிவரம்</string>
 
+    <!-- Common -->
+    <string name="action_back">பின்செல்</string>
+    <string name="action_next">அடுத்து</string>
+    <string name="action_previous">முந்தையது</string>
+    <string name="action_skip">தவிர்</string>
+    <string name="action_save">சேமி</string>
+    <string name="action_retry">மீண்டும் முயல்க</string>
+    <string name="action_go_home">முகப்புக்குச் செல்</string>
+    <string name="coming_soon">விரைவில் வரும்</string>
+    <string name="state_loading">ஏற்றப்படுகிறது…</string>
+    <string name="error_title">ஏதோ தவறு நேர்ந்தது</string>
+    <string name="error_page">இந்தப் பக்கத்தைத் திறக்க முடியவில்லை.</string>
+    <string name="error_load">பட்டியலை ஏற்ற முடியவில்லை.</string>
+    <string name="error_save">உங்கள் மாற்றத்தைச் சேமிக்க முடியவில்லை.</string>
+    <string name="sample_notice">முன்னோட்டத்துக்கான மாதிரி மட்டுமே. இது NCERT பாடப்பொருள் அல்ல.</string>
+    <string name="class_label">வகுப்பு %1$d</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title_1">NCERT Pathshala AI-க்கு நல்வரவு</string>
+    <string name="onboarding_body_1">6 முதல் 12 வரையிலான வகுப்புகளை அடிப்படையாகக் கொண்ட, அரசுத் தேர்வுகளுக்கான கற்றல் துணை.</string>
+    <string name="onboarding_title_2">தமிழும் ஆங்கிலமும்</string>
+    <string name="onboarding_body_2">மொழியையும் தோற்றத்தையும் எப்போது வேண்டுமானாலும் அமைப்புகளில் மாற்றலாம்.</string>
+    <string name="onboarding_title_3">ஆரம்பக்கட்டப் பதிப்பு</string>
+    <string name="onboarding_body_3">பாடங்கள், ஒலிப்பாடங்கள், உள்நுழைவு, AI உதவியாளர் ஆகியவை விரைவில் வரும். மாதிரித் திரைகள் தெளிவாகக் குறிக்கப்பட்டுள்ளன.</string>
+    <string name="onboarding_step">படி %1$d / %2$d</string>
+    <string name="onboarding_start">தொடங்குக</string>
+
+    <!-- Sign-in -->
+    <string name="auth_login_title">உள்நுழைக</string>
+    <string name="auth_register_title">கணக்கு உருவாக்குக</string>
+    <string name="auth_forgot_title">கடவுச்சொல் மறந்துவிட்டது</string>
+    <string name="auth_name">பெயர்</string>
+    <string name="auth_email">மின்னஞ்சல்</string>
+    <string name="auth_password">கடவுச்சொல்</string>
+    <string name="auth_confirm_password">கடவுச்சொல்லை உறுதிசெய்</string>
+    <string name="auth_show_password">கடவுச்சொல்லைக் காட்டு</string>
+    <string name="auth_hide_password">கடவுச்சொல்லை மறை</string>
+    <string name="auth_send_reset">மீட்டமைப்பு இணைப்பை அனுப்பு</string>
+    <string name="auth_unavailable">கணக்கு வசதி விரைவில் வரும். எதுவும் அனுப்பப்படவில்லை, சேமிக்கப்படவில்லை.</string>
+    <string name="error_name_required">உங்கள் பெயரை உள்ளிடுக.</string>
+    <string name="error_email_invalid">சரியான மின்னஞ்சல் முகவரியை உள்ளிடுக.</string>
+    <string name="error_password_short">குறைந்தது %1$d எழுத்துகளைப் பயன்படுத்துக.</string>
+    <string name="error_password_required">உங்கள் கடவுச்சொல்லை உள்ளிடுக.</string>
+    <string name="error_password_mismatch">கடவுச்சொற்கள் பொருந்தவில்லை.</string>
+
+    <!-- Profile -->
+    <string name="profile_not_signed_in">நீங்கள் உள்நுழையவில்லை. இந்த விவரங்கள் இந்தச் சாதனத்தில் மட்டுமே இருக்கும்.</string>
+    <string name="profile_name_label">உங்கள் பெயர் (விருப்பம்)</string>
+    <string name="profile_class_label">என் வகுப்பு</string>
+    <string name="profile_saved">இந்தச் சாதனத்தில் சேமிக்கப்பட்டது.</string>
+
+    <!-- Dashboard -->
     <string name="home_welcome">நல்வரவு</string>
+    <string name="home_welcome_name">நல்வரவு, %1$s</string>
+    <string name="home_target_title">தினசரிக் கற்றல் இலக்கு</string>
+    <string name="home_target_minutes">%1$d நிமி</string>
+    <string name="home_target_note">படிக்கும் நேரம் இன்னும் கணக்கிடப்படுவதில்லை.</string>
+    <string name="home_continue_title">கற்றலைத் தொடர்க</string>
+    <string name="home_continue_empty">தொடர இன்னும் எதுவும் இல்லை. வகுப்பையும் பாடத்தையும் தேர்ந்தெடுக்கவும்.</string>
+    <string name="home_continue_value">வகுப்பு %1$d · %2$s</string>
+    <string name="home_continue_open">தொடர்</string>
+    <string name="home_open_learn">கற்றல் பக்கத்துக்குச் செல்</string>
     <string name="home_classes_title">6 முதல் 12 வரை வகுப்புகள்</string>
     <string name="home_subjects_title">பாடங்கள்</string>
-    <string name="home_foundation_notice">இது ஆரம்பக்கட்ட அடித்தளப் பதிப்பு. பாடங்கள், ஒலிப்பாடங்கள், பயிற்சித் தேர்வுகள் இன்னும் கிடைக்கவில்லை.</string>
-    <string name="home_open_learn">கற்றல் பக்கத்துக்குச் செல்</string>
-
-    <string name="learn_later">பாடங்கள் இன்னும் கிடைக்கவில்லை. அவை பின்வரும் கட்டத்தில் (கட்டங்கள் 4, 5) வரும்.</string>
-    <string name="listen_later">ஒலிவழிக் கற்றல் இன்னும் கிடைக்கவில்லை. அது பின்வரும் கட்டத்தில் (கட்டம் 7) வரும்.</string>
-    <string name="practice_later">பயிற்சித் தேர்வுகள் இன்னும் கிடைக்கவில்லை. அவை பின்வரும் கட்டத்தில் (கட்டம் 8) வரும்.</string>
-    <string name="profile_later">உள்நுழைவும் மாணவர் சுயவிவரமும் இன்னும் கிடைக்கவில்லை. அவை பின்வரும் கட்டத்தில் (கட்டம் 3) வரும்.</string>
-
+    <string name="home_listen_title">கேட்டுக் கற்க</string>
+    <string name="home_quiz_title">தினசரி வினாடி வினா</string>
+    <string name="home_quiz_note">தினசரி வினாடி வினா விரைவில் வரும். இப்போது மாதிரி வினாடி வினாவை முயலலாம்.</string>
+    <string name="home_progress_title">கற்றல் முன்னேற்றம்</string>
     <string name="area_mathematics">கணிதம்</string>
     <string name="area_science">அறிவியல்</string>
     <string name="area_social_science">சமூக அறிவியல்</string>
-
     <string name="subject_arithmetic">எண்கணிதம்</string>
     <string name="subject_algebra">இயற்கணிதம்</string>
     <string name="subject_geometry">வடிவியல்</string>
@@ -35,4 +92,107 @@
     <string name="subject_geography">புவியியல்</string>
     <string name="subject_civics">குடிமையியல்</string>
     <string name="subject_economics">பொருளியல்</string>
+
+    <!-- Learning -->
+    <string name="classes_title">வகுப்பைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="subjects_title">பாடத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="chapters_title">அத்தியாயங்கள்</string>
+    <string name="chapters_empty">இந்தப் பாடத்துக்கான அத்தியாயங்கள் விரைவில் வரும்.</string>
+    <string name="chapters_open_sample">மாதிரி அத்தியாயத்தைப் பார்</string>
+    <string name="topics_title">தலைப்புகள்</string>
+    <string name="sample_topic_1_title">மாதிரித் தலைப்பு அ</string>
+    <string name="sample_topic_1_body">பாடம் எப்படித் தோன்றும் என்பதை இந்தப் பத்தி காட்டுகிறது. ஒப்புதல் பெற்ற பாடப்பொருள் சேர்க்கப்பட்டதும் உண்மையான பாடங்கள் இங்கே வரும்.</string>
+    <string name="sample_topic_2_title">மாதிரித் தலைப்பு ஆ</string>
+    <string name="sample_topic_2_body">உங்கள் திரையில் உரை எப்படி மடங்குகிறது என்பதைப் பார்க்க இந்த இரண்டாவது மாதிரி உதவும்.</string>
+    <string name="content_bookmark_add">புத்தகக்குறி சேர்</string>
+    <string name="content_bookmark_remove">புத்தகக்குறியை நீக்கு</string>
+    <string name="content_open_qa">வினா விடைகள்</string>
+    <string name="qa_title">வினா விடைகள்</string>
+    <string name="qa_show">விடையைக் காட்டு</string>
+    <string name="qa_hide">விடையை மறை</string>
+
+    <!-- Audio -->
+    <string name="listen_title">ஒலிவழிக் கற்றல்</string>
+    <string name="listen_note">ஒலிப்பாடங்கள் விரைவில் வரும். திட்டமிடப்பட்ட வகைகள்:</string>
+    <string name="audio_type_1">முழு அத்தியாயங்கள்</string>
+    <string name="audio_type_2">தலைப்பு விளக்கங்கள்</string>
+    <string name="audio_type_3">சுருக்கக் குறிப்புகள்</string>
+    <string name="audio_type_4">முக்கியத் தகவல்கள்</string>
+    <string name="audio_type_5">வினா விடைகள்</string>
+    <string name="audio_type_6">சூத்திரங்கள்</string>
+    <string name="audio_type_7">செவிவழி வினாடி வினா</string>
+    <string name="audio_type_8">முந்தைய ஆண்டு வினாக்கள்</string>
+    <string name="audio_type_9">தினசரி மீள்பார்வை</string>
+    <string name="listen_open_player">இயக்கியின் முன்னோட்டம்</string>
+    <string name="listen_open_downloads">பதிவிறக்கங்கள்</string>
+    <string name="player_title">ஒலி இயக்கி</string>
+    <string name="player_empty">இயக்குவதற்கு இன்னும் ஒலி இல்லை. பாடங்கள் வரும்வரை இயக்கப் பொத்தான்கள் முடக்கப்பட்டிருக்கும்.</string>
+    <string name="player_play">இயக்கு</string>
+    <string name="player_back">பின்னகர்</string>
+    <string name="player_forward">முன்னகர்</string>
+    <string name="player_speed">விருப்பமான இயக்க வேகம்</string>
+
+    <!-- AI assistant -->
+    <string name="ai_title">AI சந்தேக உதவியாளர்</string>
+    <string name="ai_note">உதவியாளர் விரைவில் வரும். அதனால் இன்னும் கேள்விகளுக்குப் பதிலளிக்க முடியாது.</string>
+    <string name="ai_question_label">உங்கள் கேள்வி</string>
+    <string name="ai_send">கேள்</string>
+    <string name="ai_empty_question">முதலில் ஒரு கேள்வியைத் தட்டச்சு செய்யவும்.</string>
+    <string name="ai_unavailable">பதில் கிடைக்கவில்லை. உங்கள் கேள்வி எங்கும் அனுப்பப்படவில்லை.</string>
+
+    <!-- Practice and examinations -->
+    <string name="practice_title">பயிற்சி</string>
+    <string name="practice_quiz">மாதிரி வினாடி வினாவை முயல்க</string>
+    <string name="practice_pyq">முந்தைய ஆண்டு வினாக்கள்</string>
+    <string name="practice_mock">மாதிரித் தேர்வுகள்</string>
+    <string name="practice_analytics">செயல்திறன் பகுப்பாய்வு</string>
+    <string name="practice_ai">சந்தேகம் கேள்</string>
+    <string name="quiz_title">மாதிரி வினாடி வினா</string>
+    <string name="quiz_progress">வினா %1$d / %2$d</string>
+    <string name="quiz_check">விடையைச் சரிபார்</string>
+    <string name="quiz_correct">சரி.</string>
+    <string name="quiz_incorrect">தவறு. சரியான விடை: %1$s.</string>
+    <string name="quiz_finish">முடி</string>
+    <string name="sample_q1">2 + 3 எவ்வளவு?</string>
+    <string name="sample_q2">ஒரு முக்கோணத்துக்கு எத்தனை பக்கங்கள்?</string>
+    <string name="sample_q3">ஒரு வாரத்தில் எத்தனை நாட்கள்?</string>
+    <string name="pyq_title">முந்தைய ஆண்டு வினாக்கள்</string>
+    <string name="pyq_empty">%1$s தேர்வுக்குச் சரிபார்க்கப்பட்ட வினாக்கள் இன்னும் இல்லை. விரைவில் வரும்.</string>
+    <string name="exam_choose">தேர்வைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="exam_upsc">UPSC</string>
+    <string name="exam_tnpsc">TNPSC</string>
+    <string name="exam_state_psc">மாநில PSC</string>
+    <string name="exam_ssc">SSC</string>
+    <string name="exam_railway">ரயில்வே / RRB</string>
+    <string name="exam_banking">வங்கி</string>
+    <string name="exam_defence">பாதுகாப்புத் துறை</string>
+    <string name="exam_police">காவல் துறை</string>
+    <string name="exam_teaching">ஆசிரியர் பணி</string>
+    <string name="mock_title">மாதிரித் தேர்வுகள்</string>
+    <string name="mock_note">%1$s தேர்வுக்கான உண்மையான மாதிரித் தேர்வுகள் விரைவில் வரும். மாதிரிச் சோதனை, தேர்வு எப்படி இயங்கும் என்பதை மட்டுமே காட்டுகிறது.</string>
+    <string name="mock_start">மாதிரிச் சோதனையைத் தொடங்கு</string>
+    <string name="mock_test_title">மாதிரிச் சோதனை</string>
+    <string name="mock_unanswered">விடையளிக்காதவை: %1$d</string>
+    <string name="mock_submit">சமர்ப்பி</string>
+    <string name="result_title">தேர்வு முடிவு</string>
+    <string name="result_correct">சரியானவை: %1$d</string>
+    <string name="result_incorrect">தவறானவை: %1$d</string>
+    <string name="result_unanswered">விடையளிக்காதவை: %1$d</string>
+    <string name="result_note">இந்த மாதிரி மதிப்பெண் சேமிக்கப்படாது.</string>
+    <string name="result_done">முடிந்தது</string>
+
+    <!-- Analytics, bookmarks, downloads, settings -->
+    <string name="analytics_title">செயல்திறன் பகுப்பாய்வு</string>
+    <string name="analytics_empty">இன்னும் எந்தச் செயல்பாடும் பதிவாகவில்லை. முன்னேற்றக் கண்காணிப்பு விரைவில் வரும்.</string>
+    <string name="bookmarks_title">புத்தகக்குறிகள்</string>
+    <string name="bookmarks_empty">இன்னும் புத்தகக்குறிகள் இல்லை.</string>
+    <string name="downloads_title">பதிவிறக்கங்கள்</string>
+    <string name="downloads_empty">எதுவும் பதிவிறக்கப்படவில்லை. ஒலிப் பதிவிறக்க வசதி விரைவில் வரும்.</string>
+    <string name="settings_title">அமைப்புகள்</string>
+    <string name="settings_language">மொழி</string>
+    <string name="settings_theme">தோற்றம்</string>
+    <string name="settings_system">சாதன அமைப்பு</string>
+    <string name="settings_light">ஒளி</string>
+    <string name="settings_dark">இருள்</string>
+    <string name="settings_show_onboarding">அறிமுகத்தை மீண்டும் காட்டு</string>
 </resources>

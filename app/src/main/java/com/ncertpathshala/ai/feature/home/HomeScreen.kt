@@ -1,102 +1,168 @@
 package com.ncertpathshala.ai.feature.home
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ncertpathshala.ai.R
+import com.ncertpathshala.ai.core.common.ChipGroup
+import com.ncertpathshala.ai.core.common.PrimaryButton
+import com.ncertpathshala.ai.core.common.ScreenColumn
+import com.ncertpathshala.ai.core.common.SecondaryButton
+import com.ncertpathshala.ai.core.common.SectionCard
+import com.ncertpathshala.ai.core.navigation.Routes
+import com.ncertpathshala.ai.core.navigation.TopLevelDestination
+import com.ncertpathshala.ai.domain.model.AppSettings
 import com.ncertpathshala.ai.domain.model.Curriculum
+import com.ncertpathshala.ai.domain.model.SubjectArea
+
+private val targetOptions = listOf(15, 30, 45, 60)
+
+/** Where the dashboard can lead. */
+class HomeActions(
+    val open: (String) -> Unit,
+    val openTab: (TopLevelDestination) -> Unit,
+)
 
 @Composable
 fun HomeRoute(
-    onOpenLearn: () -> Unit,
-    viewModel: HomeViewModel = hiltViewModel(),
+    settings: AppSettings,
+    onUpdateSettings: ((AppSettings) -> AppSettings) -> Unit,
+    actions: HomeActions,
 ) {
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    HomeScreen(uiState = uiState, onOpenLearn = onOpenLearn)
-}
-
-/** Stateless dashboard foundation. */
-@Composable
-fun HomeScreen(
-    uiState: HomeUiState,
-    onOpenLearn: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    when (uiState) {
-        HomeUiState.Loading -> Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator()
-        }
-
-        is HomeUiState.Ready -> Dashboard(uiState.curriculum, onOpenLearn, modifier)
+    val title = if (settings.studentName.isBlank()) {
+        stringResource(R.string.home_welcome)
+    } else {
+        stringResource(R.string.home_welcome_name, settings.studentName)
     }
-}
-
-@Composable
-private fun Dashboard(
-    curriculum: Curriculum,
-    onOpenLearn: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp)
-            .testTag("screen_home"),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Text(stringResource(R.string.home_welcome), style = MaterialTheme.typography.headlineMedium)
-        Text(stringResource(R.string.tagline), style = MaterialTheme.typography.titleMedium)
-
-        InfoCard(title = stringResource(R.string.home_classes_title)) {
-            Text(curriculum.classLevels.joinToString(separator = "  •  "))
-        }
-
-        InfoCard(title = stringResource(R.string.home_subjects_title)) {
-            curriculum.subjectsByArea.forEach { (area, subjects) ->
-                Text(stringResource(area.labelRes), style = MaterialTheme.typography.titleSmall)
-                val names = subjects.map { stringResource(it.labelRes) }
-                Text(names.joinToString())
-            }
-        }
-
-        Text(stringResource(R.string.home_foundation_notice))
-
-        Button(onClick = onOpenLearn, modifier = Modifier.testTag("home_open_learn")) {
-            Text(stringResource(R.string.home_open_learn))
-        }
-    }
-}
-
-/** A read-only card; it is intentionally not clickable. */
-@Composable
-private fun InfoCard(title: String, content: @Composable () -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+    ScreenColumn(title = title, screenTag = "screen_home") {
+        Text(stringResource(R.string.tagline))
+        TextButton(
+            onClick = { actions.open(Routes.SETTINGS) },
+            modifier = Modifier.testTag("home_open_settings"),
         ) {
-            Text(title, style = MaterialTheme.typography.titleLarge)
-            content()
+            Text(stringResource(R.string.settings_title))
         }
+        DailyTarget(settings.dailyTargetMinutes) { minutes ->
+            onUpdateSettings { it.copy(dailyTargetMinutes = minutes) }
+        }
+        ContinueLearning(settings, actions)
+        CurriculumContent { curriculum -> CurriculumSections(curriculum, settings, actions) }
+        ActivitySections(actions)
+    }
+}
+
+@Composable
+private fun DailyTarget(selected: Int, onSelect: (Int) -> Unit) {
+    SectionCard(stringResource(R.string.home_target_title)) {
+        ChipGroup(
+            options = targetOptions,
+            selected = selected,
+            label = { stringResource(R.string.home_target_minutes, it) },
+            tag = { "target_$it" },
+            onSelect = onSelect,
+        )
+        Text(stringResource(R.string.home_target_note))
+    }
+}
+
+@Composable
+private fun ContinueLearning(settings: AppSettings, actions: HomeActions) {
+    SectionCard(stringResource(R.string.home_continue_title)) {
+        val position = settings.lastPosition
+        if (position == null) {
+            Text(stringResource(R.string.home_continue_empty))
+        } else {
+            Text(
+                stringResource(
+                    R.string.home_continue_value,
+                    position.classLevel,
+                    stringResource(position.subject.labelRes),
+                ),
+            )
+            PrimaryButton(
+                text = stringResource(R.string.home_continue_open),
+                onClick = { actions.open(Routes.chapters(position.classLevel, position.subject)) },
+                modifier = Modifier.testTag("home_resume"),
+            )
+        }
+        SecondaryButton(
+            text = stringResource(R.string.home_open_learn),
+            onClick = { actions.openTab(TopLevelDestination.LEARN) },
+            modifier = Modifier.testTag("home_open_learn"),
+        )
+    }
+}
+
+@Composable
+private fun CurriculumSections(curriculum: Curriculum, settings: AppSettings, actions: HomeActions) {
+    SectionCard(stringResource(R.string.home_classes_title)) {
+        ChipGroup(
+            options = curriculum.classLevels,
+            selected = settings.preferredClass,
+            label = { stringResource(R.string.class_label, it) },
+            tag = { "home_class_$it" },
+            onSelect = { actions.open(Routes.subjects(it)) },
+        )
+    }
+    SectionCard(stringResource(R.string.home_subjects_title)) {
+        SubjectArea.entries.forEach { area ->
+            SecondaryButton(
+                text = stringResource(area.labelRes),
+                onClick = {
+                    val classLevel = settings.preferredClass
+                    actions.open(
+                        if (classLevel == null) Routes.areaClasses(area) else Routes.subjects(classLevel, area),
+                    )
+                },
+                modifier = Modifier.testTag("home_area_${area.name}"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ActivitySections(actions: HomeActions) {
+    SectionCard(stringResource(R.string.home_listen_title)) {
+        SecondaryButton(
+            text = stringResource(R.string.listen_title),
+            onClick = { actions.openTab(TopLevelDestination.LISTEN) },
+            modifier = Modifier.testTag("home_listen"),
+        )
+    }
+    SectionCard(stringResource(R.string.home_quiz_title)) {
+        Text(stringResource(R.string.home_quiz_note))
+        SecondaryButton(
+            text = stringResource(R.string.practice_quiz),
+            onClick = { actions.open(Routes.QUIZ) },
+            modifier = Modifier.testTag("home_quiz"),
+        )
+    }
+    SectionCard(stringResource(R.string.practice_title)) {
+        SecondaryButton(
+            text = stringResource(R.string.practice_pyq),
+            onClick = { actions.open(Routes.PYQ) },
+            modifier = Modifier.testTag("home_pyq"),
+        )
+        SecondaryButton(
+            text = stringResource(R.string.practice_mock),
+            onClick = { actions.open(Routes.MOCK) },
+            modifier = Modifier.testTag("home_mock"),
+        )
+        SecondaryButton(
+            text = stringResource(R.string.practice_ai),
+            onClick = { actions.open(Routes.AI_ASSISTANT) },
+            modifier = Modifier.testTag("home_ai"),
+        )
+    }
+    SectionCard(stringResource(R.string.home_progress_title)) {
+        Text(stringResource(R.string.analytics_empty))
+        SecondaryButton(
+            text = stringResource(R.string.practice_analytics),
+            onClick = { actions.open(Routes.ANALYTICS) },
+            modifier = Modifier.testTag("home_analytics"),
+        )
     }
 }

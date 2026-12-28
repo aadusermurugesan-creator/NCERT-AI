@@ -1,5 +1,77 @@
 # QA test results
 
+## Phase 1: passed (CI)
+CI run #1 (commit 2ce00dd, branch phase1): build, unit tests, lint and instrumented tests on API 24, 34 and 36 succeeded.
+
+| Manual phone check | Result |
+|---|---|
+| Install and launch; Home | PASS (reported by the user) |
+| Learn tab | PASS (reported by the user) |
+| Listen, Practice and Profile tabs | Not reported |
+| Back button | Not reported |
+| Tamil | Not reported |
+| Dark mode | Not reported |
+| Large font | Not reported |
+
+Defect found by the user's QA: placeholder screens showed internal wording such as "Phases 4 and 5". Changed to "Coming soon" wording in the Phase 2 source; not yet verified in a build.
+
+## Phase 2: not executed
+| Check | Result |
+|---|---|
+| Build, unit tests, lint, instrumented tests | NOT RUN |
+| XML parses, resource references resolve, English/Tamil keys and placeholders match (172 each) | PASS (static) |
+| Kotlin parse with the 2.0.21 compiler | No syntax errors. Android libraries absent, so **not** a type check |
+
+### Manual checks for Phase 2
+1. First launch: onboarding, Skip and Get started.
+2. All five tabs, the screens below them, and the Back button.
+3. Settings: Tamil, English and System default; close and reopen the app.
+4. Settings: Light, Dark and System; check status bar icons.
+5. Largest font size and a small screen, in Tamil.
+6. Keyboard does not hide the form fields on Login and Registration.
+7. Rotate the device during the sample quiz.
+8. Listen, Offline downloads, then "Audio learning": the Listen screen opens.
+
+---
+
+## Phase 2 independent QA (2026-12-28)
+**Verdict: Phase 2 is NOT VERIFIED.** No Gradle build, lint or instrumented test has run on this source. One defect was found by review and fixed.
+
+### Checks
+| Check | Result |
+|---|---|
+| English and Tamil: 172 translatable keys and their placeholders match; no missing or unused string | PASS (static) |
+| 10 unit tests (curriculum repository, sample content, input validation, tab order, string resources), compiled with Kotlin 2.0.21 outside Gradle with stubbed annotations and `runTest` | PASS (not a Gradle run) |
+| `HomeViewModel` and `AppViewModel` type-check against stubbed AndroidX/Hilt types | PASS (stubs only) |
+| No syntax errors reported for `app/src` by the 2.0.21 compiler | PASS (syntax only) |
+| Source review of Kotlin imports, Android/Compose API use, Hilt wiring, likely lint errors: no compile blocker found | PASS (review only, not a type check) |
+| appcompat 1.8.0 (stable, minSdk 23) and DataStore 1.3.0 (stable) exist; v2 `createEmptyComposeRule` exists (developer.android.com) | PASS (documentation) |
+| Dependency resolution and version compatibility together | BLOCKED |
+| `assembleDebug`, `testDebugUnitTest` (12 tests), `lintDebug` | BLOCKED |
+| Instrumented tests (14 tests) on API 24, 34, 36 | BLOCKED |
+| Device checks: Tamil layout, large font, theme, rotation, keyboard, TalkBack | BLOCKED |
+
+### Fixed
+| ID | Severity | Defect | Fix |
+|---|---|---|---|
+| P2-1 | High | The "Audio learning" button on Offline downloads did nothing: `openTab` restored the Listen tab's saved screens, which included Downloads. Found by review, not reproduced | `PathshalaApp.kt`: after opening a tab from a button, pop to that tab's first screen. Added `audioButtonOnDownloadsReturnsToListen` in `AppNavigationTest` (NOT RUN) |
+
+### Open, not fixed (from review; none reproduced)
+| ID | Severity | Issue |
+|---|---|---|
+| P2-2 | Low | A fast double tap on Finish or Submit may stack two result screens. |
+| P2-3 | Low | After rotating Login or Registration post-submit, passwords are cleared (intended) but password errors appear. |
+| P2-4 | Low | Quiz feedback and form result messages are not announced to TalkBack (no live region). |
+| P2-5 | Low | Registration has two identical "Show password" buttons; a screen reader cannot tell which field each controls. |
+| P2-6 | Low | The preferred class cannot be cleared once chosen. |
+| P2-7 | Low | Screens opened from the Home tab are dropped when switching tabs; other tabs keep theirs. |
+| P2-8 | Low (risk) | `SettingsSwitchingTest` teardown resets the language and closes the activity at once; an asynchronous relaunch could make it flaky. |
+| P2-9 | Low (risk) | Screens inside the bottom-bar scaffold may sit under a display cutout in landscape. |
+
+---
+
+# Phase 1 history (written before the first build)
+
 ## Executed by the development agent (static checks, not a build)
 | Check | Result |
 |---|---|

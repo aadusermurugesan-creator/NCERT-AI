@@ -30,7 +30,7 @@ private val DarkColors = darkColorScheme(
 )
 
 /**
- * App-wide Material 3 theme. Follows the system light/dark setting.
+ * App-wide Material 3 theme. The activity decides [darkTheme] from the saved setting.
  * The default type scale is kept so the device's own Tamil font is used.
  */
 @Composable

@@ -32,3 +32,14 @@
 | GitHub actions | checkout v7, setup-java v6, setup-gradle v6, upload-artifact v7, emulator-runner v2 | Each action's README | Documented |
 
 Not verified: whether these versions resolve and work **together**. Only a real build can show that.
+
+## 2026-12-28: Phase 1 verified
+CI run #1 (commit 2ce00dd, branch phase1) succeeded, including instrumented tests on API 24, 34 and 36. The user installed the APK on a phone; Home and Learn worked. The version table above predates that run.
+
+## 2026-12-28: Phase 2
+- Added `androidx.appcompat:appcompat:1.8.0` and `androidx.datastore:datastore-preferences:1.3.0` (versions read from the AndroidX release pages; not resolved or built here).
+- Language uses `AppCompatDelegate.setApplicationLocales`, following developer.android.com/guide/topics/resources/app-languages. This needs `AppCompatActivity`, an AppCompat window theme and the `autoStoreLocales` service.
+- Theme is stored in DataStore and applied by Compose, so changing it does not recreate the activity.
+- Onboarding is shown outside the navigation graph, so the graph's start destination is always Home.
+- Passwords are not placed in saved instance state.
+- App bundle language splits are disabled so every language is installed.

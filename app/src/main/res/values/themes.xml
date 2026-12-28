@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Window theme only; Compose colours are defined in core/theme. -->
-    <style name="Theme.PathshalaAI" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Window theme only; Compose colours are defined in core/theme.
+         AppCompatActivity requires an AppCompat theme. -->
+    <style name="Theme.PathshalaAI" parent="Theme.AppCompat.DayNight.NoActionBar" />
 
     <style name="Theme.PathshalaAI.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
