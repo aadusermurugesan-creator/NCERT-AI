@@ -71,8 +71,10 @@ class ContentPackTest {
         history.chapters.forEach { chapter ->
             val questions = history.questions.filter { it.chapterId == chapter.id }
             val visuals = history.visuals.filter { it.chapterId == chapter.id }
-            assertEquals(chapter.id, 6, questions.count { it.type == "MCQ" })
-            assertEquals(chapter.id, 4, questions.count { it.type == "SHORT" })
+            // The floor is the smallest chapter, so losing a chapter's section content fails here.
+            assertTrue(chapter.id, questions.count { it.type == "MCQ" } >= 20)
+            assertTrue(chapter.id, questions.count { it.type == "SHORT" } >= 5)
+            assertTrue(chapter.id, history.summaries.count { it.chapterId == chapter.id && it.kind == "REVISION" } >= 14)
             assertTrue(chapter.id, visuals.any { it.type == "TIMELINE" })
             assertTrue(chapter.id, visuals.any { it.type != "TIMELINE" })
         }
