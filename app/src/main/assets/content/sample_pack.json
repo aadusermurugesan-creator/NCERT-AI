@@ -1,7 +1,7 @@
 {
  "formatVersion": 1,
  "packId": "dev-sample",
- "version": 1,
+ "version": 2,
  "source": {
   "id": "dev-sample-source",
   "title": "Development sample (not NCERT material)",
@@ -312,7 +312,11 @@
          },
          "correct": false
         }
-       ]
+       ],
+       "explanation": {
+        "en": "Adding 2 and 3 gives 5.",
+        "ta": "2 உடன் 3 ஐக் கூட்டினால் 5 கிடைக்கும்."
+       }
       },
       {
        "id": "sample_mcq_2",
@@ -354,7 +358,11 @@
          },
          "correct": false
         }
-       ]
+       ],
+       "explanation": {
+        "en": "A triangle is a closed shape with 3 sides.",
+        "ta": "முக்கோணம் என்பது 3 பக்கங்கள் கொண்ட மூடிய வடிவம்."
+       }
       },
       {
        "id": "sample_mcq_3",
@@ -396,7 +404,11 @@
          },
          "correct": false
         }
-       ]
+       ],
+       "explanation": {
+        "en": "A week has 7 days, from Sunday to Saturday.",
+        "ta": "ஒரு வாரத்தில் ஞாயிறு முதல் சனி வரை 7 நாள்கள் உள்ளன."
+       }
       }
      ]
     }

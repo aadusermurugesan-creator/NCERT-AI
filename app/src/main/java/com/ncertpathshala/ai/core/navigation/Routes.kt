@@ -22,6 +22,9 @@ object Routes {
     const val MOCK_TEST = "mock_test"
     const val QUIZ = "quiz"
     const val PLAYER = "player"
+    const val AUDIO_QUIZ = "audio_quiz"
+    const val AUDIO_LIBRARY = "audio_library"
+    const val AI_PRACTICE = "ai_practice"
     const val SEARCH = "search"
 
     const val AREA_CLASSES = "area_classes/{area}"

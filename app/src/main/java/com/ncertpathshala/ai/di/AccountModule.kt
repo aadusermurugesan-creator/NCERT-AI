@@ -4,6 +4,11 @@ import android.content.Context
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.functions.FirebaseFunctions
+import com.ncertpathshala.ai.data.remote.FUNCTIONS_REGION
+import com.ncertpathshala.ai.data.remote.FirebaseAiRepository
+import com.ncertpathshala.ai.data.remote.UnconfiguredAiRepository
+import com.ncertpathshala.ai.domain.repository.AiRepository
 import com.ncertpathshala.ai.data.remote.FirebaseAuthRepository
 import com.ncertpathshala.ai.data.remote.FirestoreProfileRepository
 import com.ncertpathshala.ai.data.remote.UnconfiguredAuthRepository
@@ -39,6 +44,15 @@ object AccountModule {
             FirestoreProfileRepository(FirebaseFirestore.getInstance())
         } else {
             UnconfiguredProfileRepository()
+        }
+
+    @Provides
+    @Singleton
+    fun aiRepository(@ApplicationContext context: Context): AiRepository =
+        if (isFirebaseConfigured(context)) {
+            FirebaseAiRepository(FirebaseFunctions.getInstance(FUNCTIONS_REGION), FirebaseFirestore.getInstance())
+        } else {
+            UnconfiguredAiRepository()
         }
 
     @Provides

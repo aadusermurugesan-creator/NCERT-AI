@@ -12,7 +12,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.ncertpathshala.ai.R
 import com.ncertpathshala.ai.core.common.ChipGroup
-import com.ncertpathshala.ai.core.common.EmptyState
 import com.ncertpathshala.ai.core.common.PrimaryButton
 import com.ncertpathshala.ai.core.common.ScreenColumn
 import com.ncertpathshala.ai.core.common.SecondaryButton
@@ -122,18 +121,6 @@ private fun AccountCard(
             text = stringResource(R.string.profile_sign_out),
             onClick = onSignOut,
             modifier = Modifier.testTag("profile_sign_out"),
-        )
-    }
-}
-
-@Composable
-fun DownloadsScreen(onOpenListen: () -> Unit, onBack: () -> Unit) {
-    ScreenColumn(stringResource(R.string.downloads_title), "screen_downloads", onBack = onBack) {
-        EmptyState(message = stringResource(R.string.downloads_empty))
-        SecondaryButton(
-            text = stringResource(R.string.listen_title),
-            onClick = onOpenListen,
-            modifier = Modifier.testTag("downloads_listen"),
         )
     }
 }

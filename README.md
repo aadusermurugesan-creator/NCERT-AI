@@ -4,7 +4,7 @@ Learn. Practice. Listen. Revise. Succeed.
 
 Android app (Kotlin, Jetpack Compose, Material 3, MVVM, Hilt) for government exam preparation on an NCERT foundation.
 
-**Current state:** Phases 1 and 2 are verified. Phases 3 to 5 (accounts, content database, learning) are written but **not yet built or tested**. Study content is original development sample text, not NCERT material. See `PROJECT_STATUS.md`.
+**Current state:** Phases 1 and 2 are verified. Phases 3 to 7 (accounts, content database, learning, AI, audio) are written but **not yet built**. Study content is original development sample text, not NCERT material. See `PROJECT_STATUS.md`.
 
 | Item | Value |
 |---|---|
@@ -89,6 +89,11 @@ CI runs them against local Firebase emulators with the project ID `demo-pathshal
 npm ci --prefix firestore-tests
 firestore-tests/node_modules/.bin/firebase emulators:exec --project demo-pathshala --only firestore "npm --prefix firestore-tests test"
 ```
+
+## AI assistant and audio
+
+- AI setup, keys and question review: `docs/AI_SETUP.md`. Function tests (no key needed): `npm ci --prefix functions && npm test --prefix functions`.
+- Audio uses the phone's own text-to-speech. For Tamil, install the Tamil voice: **Settings > Text-to-speech output** (the app also offers an **Install voice** button). Lessons are generated on the phone and then play offline.
 
 ## Language and theme
 

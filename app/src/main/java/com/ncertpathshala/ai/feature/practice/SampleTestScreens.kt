@@ -27,7 +27,12 @@ import com.ncertpathshala.ai.feature.learning.localized
 
 /** MCQ practice: each answer is checked before moving on. */
 @Composable
-fun McqPracticeScreen(questions: List<McqQuestion>, onFinished: (Score) -> Unit, onBack: () -> Unit) {
+fun McqPracticeScreen(
+    questions: List<McqQuestion>,
+    onFinished: (Score) -> Unit,
+    onBack: () -> Unit,
+    title: String? = null,
+) {
     if (questions.isEmpty()) return NoQuestions(R.string.quiz_title, "screen_quiz", onBack)
     var index by rememberSaveable { mutableIntStateOf(0) }
     var checked by rememberSaveable { mutableStateOf(false) }
@@ -35,7 +40,7 @@ fun McqPracticeScreen(questions: List<McqQuestion>, onFinished: (Score) -> Unit,
     val question = questions[index]
     val isLast = index == questions.lastIndex
 
-    ScreenColumn(stringResource(R.string.quiz_title), "screen_quiz", onBack = onBack) {
+    ScreenColumn(title ?: stringResource(R.string.quiz_title), "screen_quiz", onBack = onBack) {
         if (question.isSample) SampleNotice()
         Text(stringResource(R.string.quiz_progress, index + 1, questions.size))
         QuestionOptions(question, selected = answers[index], enabled = !checked) { option ->
@@ -51,6 +56,7 @@ fun McqPracticeScreen(questions: List<McqQuestion>, onFinished: (Score) -> Unit,
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.testTag("quiz_feedback"),
             )
+            question.explanation?.let { Text(it.localized()) }
             PrimaryButton(
                 text = stringResource(if (isLast) R.string.quiz_finish else R.string.action_next),
                 onClick = {

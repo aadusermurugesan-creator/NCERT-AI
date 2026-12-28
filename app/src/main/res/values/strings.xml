@@ -35,7 +35,7 @@
     <string name="onboarding_title_2">Tamil and English</string>
     <string name="onboarding_body_2">You can change the language and theme at any time in Settings.</string>
     <string name="onboarding_title_3">An early version</string>
-    <string name="onboarding_body_3">Official lessons, audio and the AI assistant are coming soon. Sample content is clearly marked.</string>
+    <string name="onboarding_body_3">Official lessons are coming soon. Sample content is clearly marked. The AI assistant needs a sign-in and a connection.</string>
     <string name="onboarding_step">Step %1$d of %2$d</string>
     <string name="onboarding_start">Get started</string>
 
@@ -127,7 +127,6 @@
 
     <!-- Audio -->
     <string name="listen_title">Audio learning</string>
-    <string name="listen_note">Audio lessons are coming soon. Planned types:</string>
     <string name="audio_type_1">Complete chapters</string>
     <string name="audio_type_2">Topic explanations</string>
     <string name="audio_type_3">Short notes</string>
@@ -135,25 +134,23 @@
     <string name="audio_type_5">Questions and answers</string>
     <string name="audio_type_6">Formulas</string>
     <string name="audio_type_7">Quiz by ear</string>
-    <string name="audio_type_8">Previous-year questions</string>
     <string name="audio_type_9">Daily revision</string>
-    <string name="listen_open_player">Preview the player</string>
+    <string name="listen_open_player">Now playing</string>
     <string name="listen_open_downloads">Offline downloads</string>
     <string name="player_title">Audio player</string>
-    <string name="player_empty">There is no audio to play yet. The playback buttons stay off until lessons arrive.</string>
+    <string name="player_empty">No lesson is loaded. Choose one on the Listen screen.</string>
     <string name="player_play">Play</string>
     <string name="player_back">Rewind</string>
     <string name="player_forward">Forward</string>
-    <string name="player_speed">Preferred playback speed</string>
+    <string name="player_speed">Playback speed</string>
     <string name="player_speed_value" translatable="false">%1$sx</string>
 
     <!-- AI assistant -->
     <string name="ai_title">AI doubt assistant</string>
-    <string name="ai_note">The assistant is coming soon. It cannot answer questions yet.</string>
+    <string name="ai_note">Ask about a chapter. Answers come only from its approved study material.</string>
     <string name="ai_question_label">Your question</string>
     <string name="ai_send">Ask</string>
     <string name="ai_empty_question">Type a question first.</string>
-    <string name="ai_unavailable">No answer is available. Your question was not sent anywhere.</string>
 
     <!-- Practice and examinations -->
     <string name="practice_title">Practice</string>
@@ -199,7 +196,7 @@
     <string name="bookmarks_title">Bookmarks</string>
     <string name="bookmarks_empty">You have no bookmarks yet.</string>
     <string name="downloads_title">Offline downloads</string>
-    <string name="downloads_empty">Nothing is downloaded. Audio downloads are coming soon.</string>
+    <string name="downloads_empty">Nothing is downloaded yet.</string>
     <string name="settings_title">Settings</string>
     <string name="settings_language">Language</string>
     <string name="settings_theme">Theme</string>
@@ -243,4 +240,61 @@
     <string name="kind_note">Note</string>
     <string name="kind_question">Question</string>
     <string name="home_progress_value">%1$d of %2$d lessons completed</string>
+
+    <!-- AI and audio -->
+    <string name="action_delete">Delete</string>
+    <string name="ai_choose_chapter">Choose a chapter</string>
+    <string name="ai_pick_first">Choose a chapter first.</string>
+    <string name="ai_style_simple">Simple</string>
+    <string name="ai_style_example">With an example</string>
+    <string name="ai_style_steps">Step by step</string>
+    <string name="ai_follow_up_label">Ask a follow-up question</string>
+    <string name="ai_not_supported">The approved material does not answer this. Ask about this chapter, or check your textbook.</string>
+    <string name="ai_source">Source: %1$s, %2$s. %3$s</string>
+    <string name="ai_disclaimer">AI-generated. It can be wrong; check it against your textbook.</string>
+    <string name="ai_error_not_configured">The assistant is not configured in this build. Your question was not sent.</string>
+    <string name="ai_error_sign_in">Sign in to use this.</string>
+    <string name="ai_error_limit">You have reached the limit. Try again later.</string>
+    <string name="ai_error_no_material">The assistant is not available for this chapter yet.</string>
+    <string name="ai_error_rejected">The assistant cannot help with this question.</string>
+    <string name="ai_practice_title">AI practice questions</string>
+    <string name="ai_practice_note">Questions written by AI and checked by a reviewer. They are not previous-year questions.</string>
+    <string name="ai_practice_start">Start (%1$d questions)</string>
+    <string name="ai_practice_empty">No reviewed questions for this chapter yet.</string>
+    <string name="audio_choose_type">What to listen to</string>
+    <string name="audio_pyq_none">Previous-year question audio will appear when verified questions are added.</string>
+    <string name="audio_driving_note">For your safety, do not use the screen while driving. Start a lesson before you set off.</string>
+    <string name="audio_preparing">Preparing audio. This can take a minute the first time.</string>
+    <string name="audio_download">Download for offline use</string>
+    <string name="audio_downloading">Downloading…</string>
+    <string name="audio_status_ready">Ready for offline listening</string>
+    <string name="audio_status_failed">Download did not finish</string>
+    <string name="audio_daily_revision">Play daily revision</string>
+    <string name="audio_add_to_playlist">Add to a playlist</string>
+    <string name="audio_playlist_name">New playlist name</string>
+    <string name="audio_create_playlist">Create playlist and add</string>
+    <string name="audio_remove_from_playlist">Remove from playlist</string>
+    <string name="audio_library_title">Playlists and bookmarks</string>
+    <string name="audio_library_empty">No playlists or audio bookmarks yet.</string>
+    <string name="audio_bookmark_added">Bookmark added</string>
+    <string name="audio_bookmark_at">Part %1$d, at %2$s</string>
+    <string name="audio_unknown_lesson">Lesson no longer available</string>
+    <string name="audio_error_voice">This language has no voice on your device. Install it, or add it in the device text-to-speech settings.</string>
+    <string name="audio_error_engine">No text-to-speech engine is available on this device.</string>
+    <string name="audio_error_no_content">There is nothing of this type to read in this chapter.</string>
+    <string name="audio_error_failed">The audio could not be made. Check free space and your connection, then try again.</string>
+    <string name="audio_error_playback">This audio could not be played. Start the lesson again.</string>
+    <string name="audio_install_voice">Install voice</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_previous_part">Previous part</string>
+    <string name="player_next_part">Next part</string>
+    <string name="player_part">Part %1$d of %2$d</string>
+    <string name="player_sleep">Sleep timer</string>
+    <string name="player_sleep_off">Off</string>
+    <string name="audio_safety_title">Before you start</string>
+    <string name="audio_safety_body">The quiz asks you to look at and touch the screen. Never use it while driving or riding.</string>
+    <string name="audio_safety_accept">I am not driving</string>
+    <string name="audio_quiz_start">Start quiz (%1$d questions)</string>
+    <string name="audio_quiz_thinking">Time to answer: %1$d s</string>
+    <string name="audio_quiz_stop">Stop quiz</string>
 </resources>

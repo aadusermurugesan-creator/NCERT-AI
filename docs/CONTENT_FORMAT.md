@@ -16,9 +16,9 @@ Add only material you have the right to distribute. NCERT textbooks are copyrigh
 | `chapters[]` | `id`, `number`, `title`, `sourceRef` (chapter or pages of the source), `topics[]`, `notes[]`, `questions[]` |
 | `topics[]` | `id`, `title`, `body`, `concepts[]` (`id`, `title`, `body`) |
 | `notes[]` | `id`, `kind`, `title`, `body` |
-| `questions[]` | `id`, `type`, `text`, `answers[]` (`id`, `text`, `correct`) |
+| `questions[]` | `id`, `type`, `text`, optional `explanation` (read out in the audio quiz), `answers[]` (`id`, `text`, `correct`) |
 
-- `title`, `body` and `text` are always `{"en": "...", "ta": "..."}`. Both are required.
+- `title`, `body`, `text` and `explanation` are always `{"en": "...", "ta": "..."}`. Both are required.
 - `kind`: `SUMMARY`, `FACT`, `DEFINITION`, `FORMULA`, `DATE_EVENT`, `EXAM_POINT`, `REVISION`.
 - `type`: `ONE_LINE`, `SHORT`, `DETAILED` (exactly one answer) or `MCQ` (exactly four answers, one correct).
 

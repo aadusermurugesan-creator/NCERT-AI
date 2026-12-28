@@ -18,6 +18,9 @@ interface ContentRepository {
     /** Development sample chapters of any class and subject. */
     fun observeSampleChapters(): Flow<List<ChapterItem>>
 
+    /** Every chapter on the device, ordered by class. */
+    fun observeAllChapters(): Flow<List<ChapterItem>>
+
     fun observeChapter(chapterId: String): Flow<ChapterDetail?>
 
     fun observeTopic(topicId: String): Flow<TopicDetail?>

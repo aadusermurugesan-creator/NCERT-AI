@@ -7,7 +7,7 @@ import {
   initializeTestEnvironment,
 } from '@firebase/rules-unit-testing';
 import {
-  collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc, updateDoc,
+  collection, deleteDoc, doc, getDoc, getDocs, limit, query, serverTimestamp, setDoc, updateDoc, where,
 } from 'firebase/firestore';
 
 let env;
@@ -109,5 +109,35 @@ describe('field validation', () => {
   test('rejects a missing required field', async () => {
     const { language, ...incomplete } = profile();
     await assertFails(setDoc(userDoc(as('alice')), incomplete));
+  });
+});
+
+describe('AI collections', () => {
+  beforeEach(async () => {
+    await env.withSecurityRulesDisabled(async (context) => {
+      const db = context.firestore();
+      await setDoc(doc(db, 'publishedQuestions', 'q1'), { chapterId: 'c1' });
+      await setDoc(doc(db, 'aiQuestions', 'q1'), { chapterId: 'c1' });
+      await setDoc(doc(db, 'approvedContent', 'c1'), { approved: true });
+      await setDoc(doc(db, 'aiUsage', 'alice_askDoubt'), { dayCount: 1 });
+    });
+  });
+
+  const published = (db) => query(collection(db, 'publishedQuestions'), where('chapterId', '==', 'c1'), limit(50));
+
+  test('signed-in students read published questions only', async () => {
+    await assertSucceeds(getDocs(published(as('alice'))));
+    await assertFails(getDocs(published(anonymous())));
+    await assertFails(getDocs(collection(as('alice'), 'publishedQuestions')));
+    await assertFails(setDoc(doc(as('alice'), 'publishedQuestions', 'q2'), { chapterId: 'c1' }));
+    await assertFails(deleteDoc(doc(as('alice'), 'publishedQuestions', 'q1')));
+  });
+
+  test('server collections are closed to the app', async () => {
+    for (const path of [['aiQuestions', 'q1'], ['approvedContent', 'c1'], ['aiUsage', 'alice_askDoubt']]) {
+      await assertFails(getDoc(doc(as('alice'), ...path)));
+      await assertFails(setDoc(doc(as('alice'), ...path), { x: 1 }));
+      await assertFails(deleteDoc(doc(as('alice'), ...path)));
+    }
   });
 });

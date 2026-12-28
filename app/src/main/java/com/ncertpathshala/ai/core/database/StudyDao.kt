@@ -106,8 +106,15 @@ interface StudyDao {
     @Query("DELETE FROM reading_positions") suspend fun clearReadingPositions()
     @Query("DELETE FROM exam_records") suspend fun clearExamRecords()
 
+    @Query("DELETE FROM audio_positions") suspend fun clearAudioPositions()
+    @Query("DELETE FROM audio_bookmarks") suspend fun clearAudioBookmarks()
+    @Query("DELETE FROM playlists") suspend fun clearPlaylists()
+
     @Transaction
     suspend fun clearPersonalData() {
+        clearAudioPositions()
+        clearAudioBookmarks()
+        clearPlaylists()
         clearBookmarks()
         clearProgress()
         clearNotes()
@@ -116,21 +123,9 @@ interface StudyDao {
     }
 }
 
-/** Audio, download and examination records. Screens start using them in Phases 7 and 8. */
+/** Examination records. Screens start using them in Phase 8. */
 @Dao
 interface RecordsDao {
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun putAudioLesson(row: AudioLessonEntity)
-
-    @Query("SELECT * FROM audio_lessons WHERE chapterId = :chapterId ORDER BY id")
-    fun observeAudioLessons(chapterId: String): Flow<List<AudioLessonEntity>>
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun putDownload(row: DownloadEntity)
-
-    @Query("SELECT * FROM downloads ORDER BY updatedAt DESC")
-    fun observeDownloads(): Flow<List<DownloadEntity>>
-
     @Insert
     suspend fun addExamRecord(row: ExamRecordEntity)
 

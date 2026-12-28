@@ -210,3 +210,29 @@ Removed tests: `SampleContentTest` and `StaticCurriculumRepositoryTest` tested c
 3. Scroll a long section, switch language: the same item stays at the top.
 4. Complete a topic, add a note and bookmark, force stop, reopen: all remain.
 5. Tamil at the largest font on the chapter, lesson and search screens.
+
+## Phases 6 and 7 (2026-12-28)
+Not built with Gradle or the Android SDK.
+
+| Check | Result |
+|---|---|
+| Cloud Functions tests (`npm test`, mocked Claude, in-memory store) | 28 passed |
+| Functions entry point loads; `npm audit` | Loads; 0 vulnerabilities |
+| JVM tests outside Gradle (formula speech, scripts, quiz, sleep timer, audio cache, AI parsing, content pack, strings and earlier tests) | 48 passed |
+| Syntax of all Kotlin files; new data, feature and navigation code type-checked against hand-written stand-ins | Passed |
+| Firestore rules tests (extended for the AI collections) | NOT RUN (emulator needs Java 25) |
+| Gradle build, KSP (Room, Hilt), lint, instrumented tests | NOT RUN |
+| Live Claude calls, deployed functions, App Check | BLOCKED |
+
+The stand-ins check this project's own code. They cannot show that library calls compile.
+
+### Manual checks for audio (phone)
+1. English and Tamil lessons play; remove the Tamil voice and check the message and Install button.
+2. Lock the screen and press Home: playback continues; notification and lock-screen buttons work.
+3. Bluetooth headset play, pause and skip; incoming call pauses; unplugging headphones pauses.
+4. Every speed; rewind, forward, previous and next part.
+5. Download, enable airplane mode, play.
+6. Stop mid-lesson, force stop, play again: it resumes.
+7. Sleep timer of 5 minutes with the app closed.
+8. Audio quiz: notice, answer, no answer, leave the screen.
+9. Add a bookmark and a playlist; play both; delete a download.

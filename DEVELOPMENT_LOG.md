@@ -68,3 +68,16 @@ Reported by the user: CI run #2 (branch phase2) green and phone checks passed.
 - kotlinx-serialization-json 1.12.0: latest stable on the project's GitHub releases, built with Kotlin 2.4.10. Only the runtime is used.
 - Schemas are exported with the `room.schemaLocation` KSP argument rather than the Room Gradle plugin, to avoid another build plugin.
 - Kotlin and AGP versions are unchanged.
+
+## 2026-12-28: Phases 6 and 7
+| Item | Version | Checked against |
+|---|---|---|
+| Media3 (exoplayer, session) | 1.11.2 | developer.android.com/jetpack/androidx/releases/media3; signatures in the 1.11.2 source |
+| firebase-functions (Android) | 23.0.1 from BoM 35.3.0 | Firebase Android release notes; source on GitHub (main branch) |
+| @anthropic-ai/sdk, firebase-functions, firebase-admin | 1.25.0, 7.4.1, 14.7.0 | npm registry; lock file committed |
+| Model and request shape | claude-opus-5-6, `output_config.format` and `effort` | platform.claude.com models, structured outputs and migration pages; SDK types |
+
+- Thinking is always on for this model and it rejects `temperature`, so neither is sent.
+- TTS is Android `TextToSpeech.synthesizeToFile`: no key, offline after the voice is installed.
+- Database version 3: the two audio tables (never written before) were recreated without a chapter foreign key, so download records survive a content update; listening tables added.
+- Sample pack version 2 adds explanations for the quiz.

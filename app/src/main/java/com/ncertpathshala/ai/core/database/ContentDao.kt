@@ -41,6 +41,9 @@ data class BlockRow(val id: String, val titleEn: String, val titleTa: String, va
 
 data class OptionRow(
     val questionId: String,
+    val chapterId: String,
+    val explanationEn: String?,
+    val explanationTa: String?,
     val isSample: Boolean,
     val questionEn: String,
     val questionTa: String,
@@ -160,6 +163,20 @@ interface ContentDao {
 
     @Query(
         """
+        SELECT c.id AS id, c.number AS number, s.isSample AS isSample, en.text AS titleEn, ta.text AS titleTa
+        FROM chapters c
+        JOIN books b ON b.id = c.bookId
+        JOIN classes k ON k.id = b.classId
+        JOIN source_documents s ON s.id = b.sourceId
+        JOIN translations en ON en.entityId = c.id AND en.field = 'title' AND en.language = 'en'
+        JOIN translations ta ON ta.entityId = c.id AND ta.field = 'title' AND ta.language = 'ta'
+        ORDER BY k.level, c.number, c.id
+        """,
+    )
+    fun observeAllChapters(): Flow<List<ChapterRow>>
+
+    @Query(
+        """
         SELECT c.id AS id, k.level AS classLevel, b.subjectId AS subjectId, c.sourceRef AS sourceRef,
             s.title AS sourceTitle, s.publisher AS publisher, s.edition AS edition, s.license AS license,
             s.isSample AS isSample, en.text AS titleEn, ta.text AS titleTa
@@ -257,7 +274,8 @@ interface ContentDao {
     /** One row per option of every multiple-choice question, in display order. */
     @Query(
         """
-        SELECT q.id AS questionId, s.isSample AS isSample, qen.text AS questionEn, qta.text AS questionTa,
+        SELECT q.id AS questionId, q.chapterId AS chapterId, een.text AS explanationEn,
+            eta.text AS explanationTa, s.isSample AS isSample, qen.text AS questionEn, qta.text AS questionTa,
             a.isCorrect AS isCorrect, aen.text AS optionEn, ata.text AS optionTa
         FROM questions q
         JOIN answers a ON a.questionId = q.id
@@ -268,6 +286,8 @@ interface ContentDao {
         JOIN translations qta ON qta.entityId = q.id AND qta.field = 'text' AND qta.language = 'ta'
         JOIN translations aen ON aen.entityId = a.id AND aen.field = 'text' AND aen.language = 'en'
         JOIN translations ata ON ata.entityId = a.id AND ata.field = 'text' AND ata.language = 'ta'
+        LEFT JOIN translations een ON een.entityId = q.id AND een.field = 'explanation' AND een.language = 'en'
+        LEFT JOIN translations eta ON eta.entityId = q.id AND eta.field = 'explanation' AND eta.language = 'ta'
         WHERE q.type = 'MCQ'
         ORDER BY q.chapterId, q.position, q.id, a.position
         """,

@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.ncertpathshala.ai.core.database.NoteEntity
 import com.ncertpathshala.ai.core.database.PathshalaDatabase
+import com.ncertpathshala.ai.core.database.PlaylistEntity
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -40,7 +41,7 @@ class MigrationTest {
     }
 
     @Test
-    fun migratingFromOneToTwoKeepsDataAndAddsNotes() = runBlocking {
+    fun migratingFromOneKeepsDataAndAddsTheNewTables() = runBlocking {
         val database = PathshalaDatabase.build(context, name)
         try {
             val dao = database.studyDao()
@@ -49,7 +50,14 @@ class MigrationTest {
             assertEquals(listOf("t1"), dao.observeCompletedTopicIds().first())
             dao.putNote(NoteEntity("t1", "c1", "note", 7))
             assertEquals("note", dao.observeNote("t1").first())
-            assertEquals(2, database.openHelper.readableDatabase.version)
+            val audio = database.audioDao()
+            val playlist = audio.addPlaylist(PlaylistEntity(name = "Revision"))
+            audio.addToPlaylist(playlist, "c1.NOTES.en")
+            audio.addToPlaylist(playlist, "c1.NOTES.en")
+            assertEquals(1, audio.observePlaylistItems().first().size)
+            audio.removePlaylist(playlist)
+            assertEquals(emptyList<Any>(), audio.observePlaylistItems().first())
+            assertEquals(3, database.openHelper.readableDatabase.version)
         } finally {
             database.close()
         }

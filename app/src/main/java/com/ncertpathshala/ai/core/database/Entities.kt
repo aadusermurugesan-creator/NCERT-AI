@@ -168,24 +168,16 @@ data class BookmarkEntity(@PrimaryKey val itemId: String, val itemType: String, 
 @Entity(tableName = "student_progress", indices = [Index(value = ["chapterId"])])
 data class ProgressEntity(@PrimaryKey val topicId: String, val chapterId: String, val completedAt: Long)
 
-/** Filled from Phase 7, when audio is generated. */
-@Entity(
-    tableName = "audio_lessons",
-    foreignKeys = [
-        ForeignKey(
-            entity = ChapterEntity::class,
-            parentColumns = ["id"],
-            childColumns = ["chapterId"],
-            onDelete = ForeignKey.CASCADE,
-        ),
-    ],
-    indices = [Index(value = ["chapterId"])],
-)
+/**
+ * A generated audio lesson. No foreign key to chapters: a new content pack replaces
+ * them, and the record is needed to regenerate the audio afterwards.
+ */
+@Entity(tableName = "audio_lessons", indices = [Index(value = ["chapterId"])])
 data class AudioLessonEntity(
     @PrimaryKey val id: String,
     val chapterId: String,
     val language: String,
-    val contentVersion: Int,
+    val contentHash: String,
 )
 
 @Entity(
@@ -232,3 +224,40 @@ data class ReadingPositionEntity(
     val itemIndex: Int,
     val updatedAt: Long,
 )
+
+/* Added in database version 3. */
+
+/** Where listening to a lesson stopped. */
+@Entity(tableName = "audio_positions")
+data class AudioPositionEntity(
+    @PrimaryKey val lessonId: String,
+    val itemIndex: Int,
+    val positionMs: Long,
+    val updatedAt: Long,
+)
+
+@Entity(tableName = "audio_bookmarks")
+data class AudioBookmarkEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val lessonId: String,
+    val itemIndex: Int,
+    val positionMs: Long,
+    val createdAt: Long,
+)
+
+@Entity(tableName = "playlists")
+data class PlaylistEntity(@PrimaryKey(autoGenerate = true) val id: Long = 0, val name: String)
+
+@Entity(
+    tableName = "playlist_items",
+    primaryKeys = ["playlistId", "lessonId"],
+    foreignKeys = [
+        ForeignKey(
+            entity = PlaylistEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["playlistId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+)
+data class PlaylistItemEntity(val playlistId: Long, val lessonId: String, val position: Int)

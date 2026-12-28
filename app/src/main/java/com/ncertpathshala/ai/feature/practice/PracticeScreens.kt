@@ -21,6 +21,7 @@ fun PracticeScreen(onOpen: (String) -> Unit) {
     ScreenColumn(stringResource(R.string.practice_title), "screen_practice") {
         listOf(
             Routes.QUIZ to R.string.practice_quiz,
+            Routes.AI_PRACTICE to R.string.ai_practice_title,
             Routes.PYQ to R.string.practice_pyq,
             Routes.MOCK to R.string.practice_mock,
             Routes.ANALYTICS to R.string.practice_analytics,

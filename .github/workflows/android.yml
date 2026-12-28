@@ -159,6 +159,26 @@ jobs:
           firestore-tests/node_modules/.bin/firebase emulators:exec
           --project demo-pathshala --only firestore "npm --prefix firestore-tests test"
 
+  # Mocked Claude and an in-memory store: no key, project or network access to the API.
+  functions:
+    name: Cloud Functions tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - run: npm ci --prefix functions
+
+      - run: npm test --prefix functions
+
+      # Loads the entry point, so a wiring mistake fails here and not at deploy time.
+      - run: node -e "import('./index.js')"
+        working-directory: functions
+
   accounts:
     name: Account tests (Firebase emulators, API 34)
     runs-on: ubuntu-latest
@@ -218,7 +238,7 @@ jobs:
 
   publish:
     name: Publish tester APK
-    needs: [build, instrumented, firestore-rules, accounts]
+    needs: [build, instrumented, firestore-rules, accounts, functions]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v7

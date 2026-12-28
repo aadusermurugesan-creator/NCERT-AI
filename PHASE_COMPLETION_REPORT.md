@@ -86,3 +86,17 @@ Not done: cloud synchronisation of content (no approved content to distribute) a
 | Offline lessons open | Manual | NOT RUN |
 | Progress calculation | StudyRulesTest | Passed outside Gradle |
 | Position kept on language change; small and large screens | Manual | NOT RUN |
+
+## Phase 6: implemented, not verified; live AI BLOCKED
+1. Cloud Functions: doubt assistant, question generation, review and pending list (`functions/`).
+2. Approved-source grounding, quote verification, structured output, checking pass, duplicate and translation checks, rate limits, App Check.
+3. App: assistant with follow-ups in Tamil and English, AI practice from reviewed questions only.
+
+Verified only with mocks: secure invocation logic, JSON parsing, invalid output, failures, duplicates, language checks, source grounding. Not verified: real model behaviour.
+
+## Phase 7: implemented, not verified
+1. Lesson scripts with formula-to-speech, on-device Tamil and English TTS to files, cache with regeneration on content change.
+2. Media3 background service, speeds, resume, bookmarks, playlists, sleep timer, downloads.
+3. Spoken multiple-choice quiz with a safety notice.
+
+No audio has been generated or played.

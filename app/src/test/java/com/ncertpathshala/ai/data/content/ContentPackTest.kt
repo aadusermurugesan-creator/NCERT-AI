@@ -49,6 +49,13 @@ class ContentPackTest {
     }
 
     @Test
+    fun explanationsAreOptionalButNeverOneLanguageOnly() {
+        assertEquals(6, rows.translations.count { it.field == "explanation" })
+        val oneLanguage = json.replaceFirst(Regex("\"explanation\": \\{\\s*\"en\""), "\"explanation\": {\"xx\"")
+        assertThrows(ContentFormatException::class.java) { parseContentPack(oneLanguage) }
+    }
+
+    @Test
     fun badPacksAreRejected() {
         listOf(
             "not json",

@@ -23,9 +23,10 @@ import com.ncertpathshala.ai.domain.model.StudyPosition
 import com.ncertpathshala.ai.domain.model.Subject
 import com.ncertpathshala.ai.domain.model.SubjectArea
 import com.ncertpathshala.ai.feature.ai.AiAssistantScreen
+import com.ncertpathshala.ai.feature.ai.AiPracticeScreen
+import com.ncertpathshala.ai.feature.ai.AiPracticeViewModel
+import com.ncertpathshala.ai.feature.ai.AiViewModel
 import com.ncertpathshala.ai.feature.analytics.AnalyticsScreen
-import com.ncertpathshala.ai.feature.audio.ListenScreen
-import com.ncertpathshala.ai.feature.audio.PlayerScreen
 import com.ncertpathshala.ai.feature.auth.AuthViewModel
 import com.ncertpathshala.ai.feature.auth.ForgotPasswordScreen
 import com.ncertpathshala.ai.feature.auth.LoginScreen
@@ -45,7 +46,6 @@ import com.ncertpathshala.ai.feature.practice.MockTestScreen
 import com.ncertpathshala.ai.feature.practice.PracticeScreen
 import com.ncertpathshala.ai.feature.practice.PreviousYearQuestionsScreen
 import com.ncertpathshala.ai.feature.profile.AccountUiState
-import com.ncertpathshala.ai.feature.profile.DownloadsScreen
 import com.ncertpathshala.ai.feature.profile.ProfileScreen
 import com.ncertpathshala.ai.feature.profile.SettingsScreen
 import com.ncertpathshala.ai.feature.subjects.SubjectSelectionScreen
@@ -84,12 +84,7 @@ internal fun NavGraphBuilder.pathshalaGraph(
             onSearch = { open(Routes.SEARCH) },
         )
     }
-    composable(TopLevelDestination.LISTEN.route) {
-        ListenScreen(
-            onOpenPlayer = { open(Routes.PLAYER) },
-            onOpenDownloads = { open(Routes.DOWNLOADS) },
-        )
-    }
+    audioGraph(settingsState, onUpdateSettings, open, back, onOpenTab)
     composable(TopLevelDestination.PRACTICE.route) { PracticeScreen(onOpen = open) }
     composable(TopLevelDestination.PROFILE.route) {
         ProfileScreen(
@@ -196,14 +191,23 @@ internal fun NavGraphBuilder.pathshalaGraph(
     }
     learningGraph(navController, open, back)
 
-    composable(Routes.PLAYER) {
-        PlayerScreen(
-            speed = settingsState.value.playbackSpeed,
-            onSpeedSelected = { speed -> onUpdateSettings { it.copy(playbackSpeed = speed) } },
+    composable(Routes.AI_ASSISTANT) {
+        val viewModel: AiViewModel = hiltViewModel()
+        val chapters by viewModel.chapters.collectAsStateWithLifecycle()
+        val chapterId by viewModel.chapterId.collectAsStateWithLifecycle()
+        val state by viewModel.state.collectAsStateWithLifecycle()
+        AiAssistantScreen(
+            chapters = chapters,
+            chapterId = chapterId,
+            state = state,
+            onSelectChapter = viewModel::selectChapter,
+            onDraftChanged = viewModel::setDraft,
+            onStyleSelected = viewModel::setStyle,
+            onSend = viewModel::send,
+            onSignIn = { open(Routes.LOGIN) },
             onBack = back,
         )
     }
-    composable(Routes.AI_ASSISTANT) { AiAssistantScreen(onBack = back) }
     composable(Routes.PYQ) { PreviousYearQuestionsScreen(onBack = back) }
     composable(Routes.MOCK) {
         MockExamScreen(onStartSample = { open(Routes.MOCK_TEST) }, onBack = back)
@@ -225,6 +229,18 @@ internal fun NavGraphBuilder.pathshalaGraph(
             MockTestScreen(questions, onSubmitted = { showResult(Routes.MOCK_TEST, it) }, onBack = back)
         }
     }
+    composable(Routes.AI_PRACTICE) {
+        val viewModel: AiPracticeViewModel = hiltViewModel()
+        val chapters by viewModel.chapters.collectAsStateWithLifecycle()
+        val state by viewModel.state.collectAsStateWithLifecycle()
+        AiPracticeScreen(
+            chapters = chapters,
+            state = state,
+            onSelectChapter = viewModel::load,
+            onFinished = { showResult(Routes.AI_PRACTICE, it) },
+            onBack = back,
+        )
+    }
     composable(
         route = Routes.RESULT,
         arguments = listOf("correct", "incorrect", "unanswered").map { name ->
@@ -243,9 +259,6 @@ internal fun NavGraphBuilder.pathshalaGraph(
 
     composable(Routes.ANALYTICS) {
         AnalyticsScreen(onPractise = { open(Routes.QUIZ) }, onBack = back)
-    }
-    composable(Routes.DOWNLOADS) {
-        DownloadsScreen(onOpenListen = { onOpenTab(TopLevelDestination.LISTEN) }, onBack = back)
     }
     composable(Routes.SETTINGS) {
         SettingsScreen(

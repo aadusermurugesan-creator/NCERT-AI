@@ -47,6 +47,9 @@ class RoomContentRepository @Inject constructor(
     override fun observeSampleChapters(): Flow<List<ChapterItem>> =
         whenReady { dao.observeSampleChapters() }.map { it.map(::chapter) }
 
+    override fun observeAllChapters(): Flow<List<ChapterItem>> =
+        whenReady { dao.observeAllChapters() }.map { it.map(::chapter) }
+
     override fun observeChapter(chapterId: String): Flow<ChapterDetail?> = whenReady {
         combine(
             dao.observeChapter(chapterId),
@@ -113,6 +116,10 @@ class RoomContentRepository @Inject constructor(
                     options = options.map { LocalizedText(it.optionEn, it.optionTa) },
                     correctIndex = options.indexOfFirst { it.isCorrect },
                     isSample = options.first().isSample,
+                    chapterId = options.first().chapterId,
+                    explanation = options.first().explanationEn?.let { en ->
+                        options.first().explanationTa?.let { ta -> LocalizedText(en, ta) }
+                    },
                 )
             }
         }

@@ -7,9 +7,12 @@ import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-/** Version history: 1 = content, bookmarks and progress; 2 = notes and reading positions. */
+/**
+ * Version history: 1 = content, bookmarks and progress; 2 = notes and reading positions;
+ * 3 = audio lessons without a chapter key, listening positions, audio bookmarks and playlists.
+ */
 @Database(
-    version = 2,
+    version = 3,
     exportSchema = true,
     entities = [
         ClassEntity::class,
@@ -31,6 +34,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ExamRecordEntity::class,
         NoteEntity::class,
         ReadingPositionEntity::class,
+        AudioPositionEntity::class,
+        AudioBookmarkEntity::class,
+        PlaylistEntity::class,
+        PlaylistItemEntity::class,
     ],
 )
 abstract class PathshalaDatabase : RoomDatabase() {
@@ -39,6 +46,8 @@ abstract class PathshalaDatabase : RoomDatabase() {
     abstract fun studyDao(): StudyDao
 
     abstract fun recordsDao(): RecordsDao
+
+    abstract fun audioDao(): AudioDao
 
     companion object {
         const val NAME = "pathshala.db"
@@ -62,10 +71,46 @@ abstract class PathshalaDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                // Versions 1 and 2 never wrote to the two audio tables, so nothing is lost.
+                db.execSQL(
+                    "DROP TABLE IF EXISTS `downloads`",
+                )
+                db.execSQL(
+                    "DROP TABLE IF EXISTS `audio_lessons`",
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `audio_lessons` (`id` TEXT NOT NULL, `chapterId` TEXT NOT NULL, `language` TEXT NOT NULL, `contentHash` TEXT NOT NULL, PRIMARY KEY(`id`))",
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_audio_lessons_chapterId` ON `audio_lessons` (`chapterId`)",
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `downloads` (`id` TEXT NOT NULL, `audioLessonId` TEXT NOT NULL, `status` TEXT NOT NULL, `filePath` TEXT, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`audioLessonId`) REFERENCES `audio_lessons`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_downloads_audioLessonId` ON `downloads` (`audioLessonId`)",
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `audio_positions` (`lessonId` TEXT NOT NULL, `itemIndex` INTEGER NOT NULL, `positionMs` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`lessonId`))",
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `audio_bookmarks` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `lessonId` TEXT NOT NULL, `itemIndex` INTEGER NOT NULL, `positionMs` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL)",
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `playlists` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL)",
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `playlist_items` (`playlistId` INTEGER NOT NULL, `lessonId` TEXT NOT NULL, `position` INTEGER NOT NULL, PRIMARY KEY(`playlistId`, `lessonId`), FOREIGN KEY(`playlistId`) REFERENCES `playlists`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+                )
+            }
+        }
+
         /** No destructive fallback: a missing migration must fail rather than delete data. */
         fun build(context: Context, name: String = NAME): PathshalaDatabase =
             Room.databaseBuilder(context, PathshalaDatabase::class.java, name)
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .build()
     }
 }

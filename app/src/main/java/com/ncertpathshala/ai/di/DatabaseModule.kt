@@ -1,6 +1,7 @@
 package com.ncertpathshala.ai.di
 
 import android.content.Context
+import com.ncertpathshala.ai.core.database.AudioDao
 import com.ncertpathshala.ai.core.database.ContentDao
 import com.ncertpathshala.ai.core.database.PathshalaDatabase
 import com.ncertpathshala.ai.core.database.RecordsDao
@@ -24,6 +25,9 @@ object DatabaseModule {
 
     @Provides
     fun studyDao(database: PathshalaDatabase): StudyDao = database.studyDao()
+
+    @Provides
+    fun audioDao(database: PathshalaDatabase): AudioDao = database.audioDao()
 
     @Provides
     fun recordsDao(database: PathshalaDatabase): RecordsDao = database.recordsDao()

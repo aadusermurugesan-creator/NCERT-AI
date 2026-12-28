@@ -9,6 +9,13 @@ service cloud.firestore {
       allow create, update: if isOwner(userId) && isValidProfile(request.resource.data);
       // No "list": nobody can query other people's profiles.
     }
+
+    // AI practice questions that a reviewer approved. Only the server writes them.
+    // approvedContent, aiQuestions and aiUsage have no rule, so the app cannot touch them.
+    match /publishedQuestions/{questionId} {
+      allow get: if request.auth != null;
+      allow list: if request.auth != null && request.query.limit <= 50;
+    }
   }
 
   function isOwner(userId) {

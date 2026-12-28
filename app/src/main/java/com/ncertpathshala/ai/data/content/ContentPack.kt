@@ -130,6 +130,8 @@ private class PackReader {
         }
         questions += QuestionEntity(id, chapterId, type, position)
         translate(id, "text", question)
+        // Optional, but never in one language only.
+        if (question["explanation"] != null) translate(id, "explanation", question)
 
         val options = question.objects("answers")
         val expected = if (isChoice) OPTION_COUNT else 1

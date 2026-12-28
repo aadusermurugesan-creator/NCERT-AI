@@ -77,6 +77,8 @@ data class McqQuestion(
     val options: List<LocalizedText>,
     val correctIndex: Int,
     val isSample: Boolean,
+    val chapterId: String = "",
+    val explanation: LocalizedText? = null,
 )
 
 /** A chapter, topic, note or question shown in search results and bookmarks. */

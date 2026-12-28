@@ -2,7 +2,7 @@
 
 | ID | Severity | Issue |
 |---|---|---|
-| 1 | High | Phases 3 to 5 have not been compiled by the Android toolchain, linted or run. Expect errors on the first build. |
+| 1 | High | Phases 3 to 7 have not been compiled by the Android toolchain, linted or run. Expect errors on the first build. |
 | 2 | Medium (risk) | Firebase BoM 35.3.0 and google-services 4.6.0 are unproven with this toolchain. |
 | 3 | Medium | Tamil text is a draft and needs review by a native reader. |
 | 4 | Medium (risk) | Long Tamil labels and large fonts have not been checked on a device. |
@@ -24,12 +24,24 @@
 | 20 | Medium | Only development sample content exists: two sample chapters. Most classes and subjects show "coming soon". |
 | 21 | Low | `app/schemas/` is empty until the first build. The migration test builds version 1 from SQL kept in the test, because version 1 was never released or exported. |
 | 22 | Low | No cloud synchronisation of content or study data (progress sync is Phase 9). |
-| 23 | Low | Audio, download and examination tables exist but no screen uses them yet (Phases 7 and 8). Quiz and test scores are still not saved. |
+| 23 | Low | Examination tables exist but no screen uses them yet (Phase 8). Quiz and test scores are still not saved. |
 | 24 | Low | Search is a substring match (no ranking or stemming), limited to 50 results. Case is ignored for English letters only. |
 | 25 | Low | Reading position is stored per list item, not per line. "Continue reading" on a chapter appears only for the most recently read chapter. |
 | 26 | Low | A content pack cannot be removed once imported without a code change. |
 | 27 | Low | No Compose test covers notes, bookmarks, completion or a language change on a lesson screen; the repositories are covered by instrumented tests. |
+| 28 | High (blocked) | Live AI has never run: no Claude call, deployed function or App Check token has been tried. |
+| 29 | Medium | AI checks reduce wrong answers but cannot prove them right. A person must review generated questions; doubt answers are not reviewed. |
+| 30 | Medium | Cost: each student is limited, but there is no global daily cap, and anyone can register. Set spend limits and keep App Check enforced. |
+| 31 | Medium (risk) | Media3 1.11.2 and firebase-functions have not been built in this project. Background, lock screen, Bluetooth and interruption behaviour are untested. |
+| 32 | Medium | Tamil pronunciation, unit words and formula wording are a draft; they depend on the phone's voice and need a native listener. |
+| 33 | Medium | Lessons are stored as uncompressed WAV with no size limit or automatic clean-up. Every played lesson stays until deleted. |
+| 34 | Low | Audio is generated only while the app process lives; a long download stops if Android ends it, and is then marked failed. |
+| 35 | Low | After the app is closed and the service stops, a Bluetooth play button does not restart the last lesson. |
+| 36 | Low | The audio quiz stops if the screen is turned off or left, and uses only questions on the device (not AI ones). |
+| 37 | Low | No previous-year question audio: there are no verified questions. |
+| 38 | Low | Daily revision takes the last-read chapter, then others in class order (5 at most); it does not use performance data (Phase 9). |
+| 39 | Low | The assistant conversation is not saved, and retrieval is lexical within one chosen chapter. |
 
 ## To resolve before later phases
 - Approved and licensed NCERT source material (Phase 4). Do not copy textbook content without permission.
-- Firebase project (needed to verify Phase 3) and Claude API access behind a cloud function (Phase 6). No keys go into the APK.
+- Firebase project (Blaze for functions) and an Anthropic API key held as a Functions secret. No keys go into the APK.
