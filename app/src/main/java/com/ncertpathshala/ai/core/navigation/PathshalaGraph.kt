@@ -15,10 +15,10 @@ import androidx.navigation.navArgument
 import com.ncertpathshala.ai.R
 import com.ncertpathshala.ai.core.common.ErrorState
 import com.ncertpathshala.ai.core.common.ScreenColumn
-import com.ncertpathshala.ai.data.sample.SampleContent
-import com.ncertpathshala.ai.data.sample.Score
 import com.ncertpathshala.ai.domain.model.AppSettings
 import com.ncertpathshala.ai.domain.model.AuthState
+import com.ncertpathshala.ai.domain.model.McqQuestion
+import com.ncertpathshala.ai.domain.model.Score
 import com.ncertpathshala.ai.domain.model.StudyPosition
 import com.ncertpathshala.ai.domain.model.Subject
 import com.ncertpathshala.ai.domain.model.SubjectArea
@@ -31,12 +31,13 @@ import com.ncertpathshala.ai.feature.auth.ForgotPasswordScreen
 import com.ncertpathshala.ai.feature.auth.LoginScreen
 import com.ncertpathshala.ai.feature.auth.RegistrationScreen
 import com.ncertpathshala.ai.feature.chapters.ChapterSelectionScreen
-import com.ncertpathshala.ai.feature.chapters.TopicSelectionScreen
 import com.ncertpathshala.ai.feature.classes.ClassSelectionScreen
 import com.ncertpathshala.ai.feature.home.HomeActions
 import com.ncertpathshala.ai.feature.home.HomeRoute
-import com.ncertpathshala.ai.feature.learning.LearningContentScreen
-import com.ncertpathshala.ai.feature.learning.QuestionAnswerScreen
+import com.ncertpathshala.ai.feature.learning.ChapterListViewModel
+import com.ncertpathshala.ai.feature.learning.LoadContent
+import com.ncertpathshala.ai.feature.learning.LoadState
+import com.ncertpathshala.ai.feature.learning.PracticeQuestionsViewModel
 import com.ncertpathshala.ai.feature.practice.ExamResultScreen
 import com.ncertpathshala.ai.feature.practice.McqPracticeScreen
 import com.ncertpathshala.ai.feature.practice.MockExamScreen
@@ -44,7 +45,6 @@ import com.ncertpathshala.ai.feature.practice.MockTestScreen
 import com.ncertpathshala.ai.feature.practice.PracticeScreen
 import com.ncertpathshala.ai.feature.practice.PreviousYearQuestionsScreen
 import com.ncertpathshala.ai.feature.profile.AccountUiState
-import com.ncertpathshala.ai.feature.profile.BookmarksScreen
 import com.ncertpathshala.ai.feature.profile.DownloadsScreen
 import com.ncertpathshala.ai.feature.profile.ProfileScreen
 import com.ncertpathshala.ai.feature.profile.SettingsScreen
@@ -81,6 +81,7 @@ internal fun NavGraphBuilder.pathshalaGraph(
         ClassSelectionScreen(
             screenTag = "screen_learn",
             onClassSelected = { open(Routes.subjects(it)) },
+            onSearch = { open(Routes.SEARCH) },
         )
     }
     composable(TopLevelDestination.LISTEN.route) {
@@ -181,37 +182,19 @@ internal fun NavGraphBuilder.pathshalaGraph(
             LaunchedEffect(classLevel, subject) {
                 onUpdateSettings { it.copy(lastPosition = StudyPosition(classLevel, subject)) }
             }
+            val viewModel: ChapterListViewModel = hiltViewModel()
+            val state by viewModel.state.collectAsStateWithLifecycle()
             ChapterSelectionScreen(
                 classLevel = classLevel,
                 subject = subject,
-                onOpenSample = { open(Routes.TOPICS) },
+                state = state,
+                onRetry = viewModel::retry,
+                onOpenChapter = { open(Routes.chapter(it)) },
                 onBack = back,
             )
         }
     }
-    composable(Routes.TOPICS) {
-        TopicSelectionScreen(onTopicSelected = { open(Routes.content(it)) }, onBack = back)
-    }
-    composable(Routes.CONTENT) { entry ->
-        val topic = SampleContent.topic(entry.arguments?.getString("topicId"))
-        if (topic == null) {
-            UnavailableScreen(onGoHome = { onOpenTab(TopLevelDestination.HOME) })
-        } else {
-            LearningContentScreen(
-                topic = topic,
-                bookmarked = topic.id in settingsState.value.bookmarkedTopicIds,
-                onToggleBookmark = {
-                    onUpdateSettings {
-                        val ids = it.bookmarkedTopicIds
-                        it.copy(bookmarkedTopicIds = if (topic.id in ids) ids - topic.id else ids + topic.id)
-                    }
-                },
-                onOpenQuestions = { open(Routes.qa(topic.id)) },
-                onBack = back,
-            )
-        }
-    }
-    composable(Routes.QA) { QuestionAnswerScreen(onBack = back) }
+    learningGraph(navController, open, back)
 
     composable(Routes.PLAYER) {
         PlayerScreen(
@@ -233,10 +216,14 @@ internal fun NavGraphBuilder.pathshalaGraph(
         }
     }
     composable(Routes.QUIZ) {
-        McqPracticeScreen(onFinished = { showResult(Routes.QUIZ, it) }, onBack = back)
+        PracticeQuestions(back) { questions ->
+            McqPracticeScreen(questions, onFinished = { showResult(Routes.QUIZ, it) }, onBack = back)
+        }
     }
     composable(Routes.MOCK_TEST) {
-        MockTestScreen(onSubmitted = { showResult(Routes.MOCK_TEST, it) }, onBack = back)
+        PracticeQuestions(back) { questions ->
+            MockTestScreen(questions, onSubmitted = { showResult(Routes.MOCK_TEST, it) }, onBack = back)
+        }
     }
     composable(
         route = Routes.RESULT,
@@ -257,14 +244,6 @@ internal fun NavGraphBuilder.pathshalaGraph(
     composable(Routes.ANALYTICS) {
         AnalyticsScreen(onPractise = { open(Routes.QUIZ) }, onBack = back)
     }
-    composable(Routes.BOOKMARKS) {
-        BookmarksScreen(
-            bookmarkedIds = settingsState.value.bookmarkedTopicIds,
-            onOpen = { open(Routes.content(it)) },
-            onRemove = { id -> onUpdateSettings { it.copy(bookmarkedTopicIds = it.bookmarkedTopicIds - id) } },
-            onBack = back,
-        )
-    }
     composable(Routes.DOWNLOADS) {
         DownloadsScreen(onOpenListen = { onOpenTab(TopLevelDestination.LISTEN) }, onBack = back)
     }
@@ -275,6 +254,21 @@ internal fun NavGraphBuilder.pathshalaGraph(
             onShowOnboarding = { onUpdateSettings { it.copy(onboardingDone = false) } },
             onBack = back,
         )
+    }
+}
+
+@Composable
+private fun PracticeQuestions(onBack: () -> Unit, content: @Composable (List<McqQuestion>) -> Unit) {
+    val viewModel: PracticeQuestionsViewModel = hiltViewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val current = state
+    if (current is LoadState.Ready) {
+        // Composed only once loaded, so the screen's saved answers can be restored.
+        content(current.value)
+    } else {
+        ScreenColumn(stringResource(R.string.practice_title), "screen_loading_questions", onBack = onBack) {
+            LoadContent(current, viewModel::retry) {}
+        }
     }
 }
 

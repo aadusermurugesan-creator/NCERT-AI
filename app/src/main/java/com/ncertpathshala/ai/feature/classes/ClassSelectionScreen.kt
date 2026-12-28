@@ -14,8 +14,16 @@ fun ClassSelectionScreen(
     screenTag: String,
     onClassSelected: (Int) -> Unit,
     onBack: (() -> Unit)? = null,
+    onSearch: (() -> Unit)? = null,
 ) {
     ScreenColumn(stringResource(R.string.classes_title), screenTag, onBack = onBack) {
+        if (onSearch != null) {
+            SecondaryButton(
+                text = stringResource(R.string.search_title),
+                onClick = onSearch,
+                modifier = Modifier.testTag("learn_search"),
+            )
+        }
         CurriculumContent { curriculum ->
             curriculum.classLevels.forEach { level ->
                 SecondaryButton(

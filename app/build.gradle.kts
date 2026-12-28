@@ -11,6 +11,11 @@ if (file("google-services.json").exists()) {
     apply(plugin = libs.plugins.google.services.get().pluginId)
 }
 
+// Room writes one JSON file per database version here. Commit them: they are the schema history.
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 android {
     namespace = "com.ncertpathshala.ai"
 
@@ -77,6 +82,10 @@ dependencies {
     implementation(libs.coroutines.play.services)
     debugImplementation(libs.firebase.appcheck.debug)
     releaseImplementation(libs.firebase.appcheck.playintegrity)
+
+    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)
+    implementation(libs.serialization.json)
 
     implementation(libs.hilt.android)
     implementation(libs.androidx.hilt.viewmodel.compose)

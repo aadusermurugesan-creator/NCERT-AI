@@ -1,0 +1,406 @@
+{
+ "formatVersion": 1,
+ "packId": "dev-sample",
+ "version": 1,
+ "source": {
+  "id": "dev-sample-source",
+  "title": "Development sample (not NCERT material)",
+  "publisher": "NCERT Pathshala AI development team",
+  "edition": "Sample 1",
+  "license": "Original text written for this project",
+  "isSample": true
+ },
+ "books": [
+  {
+   "id": "sample_book_physics_8",
+   "classLevel": 8,
+   "subject": "PHYSICS",
+   "chapters": [
+    {
+     "id": "sample_ch_motion",
+     "number": 1,
+     "sourceRef": "Development sample, chapter 1",
+     "title": {
+      "en": "Measuring motion (sample)",
+      "ta": "இயக்கத்தை அளத்தல் (மாதிரி)"
+     },
+     "topics": [
+      {
+       "id": "sample_topic_1",
+       "title": {
+        "en": "Distance and displacement",
+        "ta": "தொலைவும் இடப்பெயர்ச்சியும்"
+       },
+       "body": {
+        "en": "Distance is the total length of the path an object travels. Displacement is the straight line change from the starting point to the end point, together with its direction.\n\nIf you walk 3 m east and then 3 m west, you have travelled a distance of 6 m, but your displacement is zero.",
+        "ta": "ஒரு பொருள் கடந்த பாதையின் மொத்த நீளம் தொலைவு எனப்படும். தொடக்கப் புள்ளியிலிருந்து இறுதிப் புள்ளிக்கு உள்ள நேர்க்கோட்டு மாற்றமும் அதன் திசையும் சேர்ந்தது இடப்பெயர்ச்சி.\n\nநீங்கள் 3 மீ கிழக்கே நடந்து, பின்னர் 3 மீ மேற்கே திரும்பினால், கடந்த தொலைவு 6 மீ; ஆனால் இடப்பெயர்ச்சி சுழி."
+       },
+       "concepts": [
+        {
+         "id": "sample_concept_scalar",
+         "title": {
+          "en": "Scalar and vector",
+          "ta": "அளவுரு மற்றும் திசையன்"
+         },
+         "body": {
+          "en": "Distance has only a size, so it is a scalar. Displacement has size and direction, so it is a vector.",
+          "ta": "தொலைவுக்கு அளவு மட்டுமே உண்டு; எனவே அது அளவுரு (ஸ்கேலார்). இடப்பெயர்ச்சிக்கு அளவும் திசையும் உண்டு; எனவே அது திசையன் (வெக்டர்)."
+         }
+        }
+       ]
+      },
+      {
+       "id": "sample_topic_2",
+       "title": {
+        "en": "Speed",
+        "ta": "வேகம்"
+       },
+       "body": {
+        "en": "Speed tells how fast an object moves. It is the distance travelled in one unit of time.\n\nA cyclist who covers 100 m in 20 s has an average speed of 5 m/s.",
+        "ta": "ஒரு பொருள் எவ்வளவு விரைவாக நகர்கிறது என்பதை வேகம் குறிக்கிறது. ஓரலகு நேரத்தில் கடக்கும் தொலைவே வேகம்.\n\n20 வினாடிகளில் 100 மீ கடக்கும் மிதிவண்டி ஓட்டுநரின் சராசரி வேகம் 5 மீ/வி."
+       },
+       "concepts": [
+        {
+         "id": "sample_concept_uniform",
+         "title": {
+          "en": "Uniform motion",
+          "ta": "சீரான இயக்கம்"
+         },
+         "body": {
+          "en": "Motion is uniform when an object covers equal distances in equal intervals of time.",
+          "ta": "ஒரு பொருள் சம கால இடைவெளிகளில் சம தொலைவுகளைக் கடந்தால் அதன் இயக்கம் சீரானது."
+         }
+        }
+       ]
+      }
+     ],
+     "notes": [
+      {
+       "id": "sample_motion_summary",
+       "kind": "SUMMARY",
+       "title": {
+        "en": "Chapter summary",
+        "ta": "அத்தியாயச் சுருக்கம்"
+       },
+       "body": {
+        "en": "Motion is a change of position with time. Distance measures the path travelled, displacement measures the change of position, and speed measures distance per unit time.",
+        "ta": "காலத்தைப் பொறுத்து நிலை மாறுவதே இயக்கம். கடந்த பாதையைத் தொலைவும், நிலை மாற்றத்தை இடப்பெயர்ச்சியும், ஓரலகு நேரத்தில் கடந்த தொலைவை வேகமும் அளக்கின்றன."
+       }
+      },
+      {
+       "id": "sample_motion_fact",
+       "kind": "FACT",
+       "title": {
+        "en": "Units",
+        "ta": "அலகுகள்"
+       },
+       "body": {
+        "en": "The SI unit of distance is the metre and of time is the second.",
+        "ta": "தொலைவின் SI அலகு மீட்டர்; நேரத்தின் SI அலகு வினாடி."
+       }
+      },
+      {
+       "id": "sample_motion_definition",
+       "kind": "DEFINITION",
+       "title": {
+        "en": "Speed",
+        "ta": "வேகம்"
+       },
+       "body": {
+        "en": "Speed is the distance travelled per unit time.",
+        "ta": "ஓரலகு நேரத்தில் கடக்கும் தொலைவு வேகம் எனப்படும்."
+       }
+      },
+      {
+       "id": "sample_motion_formula",
+       "kind": "FORMULA",
+       "title": {
+        "en": "Average speed",
+        "ta": "சராசரி வேகம்"
+       },
+       "body": {
+        "en": "average speed = total distance ÷ total time",
+        "ta": "சராசரி வேகம் = மொத்தத் தொலைவு ÷ மொத்த நேரம்"
+       }
+      },
+      {
+       "id": "sample_motion_date",
+       "kind": "DATE_EVENT",
+       "title": {
+        "en": "20 May 1875",
+        "ta": "20 மே 1875"
+       },
+       "body": {
+        "en": "The Metre Convention, an international agreement on measurement, was signed in Paris.",
+        "ta": "அளவீடு தொடர்பான பன்னாட்டு ஒப்பந்தமான மீட்டர் ஒப்பந்தம் பாரிஸில் கையெழுத்தானது."
+       }
+      },
+      {
+       "id": "sample_motion_date_2",
+       "kind": "DATE_EVENT",
+       "title": {
+        "en": "1960",
+        "ta": "1960"
+       },
+       "body": {
+        "en": "The name International System of Units (SI) was adopted.",
+        "ta": "பன்னாட்டு அலகு முறை (SI) என்ற பெயர் ஏற்கப்பட்டது."
+       }
+      },
+      {
+       "id": "sample_motion_exam",
+       "kind": "EXAM_POINT",
+       "title": {
+        "en": "Distance against displacement",
+        "ta": "தொலைவும் இடப்பெயர்ச்சியும்"
+       },
+       "body": {
+        "en": "Displacement can be zero even when the distance is not. Distance is never smaller than the size of the displacement.",
+        "ta": "தொலைவு சுழியாக இல்லாதபோதும் இடப்பெயர்ச்சி சுழியாகலாம். தொலைவு, இடப்பெயர்ச்சியின் அளவைவிட ஒருபோதும் குறைவாக இருக்காது."
+       }
+      },
+      {
+       "id": "sample_motion_revision",
+       "kind": "REVISION",
+       "title": {
+        "en": "Before you finish",
+        "ta": "முடிக்கும் முன்"
+       },
+       "body": {
+        "en": "Check that you can tell distance from displacement, state the formula for speed and give its unit.",
+        "ta": "தொலைவையும் இடப்பெயர்ச்சியையும் வேறுபடுத்த முடிகிறதா, வேகத்தின் சூத்திரத்தையும் அலகையும் கூற முடிகிறதா எனச் சரிபார்க்கவும்."
+       }
+      }
+     ],
+     "questions": [
+      {
+       "id": "sample_motion_q1",
+       "type": "ONE_LINE",
+       "text": {
+        "en": "What is the SI unit of speed?",
+        "ta": "வேகத்தின் SI அலகு என்ன?"
+       },
+       "answers": [
+        {
+         "id": "sample_motion_q1_a",
+         "text": {
+          "en": "Metre per second (m/s).",
+          "ta": "மீட்டர்/வினாடி (மீ/வி)."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "sample_motion_q2",
+       "type": "SHORT",
+       "text": {
+        "en": "How is distance different from displacement?",
+        "ta": "தொலைவு, இடப்பெயர்ச்சியிலிருந்து எவ்வாறு வேறுபடுகிறது?"
+       },
+       "answers": [
+        {
+         "id": "sample_motion_q2_a",
+         "text": {
+          "en": "Distance is the length of the whole path. Displacement is the straight line change of position and has a direction.",
+          "ta": "தொலைவு என்பது முழுப் பாதையின் நீளம். இடப்பெயர்ச்சி என்பது நிலையின் நேர்க்கோட்டு மாற்றம்; அதற்குத் திசை உண்டு."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "sample_motion_q3",
+       "type": "DETAILED",
+       "text": {
+        "en": "A bus travels 60 km in the first hour and 40 km in the second hour. Find its average speed and explain the steps.",
+        "ta": "ஒரு பேருந்து முதல் மணி நேரத்தில் 60 கி.மீ., இரண்டாவது மணி நேரத்தில் 40 கி.மீ. செல்கிறது. அதன் சராசரி வேகத்தைக் கண்டு, படிகளை விளக்குக."
+       },
+       "answers": [
+        {
+         "id": "sample_motion_q3_a",
+         "text": {
+          "en": "Step 1: add the distances, 60 + 40 = 100 km.\nStep 2: add the times, 1 + 1 = 2 hours.\nStep 3: divide the total distance by the total time, 100 ÷ 2 = 50 km per hour.",
+          "ta": "படி 1: தொலைவுகளைக் கூட்டுக, 60 + 40 = 100 கி.மீ.\nபடி 2: நேரங்களைக் கூட்டுக, 1 + 1 = 2 மணி.\nபடி 3: மொத்தத் தொலைவை மொத்த நேரத்தால் வகுக்க, 100 ÷ 2 = மணிக்கு 50 கி.மீ."
+         },
+         "correct": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sample_book_arithmetic_6",
+   "classLevel": 6,
+   "subject": "ARITHMETIC",
+   "chapters": [
+    {
+     "id": "sample_ch_numbers",
+     "number": 2,
+     "sourceRef": "Development sample, chapter 2",
+     "title": {
+      "en": "Counting and shapes (sample)",
+      "ta": "எண்ணுதலும் வடிவங்களும் (மாதிரி)"
+     },
+     "topics": [
+      {
+       "id": "sample_topic_addition",
+       "title": {
+        "en": "Adding small numbers",
+        "ta": "சிறிய எண்களைக் கூட்டுதல்"
+       },
+       "body": {
+        "en": "Adding puts two groups together. Two pencils and three pencils make five pencils.",
+        "ta": "கூட்டல் என்பது இரு தொகுதிகளை ஒன்றுசேர்ப்பது. இரண்டு பென்சில்களும் மூன்று பென்சில்களும் சேர்ந்தால் ஐந்து பென்சில்கள்."
+       }
+      }
+     ],
+     "notes": [
+      {
+       "id": "sample_numbers_summary",
+       "kind": "SUMMARY",
+       "title": {
+        "en": "Chapter summary",
+        "ta": "அத்தியாயச் சுருக்கம்"
+       },
+       "body": {
+        "en": "This short sample practises adding and counting.",
+        "ta": "இந்தச் சிறு மாதிரி கூட்டலையும் எண்ணுதலையும் பயிற்றுவிக்கிறது."
+       }
+      }
+     ],
+     "questions": [
+      {
+       "id": "sample_mcq_1",
+       "type": "MCQ",
+       "text": {
+        "en": "What is 2 + 3?",
+        "ta": "2 + 3 எவ்வளவு?"
+       },
+       "answers": [
+        {
+         "id": "sample_mcq_1_o1",
+         "text": {
+          "en": "3",
+          "ta": "3"
+         },
+         "correct": false
+        },
+        {
+         "id": "sample_mcq_1_o2",
+         "text": {
+          "en": "4",
+          "ta": "4"
+         },
+         "correct": false
+        },
+        {
+         "id": "sample_mcq_1_o3",
+         "text": {
+          "en": "5",
+          "ta": "5"
+         },
+         "correct": true
+        },
+        {
+         "id": "sample_mcq_1_o4",
+         "text": {
+          "en": "6",
+          "ta": "6"
+         },
+         "correct": false
+        }
+       ]
+      },
+      {
+       "id": "sample_mcq_2",
+       "type": "MCQ",
+       "text": {
+        "en": "How many sides does a triangle have?",
+        "ta": "ஒரு முக்கோணத்துக்கு எத்தனை பக்கங்கள்?"
+       },
+       "answers": [
+        {
+         "id": "sample_mcq_2_o1",
+         "text": {
+          "en": "2",
+          "ta": "2"
+         },
+         "correct": false
+        },
+        {
+         "id": "sample_mcq_2_o2",
+         "text": {
+          "en": "3",
+          "ta": "3"
+         },
+         "correct": true
+        },
+        {
+         "id": "sample_mcq_2_o3",
+         "text": {
+          "en": "4",
+          "ta": "4"
+         },
+         "correct": false
+        },
+        {
+         "id": "sample_mcq_2_o4",
+         "text": {
+          "en": "5",
+          "ta": "5"
+         },
+         "correct": false
+        }
+       ]
+      },
+      {
+       "id": "sample_mcq_3",
+       "type": "MCQ",
+       "text": {
+        "en": "How many days are there in one week?",
+        "ta": "ஒரு வாரத்தில் எத்தனை நாள்கள்?"
+       },
+       "answers": [
+        {
+         "id": "sample_mcq_3_o1",
+         "text": {
+          "en": "5",
+          "ta": "5"
+         },
+         "correct": false
+        },
+        {
+         "id": "sample_mcq_3_o2",
+         "text": {
+          "en": "6",
+          "ta": "6"
+         },
+         "correct": false
+        },
+        {
+         "id": "sample_mcq_3_o3",
+         "text": {
+          "en": "7",
+          "ta": "7"
+         },
+         "correct": true
+        },
+        {
+         "id": "sample_mcq_3_o4",
+         "text": {
+          "en": "8",
+          "ta": "8"
+         },
+         "correct": false
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

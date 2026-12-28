@@ -189,3 +189,24 @@ Also agreed with KNOWN_ISSUES.md: Tamil wording needs a native reader; actions a
 
 ## Fixes after independent QA
 D1 (AGP 9.3.3), D2 (two-line bottom bar labels), D3 (API 36 emulator), D4 (tester APK published only when all jobs pass). D5 to D7 are recorded in KNOWN_ISSUES.md. None of these fixes has been built or run.
+
+## Phases 4 and 5 (2026-12-28)
+Not built with Gradle or the Android SDK.
+
+| Check | Result |
+|---|---|
+| Non-UI code compiled with Kotlin 2.0.21 against hand-written Android, Room and Hilt stand-ins | Passed |
+| Learning and practice UI compiled against hand-written Compose stand-ins (names and arguments of this project's code only) | Passed |
+| 23 JVM tests (pack, study rules, bookmark move, profile sync, validation, strings) | Passed, outside Gradle |
+| All 35 DAO queries and the schema run in SQLite 3.55; migration SQL matches the entity definitions | Passed |
+| English and Tamil string parity (215 each) | Passed |
+| Room annotation processing, Gradle build, lint, instrumented tests | NOT RUN |
+
+Removed tests: `SampleContentTest` and `StaticCurriculumRepositoryTest` tested code that the database replaced; `ContentPackTest`, `StudyRulesTest` and `ContentDatabaseTest` cover the same behaviour. `HomeViewModelTest` was not run here.
+
+### Manual checks (phone)
+1. Upgrade from the previous APK with a bookmark saved: the bookmark remains. (CI APKs may have different signing keys; an upgrade needs the same key.)
+2. Airplane mode: open chapters, lessons and search.
+3. Scroll a long section, switch language: the same item stays at the top.
+4. Complete a topic, add a note and bookmark, force stop, reopen: all remain.
+5. Tamil at the largest font on the chapter, lesson and search screens.

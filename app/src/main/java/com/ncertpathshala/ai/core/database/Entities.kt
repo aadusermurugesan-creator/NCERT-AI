@@ -1,0 +1,234 @@
+package com.ncertpathshala.ai.core.database
+
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
+import androidx.room.PrimaryKey
+
+/*
+ * Content hierarchy: class + subject -> book -> chapter -> topic -> concept.
+ * Text lives in `translations`, keyed by the stable ID of the row it belongs to.
+ * Student data refers to content by ID without foreign keys, so it survives when
+ * a newer content pack replaces the rows.
+ * Any change here needs a new database version and a migration.
+ */
+
+@Entity(tableName = "classes", indices = [Index(value = ["level"], unique = true)])
+data class ClassEntity(@PrimaryKey val id: String, val level: Int)
+
+@Entity(tableName = "subjects")
+data class SubjectEntity(@PrimaryKey val id: String, val area: String, val position: Int)
+
+@Entity(tableName = "content_packs")
+data class ContentPackEntity(@PrimaryKey val id: String, val version: Int)
+
+@Entity(tableName = "source_documents")
+data class SourceDocumentEntity(
+    @PrimaryKey val id: String,
+    val title: String,
+    val publisher: String,
+    val edition: String,
+    val license: String,
+    val isSample: Boolean,
+)
+
+@Entity(
+    tableName = "books",
+    foreignKeys = [
+        ForeignKey(
+            entity = SourceDocumentEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["sourceId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [Index(value = ["classId", "subjectId"]), Index(value = ["sourceId"])],
+)
+data class BookEntity(
+    @PrimaryKey val id: String,
+    val classId: String,
+    val subjectId: String,
+    val sourceId: String,
+    val version: Int,
+)
+
+@Entity(
+    tableName = "chapters",
+    foreignKeys = [
+        ForeignKey(
+            entity = BookEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["bookId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [Index(value = ["bookId"])],
+)
+data class ChapterEntity(
+    @PrimaryKey val id: String,
+    val bookId: String,
+    val number: Int,
+    val sourceRef: String,
+    val version: Int,
+)
+
+@Entity(
+    tableName = "topics",
+    foreignKeys = [
+        ForeignKey(
+            entity = ChapterEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["chapterId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [Index(value = ["chapterId"])],
+)
+data class TopicEntity(@PrimaryKey val id: String, val chapterId: String, val position: Int)
+
+@Entity(
+    tableName = "concepts",
+    foreignKeys = [
+        ForeignKey(
+            entity = TopicEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["topicId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [Index(value = ["topicId"])],
+)
+data class ConceptEntity(@PrimaryKey val id: String, val topicId: String, val position: Int)
+
+/** Chapter notes: summary, facts, definitions, formulas and so on, told apart by [kind]. */
+@Entity(
+    tableName = "summaries",
+    foreignKeys = [
+        ForeignKey(
+            entity = ChapterEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["chapterId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [Index(value = ["chapterId", "kind"])],
+)
+data class SummaryEntity(@PrimaryKey val id: String, val chapterId: String, val kind: String, val position: Int)
+
+@Entity(
+    tableName = "questions",
+    foreignKeys = [
+        ForeignKey(
+            entity = ChapterEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["chapterId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [Index(value = ["chapterId", "type"]), Index(value = ["type"])],
+)
+data class QuestionEntity(@PrimaryKey val id: String, val chapterId: String, val type: String, val position: Int)
+
+@Entity(
+    tableName = "answers",
+    foreignKeys = [
+        ForeignKey(
+            entity = QuestionEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["questionId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [Index(value = ["questionId"])],
+)
+data class AnswerEntity(
+    @PrimaryKey val id: String,
+    val questionId: String,
+    val position: Int,
+    val isCorrect: Boolean,
+)
+
+@Entity(
+    tableName = "translations",
+    primaryKeys = ["entityId", "field", "language"],
+    indices = [Index(value = ["packId"])],
+)
+data class TranslationEntity(
+    val entityId: String,
+    val field: String,
+    val language: String,
+    val text: String,
+    val packId: String,
+)
+
+@Entity(tableName = "bookmarks", indices = [Index(value = ["createdAt"])])
+data class BookmarkEntity(@PrimaryKey val itemId: String, val itemType: String, val createdAt: Long)
+
+/** One row per completed topic. */
+@Entity(tableName = "student_progress", indices = [Index(value = ["chapterId"])])
+data class ProgressEntity(@PrimaryKey val topicId: String, val chapterId: String, val completedAt: Long)
+
+/** Filled from Phase 7, when audio is generated. */
+@Entity(
+    tableName = "audio_lessons",
+    foreignKeys = [
+        ForeignKey(
+            entity = ChapterEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["chapterId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [Index(value = ["chapterId"])],
+)
+data class AudioLessonEntity(
+    @PrimaryKey val id: String,
+    val chapterId: String,
+    val language: String,
+    val contentVersion: Int,
+)
+
+@Entity(
+    tableName = "downloads",
+    foreignKeys = [
+        ForeignKey(
+            entity = AudioLessonEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["audioLessonId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [Index(value = ["audioLessonId"])],
+)
+data class DownloadEntity(
+    @PrimaryKey val id: String,
+    val audioLessonId: String,
+    val status: String,
+    val filePath: String?,
+    val updatedAt: Long,
+)
+
+/** Filled from Phase 8, when real examinations exist. */
+@Entity(tableName = "exam_records")
+data class ExamRecordEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val exam: String,
+    val takenAt: Long,
+    val correct: Int,
+    val incorrect: Int,
+    val unanswered: Int,
+)
+
+/* Added in database version 2. */
+
+/** The student's own note on a topic or chapter. */
+@Entity(tableName = "notes", indices = [Index(value = ["chapterId"])])
+data class NoteEntity(@PrimaryKey val targetId: String, val chapterId: String, val body: String, val updatedAt: Long)
+
+@Entity(tableName = "reading_positions", indices = [Index(value = ["updatedAt"])])
+data class ReadingPositionEntity(
+    @PrimaryKey val itemKey: String,
+    val chapterId: String,
+    val itemIndex: Int,
+    val updatedAt: Long,
+)

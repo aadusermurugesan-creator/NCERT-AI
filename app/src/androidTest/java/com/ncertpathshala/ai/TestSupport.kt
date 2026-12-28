@@ -1,11 +1,13 @@
 package com.ncertpathshala.ai
 
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.core.os.LocaleListCompat
 
 /*
@@ -31,7 +33,21 @@ fun ComposeTestRule.startOnHome() {
 
 /** Scrolls to a control in a screen, clicks it and lets the UI settle. */
 fun ComposeTestRule.scrollAndClick(tag: String) {
+    // Lists read from the database appear a moment after the screen.
+    waitForTag(tag)
     onNodeWithTag(tag).performScrollTo().performClick()
+    waitForIdle()
+}
+
+/** Lesson pages are lazy lists: an item exists only after the list scrolls to it. */
+fun ComposeTestRule.scrollToInLesson(tag: String) {
+    waitForTag("reading_list")
+    onNodeWithTag("reading_list").performScrollToNode(hasTestTag(tag))
+}
+
+fun ComposeTestRule.scrollAndClickInLesson(tag: String) {
+    scrollToInLesson(tag)
+    onNodeWithTag(tag).performClick()
     waitForIdle()
 }
 

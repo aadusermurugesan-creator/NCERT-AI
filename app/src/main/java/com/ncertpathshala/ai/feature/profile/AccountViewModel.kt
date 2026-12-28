@@ -6,6 +6,7 @@ import com.ncertpathshala.ai.domain.model.AuthState
 import com.ncertpathshala.ai.domain.model.SyncStatus
 import com.ncertpathshala.ai.domain.repository.AuthRepository
 import com.ncertpathshala.ai.domain.repository.LanguageStore
+import com.ncertpathshala.ai.domain.repository.PersonalDataStore
 import com.ncertpathshala.ai.domain.repository.ProfileRepository
 import com.ncertpathshala.ai.domain.repository.SettingsRepository
 import com.ncertpathshala.ai.domain.usecase.ProfileSync
@@ -30,8 +31,9 @@ class AccountViewModel @Inject constructor(
     private val language: LanguageStore,
     settings: SettingsRepository,
     profiles: ProfileRepository,
+    personalData: PersonalDataStore,
 ) : ViewModel() {
-    private val sync = ProfileSync(settings, profiles, language)
+    private val sync = ProfileSync(settings, profiles, language, personalData)
     private val retries = MutableStateFlow(0)
 
     val state: StateFlow<AccountUiState> = combine(auth.state, sync.status, ::AccountUiState)

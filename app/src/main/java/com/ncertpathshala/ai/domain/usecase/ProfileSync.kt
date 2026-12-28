@@ -7,6 +7,7 @@ import com.ncertpathshala.ai.domain.model.toProfile
 import com.ncertpathshala.ai.domain.model.withProfile
 import com.ncertpathshala.ai.domain.model.withoutPersonalData
 import com.ncertpathshala.ai.domain.repository.LanguageStore
+import com.ncertpathshala.ai.domain.repository.PersonalDataStore
 import com.ncertpathshala.ai.domain.repository.ProfileRepository
 import com.ncertpathshala.ai.domain.repository.SettingsRepository
 import kotlinx.coroutines.CancellationException
@@ -32,6 +33,7 @@ class ProfileSync(
     private val settings: SettingsRepository,
     private val profiles: ProfileRepository,
     private val language: LanguageStore,
+    private val personalData: PersonalDataStore,
 ) {
     private val _status = MutableStateFlow(SyncStatus.IDLE)
     val status: StateFlow<SyncStatus> = _status.asStateFlow()
@@ -55,7 +57,7 @@ class ProfileSync(
             AuthState.NotConfigured -> _status.value = SyncStatus.IDLE
             AuthState.SignedOut -> {
                 // The stored owner also covers a session that ended while the app was closed.
-                settings.update { if (it.accountUid == null) it else it.withoutPersonalData() }
+                if (settings.settings.first().accountUid != null) removePersonalData()
                 _status.value = SyncStatus.IDLE
             }
 
@@ -66,9 +68,8 @@ class ProfileSync(
     private suspend fun syncAccount(uid: String) {
         _status.value = SyncStatus.SYNCING
         // Never upload one account's data into another.
-        settings.update {
-            if (it.accountUid != null && it.accountUid != uid) it.withoutPersonalData() else it
-        }
+        val owner = settings.settings.first().accountUid
+        if (owner != null && owner != uid) removePersonalData()
         val returning = settings.settings.first().accountUid == uid
 
         var uploaded: StudentProfile
@@ -106,6 +107,12 @@ class ProfileSync(
                     _status.value = SyncStatus.FAILED
                 }
             }
+    }
+
+    /** The database is cleared first: the stored owner stays until everything is gone. */
+    private suspend fun removePersonalData() {
+        personalData.clear()
+        settings.update { it.withoutPersonalData() }
     }
 
     private suspend fun localProfile() = settings.settings.first().toProfile(language.tag.value)

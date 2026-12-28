@@ -6,6 +6,7 @@ import com.ncertpathshala.ai.domain.model.StudentProfile
 import com.ncertpathshala.ai.domain.model.SyncStatus
 import com.ncertpathshala.ai.domain.model.ThemeMode
 import com.ncertpathshala.ai.domain.repository.LanguageStore
+import com.ncertpathshala.ai.domain.repository.PersonalDataStore
 import com.ncertpathshala.ai.domain.repository.ProfileRepository
 import com.ncertpathshala.ai.domain.repository.SettingsRepository
 import java.io.IOException
@@ -51,7 +52,16 @@ private class FakeLanguage : LanguageStore {
     override fun refresh() = Unit
 }
 
+private class FakePersonalData : PersonalDataStore {
+    var clears = 0
+
+    override suspend fun clear() {
+        clears++
+    }
+}
+
 class ProfileSyncTest {
+    private val personalData = FakePersonalData()
     private val profiles = FakeProfiles()
     private val language = FakeLanguage()
     private val auth = MutableStateFlow<AuthState>(AuthState.SignedOut)
@@ -60,7 +70,7 @@ class ProfileSyncTest {
 
     /** Runs the sync on the calling thread, so every change is handled before the next line. */
     private fun withSync(settings: FakeSettings, block: suspend (ProfileSync) -> Unit) = runBlocking {
-        val sync = ProfileSync(settings, profiles, language)
+        val sync = ProfileSync(settings, profiles, language, personalData)
         val job = launch(Dispatchers.Unconfined, CoroutineStart.UNDISPATCHED) {
             sync.run(auth, MutableStateFlow(0))
         }
@@ -118,6 +128,7 @@ class ProfileSyncTest {
 
             assertEquals(AppSettings(themeMode = ThemeMode.DARK), settings.settings.value)
             assertEquals(remote, profiles.stored["alice"])
+            assertEquals(1, personalData.clears)
         }
     }
 
@@ -127,6 +138,7 @@ class ProfileSyncTest {
         auth.value = AuthState.SignedIn("bob", "bob@example.com")
         withSync(settings) {
             assertEquals("", profiles.stored.getValue("bob").name)
+            assertEquals(1, personalData.clears)
         }
     }
 
@@ -149,6 +161,7 @@ class ProfileSyncTest {
         val settings = FakeSettings(guest)
         withSync(settings) {
             assertEquals(guest, settings.settings.value)
+            assertEquals(0, personalData.clears)
         }
     }
 }

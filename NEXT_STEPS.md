@@ -1,8 +1,8 @@
 # Next steps
 
-1. Commit and push the Phase 3 changes on a new branch; wait for all CI jobs.
-2. Fix whatever fails and record the real results in QA_TEST_RESULTS.md.
-3. Create the Firebase project, add `app/google-services.json`, enable Email/Password, create Firestore and publish `firestore.rules` (README, "Firebase setup").
-4. Run the Phase 3 manual checks in QA_TEST_RESULTS.md.
-5. Have a Tamil reader review the new strings.
-6. Mark Phase 3 VERIFIED only when the gate in PROJECT_STATUS.md passes, then start Phase 4.
+1. Push to GitHub and run all CI jobs. Expect to fix first-build errors.
+2. Download the `room-schemas` artifact and commit it as `app/schemas/`.
+3. Record real results in QA_TEST_RESULTS.md.
+4. Run the manual checks for Phases 3 to 5 in QA_TEST_RESULTS.md on a phone.
+5. Have a Tamil reader review the strings and the sample content.
+6. Obtain permission for study material and prepare packs as in docs/CONTENT_FORMAT.md.

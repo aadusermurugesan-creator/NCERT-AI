@@ -1,0 +1,57 @@
+package com.ncertpathshala.ai.data
+
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.ncertpathshala.ai.core.database.NoteEntity
+import com.ncertpathshala.ai.core.database.PathshalaDatabase
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/**
+ * Creates a version 1 database and opens it with the current code. Room compares every
+ * table with the entities after migrating and throws if anything differs.
+ */
+@RunWith(AndroidJUnit4::class)
+class MigrationTest {
+    private val context = ApplicationProvider.getApplicationContext<Context>()
+    private val name = "migration-test.db"
+
+    @Before
+    fun createVersionOne() {
+        context.deleteDatabase(name)
+        context.openOrCreateDatabase(name, Context.MODE_PRIVATE, null).use { db: SQLiteDatabase ->
+            VERSION_1_SCHEMA.forEach(db::execSQL)
+            db.execSQL("INSERT INTO bookmarks (itemId, itemType, createdAt) VALUES ('t1', 'TOPIC', 5)")
+            db.execSQL("INSERT INTO student_progress (topicId, chapterId, completedAt) VALUES ('t1', 'c1', 6)")
+            db.version = 1
+        }
+    }
+
+    @After
+    fun delete() {
+        context.deleteDatabase(name)
+    }
+
+    @Test
+    fun migratingFromOneToTwoKeepsDataAndAddsNotes() = runBlocking {
+        val database = PathshalaDatabase.build(context, name)
+        try {
+            val dao = database.studyDao()
+
+            assertEquals(listOf("t1"), dao.observeBookmarkedIds().first())
+            assertEquals(listOf("t1"), dao.observeCompletedTopicIds().first())
+            dao.putNote(NoteEntity("t1", "c1", "note", 7))
+            assertEquals("note", dao.observeNote("t1").first())
+            assertEquals(2, database.openHelper.readableDatabase.version)
+        } finally {
+            database.close()
+        }
+    }
+}

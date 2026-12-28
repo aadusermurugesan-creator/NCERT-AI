@@ -99,11 +99,11 @@ class AppNavigationTest {
         compose.scrollAndClick("class_8")
         compose.scrollAndClick("subject_PHYSICS")
         compose.onNodeWithTag("screen_chapters").assertIsDisplayed()
-        compose.scrollAndClick("chapters_sample")
+        compose.scrollAndClick("chapter_sample_ch_motion")
         compose.scrollAndClick("sample_topic_1")
-        compose.onNodeWithTag("sample_notice").assertExists()
-        compose.scrollAndClick("content_qa")
-        compose.onNodeWithTag("screen_qa").assertIsDisplayed()
+        compose.scrollToInLesson("sample_notice")
+        compose.scrollAndClickInLesson("content_qa")
+        compose.waitForTag("screen_qa")
     }
 
     @Test
@@ -115,6 +115,17 @@ class AppNavigationTest {
         compose.scrollAndClick("mock_submit")
 
         compose.onNodeWithTag("screen_result").assertIsDisplayed()
+    }
+
+    @Test
+    fun subjectWithoutChaptersOffersTheSample() {
+        compose.onNodeWithTag("nav_learn").performClick()
+        compose.scrollAndClick("class_9")
+        compose.scrollAndClick("subject_HISTORY")
+
+        compose.scrollAndClick("chapters_sample")
+
+        compose.waitForTag("screen_topics")
     }
 
     @Test

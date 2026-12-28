@@ -35,7 +35,7 @@
     <string name="onboarding_title_2">Tamil and English</string>
     <string name="onboarding_body_2">You can change the language and theme at any time in Settings.</string>
     <string name="onboarding_title_3">An early version</string>
-    <string name="onboarding_body_3">Lessons, audio and the AI assistant are coming soon. Sample screens are clearly marked.</string>
+    <string name="onboarding_body_3">Official lessons, audio and the AI assistant are coming soon. Sample content is clearly marked.</string>
     <string name="onboarding_step">Step %1$d of %2$d</string>
     <string name="onboarding_start">Get started</string>
 
@@ -77,7 +77,7 @@
     <string name="profile_sync_running">Saving your profile to your account…</string>
     <string name="profile_sync_done">Your profile is saved to your account.</string>
     <string name="profile_sync_failed">Your profile could not reach your account. It is kept on this device.</string>
-    <string name="profile_sign_out_note">Signing out removes your name, class, study position and bookmarks from this device.</string>
+    <string name="profile_sign_out_note">Signing out removes your name, class, study position, bookmarks, notes and lesson progress from this device. They are not saved to your account, except name and class.</string>
     <string name="profile_sign_out">Sign out</string>
 
     <!-- Dashboard -->
@@ -119,14 +119,9 @@
     <string name="chapters_empty">Chapters for this subject are coming soon.</string>
     <string name="chapters_open_sample">Preview a sample chapter</string>
     <string name="topics_title">Topics</string>
-    <string name="sample_topic_1_title">Sample topic A</string>
-    <string name="sample_topic_1_body">This paragraph shows how a lesson will look. Real lessons will appear here once approved study material is added.</string>
-    <string name="sample_topic_2_title">Sample topic B</string>
-    <string name="sample_topic_2_body">This second sample shows a longer title and body so that you can check how text wraps on your screen.</string>
     <string name="content_bookmark_add">Add bookmark</string>
     <string name="content_bookmark_remove">Remove bookmark</string>
     <string name="content_open_qa">Questions and answers</string>
-    <string name="qa_title">Questions and answers</string>
     <string name="qa_show">Show answer</string>
     <string name="qa_hide">Hide answer</string>
 
@@ -173,9 +168,6 @@
     <string name="quiz_correct">Correct.</string>
     <string name="quiz_incorrect">Incorrect. The correct answer is %1$s.</string>
     <string name="quiz_finish">Finish</string>
-    <string name="sample_q1">What is 2 + 3?</string>
-    <string name="sample_q2">How many sides does a triangle have?</string>
-    <string name="sample_q3">How many days are there in one week?</string>
     <string name="pyq_title">Previous-year questions</string>
     <string name="pyq_empty">No verified questions for %1$s yet. They are coming soon.</string>
     <string name="exam_choose">Choose an examination</string>
@@ -203,7 +195,7 @@
 
     <!-- Analytics, bookmarks, downloads, settings -->
     <string name="analytics_title">Performance analytics</string>
-    <string name="analytics_empty">No activity is recorded yet. Progress tracking is coming soon.</string>
+    <string name="analytics_empty">Detailed analytics are coming soon.</string>
     <string name="bookmarks_title">Bookmarks</string>
     <string name="bookmarks_empty">You have no bookmarks yet.</string>
     <string name="downloads_title">Offline downloads</string>
@@ -215,4 +207,40 @@
     <string name="settings_light">Light</string>
     <string name="settings_dark">Dark</string>
     <string name="settings_show_onboarding">Show the introduction again</string>
+
+    <!-- Lessons, search and progress -->
+    <string name="action_open">Open</string>
+    <string name="section_summary">Chapter summary</string>
+    <string name="section_one_line">One-line questions</string>
+    <string name="section_short">Short answers</string>
+    <string name="section_detailed">Detailed answers</string>
+    <string name="section_fact">Important facts</string>
+    <string name="section_definition">Definitions</string>
+    <string name="section_formula">Formulas</string>
+    <string name="section_date_event">Important dates and events</string>
+    <string name="section_exam_point">Exam points</string>
+    <string name="section_revision">Revision notes</string>
+    <string name="section_empty">Nothing here yet.</string>
+    <string name="chapter_progress">%1$d%% complete</string>
+    <string name="chapter_continue">Continue reading</string>
+    <string name="chapter_sections">Study and revise</string>
+    <string name="chapter_source">Source: %1$s, %2$s. %3$s</string>
+    <string name="topic_completed">✓ %1$s (completed)</string>
+    <string name="content_mark_complete">Mark as completed</string>
+    <string name="content_mark_incomplete">Mark as not completed</string>
+    <string name="content_previous_topic">Previous topic</string>
+    <string name="content_next_topic">Next topic</string>
+    <string name="note_title">My note</string>
+    <string name="note_label">Write a note</string>
+    <string name="search_title">Search lessons</string>
+    <string name="search_label">Word or phrase</string>
+    <string name="search_class_filter">Class</string>
+    <string name="search_subject_filter">Subject</string>
+    <string name="search_any">Any</string>
+    <string name="search_empty">Nothing matches your search.</string>
+    <string name="kind_chapter">Chapter</string>
+    <string name="kind_topic">Topic</string>
+    <string name="kind_note">Note</string>
+    <string name="kind_question">Question</string>
+    <string name="home_progress_value">%1$d of %2$d lessons completed</string>
 </resources>

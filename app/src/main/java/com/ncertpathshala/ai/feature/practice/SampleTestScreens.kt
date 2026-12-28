@@ -14,20 +14,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.ncertpathshala.ai.R
+import com.ncertpathshala.ai.core.common.EmptyState
 import com.ncertpathshala.ai.core.common.PrimaryButton
 import com.ncertpathshala.ai.core.common.RadioRow
 import com.ncertpathshala.ai.core.common.SampleNotice
 import com.ncertpathshala.ai.core.common.ScreenColumn
 import com.ncertpathshala.ai.core.common.SecondaryButton
-import com.ncertpathshala.ai.data.sample.SampleContent
-import com.ncertpathshala.ai.data.sample.SampleQuestion
-import com.ncertpathshala.ai.data.sample.Score
-import com.ncertpathshala.ai.data.sample.scoreOf
+import com.ncertpathshala.ai.domain.model.McqQuestion
+import com.ncertpathshala.ai.domain.model.Score
+import com.ncertpathshala.ai.domain.usecase.scoreOf
+import com.ncertpathshala.ai.feature.learning.localized
 
 /** MCQ practice: each answer is checked before moving on. */
 @Composable
-fun McqPracticeScreen(onFinished: (Score) -> Unit, onBack: () -> Unit) {
-    val questions = SampleContent.questions
+fun McqPracticeScreen(questions: List<McqQuestion>, onFinished: (Score) -> Unit, onBack: () -> Unit) {
+    if (questions.isEmpty()) return NoQuestions(R.string.quiz_title, "screen_quiz", onBack)
     var index by rememberSaveable { mutableIntStateOf(0) }
     var checked by rememberSaveable { mutableStateOf(false) }
     var answers by rememberSaveable { mutableStateOf(IntArray(questions.size) { -1 }) }
@@ -35,7 +36,7 @@ fun McqPracticeScreen(onFinished: (Score) -> Unit, onBack: () -> Unit) {
     val isLast = index == questions.lastIndex
 
     ScreenColumn(stringResource(R.string.quiz_title), "screen_quiz", onBack = onBack) {
-        SampleNotice()
+        if (question.isSample) SampleNotice()
         Text(stringResource(R.string.quiz_progress, index + 1, questions.size))
         QuestionOptions(question, selected = answers[index], enabled = !checked) { option ->
             answers = answers.copyOf().also { it[index] = option }
@@ -45,7 +46,7 @@ fun McqPracticeScreen(onFinished: (Score) -> Unit, onBack: () -> Unit) {
                 text = if (answers[index] == question.correctIndex) {
                     stringResource(R.string.quiz_correct)
                 } else {
-                    stringResource(R.string.quiz_incorrect, question.options[question.correctIndex].toString())
+                    stringResource(R.string.quiz_incorrect, question.options[question.correctIndex].localized())
                 },
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.testTag("quiz_feedback"),
@@ -75,13 +76,13 @@ fun McqPracticeScreen(onFinished: (Score) -> Unit, onBack: () -> Unit) {
 
 /** Sample examination: move freely between questions, then submit. */
 @Composable
-fun MockTestScreen(onSubmitted: (Score) -> Unit, onBack: () -> Unit) {
-    val questions = SampleContent.questions
+fun MockTestScreen(questions: List<McqQuestion>, onSubmitted: (Score) -> Unit, onBack: () -> Unit) {
+    if (questions.isEmpty()) return NoQuestions(R.string.mock_test_title, "screen_mock_test", onBack)
     var index by rememberSaveable { mutableIntStateOf(0) }
     var answers by rememberSaveable { mutableStateOf(IntArray(questions.size) { -1 }) }
 
     ScreenColumn(stringResource(R.string.mock_test_title), "screen_mock_test", onBack = onBack) {
-        SampleNotice()
+        if (questions[index].isSample) SampleNotice()
         Text(stringResource(R.string.quiz_progress, index + 1, questions.size))
         QuestionOptions(questions[index], selected = answers[index], enabled = true) { option ->
             answers = answers.copyOf().also { it[index] = option }
@@ -126,17 +127,24 @@ fun ExamResultScreen(score: Score, onDone: () -> Unit) {
 }
 
 @Composable
+private fun NoQuestions(titleRes: Int, screenTag: String, onBack: () -> Unit) {
+    ScreenColumn(stringResource(titleRes), screenTag, onBack = onBack) {
+        EmptyState(message = stringResource(R.string.section_empty))
+    }
+}
+
+@Composable
 private fun QuestionOptions(
-    question: SampleQuestion,
+    question: McqQuestion,
     selected: Int,
     enabled: Boolean,
     onSelect: (Int) -> Unit,
 ) {
-    Text(stringResource(question.textRes), style = MaterialTheme.typography.titleLarge)
+    Text(question.text.localized(), style = MaterialTheme.typography.titleLarge)
     Column(modifier = Modifier.selectableGroup()) {
         question.options.forEachIndexed { index, option ->
             RadioRow(
-                text = option.toString(),
+                text = option.localized(),
                 selected = index == selected,
                 enabled = enabled,
                 onClick = { onSelect(index) },

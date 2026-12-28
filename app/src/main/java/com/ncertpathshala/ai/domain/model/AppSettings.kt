@@ -14,6 +14,7 @@ data class AppSettings(
     val preferredClass: Int? = null,
     val dailyTargetMinutes: Int = 30,
     val playbackSpeed: Float = 1f,
+    /** Bookmarks saved by earlier versions, until they are moved into the database. */
     val bookmarkedTopicIds: Set<String> = emptySet(),
     val lastPosition: StudyPosition? = null,
     /** The account whose data is currently on this device, or null for a guest. */

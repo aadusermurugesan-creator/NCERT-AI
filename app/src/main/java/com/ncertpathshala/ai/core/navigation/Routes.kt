@@ -1,5 +1,9 @@
 package com.ncertpathshala.ai.core.navigation
 
+import com.ncertpathshala.ai.domain.model.ContentLink
+import com.ncertpathshala.ai.domain.model.ContentSection
+import com.ncertpathshala.ai.domain.model.ItemKind
+import com.ncertpathshala.ai.domain.model.LastRead
 import com.ncertpathshala.ai.domain.model.Subject
 import com.ncertpathshala.ai.domain.model.SubjectArea
 
@@ -18,13 +22,14 @@ object Routes {
     const val MOCK_TEST = "mock_test"
     const val QUIZ = "quiz"
     const val PLAYER = "player"
+    const val SEARCH = "search"
 
     const val AREA_CLASSES = "area_classes/{area}"
     const val SUBJECTS = "subjects/{classLevel}?area={area}"
     const val CHAPTERS = "chapters/{classLevel}/{subject}"
-    const val TOPICS = "topics"
+    const val CHAPTER = "chapter/{chapterId}"
     const val CONTENT = "content/{topicId}"
-    const val QA = "qa/{topicId}"
+    const val SECTION = "section/{chapterId}/{section}"
     const val RESULT = "result/{correct}/{incorrect}/{unanswered}"
 
     fun areaClasses(area: SubjectArea) = "area_classes/${area.name}"
@@ -36,7 +41,30 @@ object Routes {
 
     fun content(topicId: String) = "content/$topicId"
 
-    fun qa(topicId: String) = "qa/$topicId"
+    fun chapter(chapterId: String) = "chapter/$chapterId"
+
+    fun section(chapterId: String, section: ContentSection) = "section/$chapterId/${section.name}"
+
+    /** The screen the student was reading. */
+    fun resume(last: LastRead): String {
+        val topicId = last.topicId
+        val section = last.section
+        return when {
+            topicId != null -> content(topicId)
+            section != null -> section(last.chapterId, section)
+            else -> chapter(last.chapterId)
+        }
+    }
+
+    /** The screen that shows a search result or bookmark. */
+    fun link(link: ContentLink): String {
+        val section = link.section
+        return when {
+            link.kind == ItemKind.TOPIC -> content(link.id)
+            section != null -> section(link.chapterId, section)
+            else -> chapter(link.chapterId)
+        }
+    }
 
     fun result(correct: Int, incorrect: Int, unanswered: Int) =
         "result/$correct/$incorrect/$unanswered"

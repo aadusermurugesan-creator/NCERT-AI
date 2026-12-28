@@ -14,12 +14,10 @@ import com.ncertpathshala.ai.R
 import com.ncertpathshala.ai.core.common.ChipGroup
 import com.ncertpathshala.ai.core.common.EmptyState
 import com.ncertpathshala.ai.core.common.PrimaryButton
-import com.ncertpathshala.ai.core.common.SampleNotice
 import com.ncertpathshala.ai.core.common.ScreenColumn
 import com.ncertpathshala.ai.core.common.SecondaryButton
 import com.ncertpathshala.ai.core.common.SectionCard
 import com.ncertpathshala.ai.core.navigation.Routes
-import com.ncertpathshala.ai.data.sample.SampleContent
 import com.ncertpathshala.ai.domain.model.AppSettings
 import com.ncertpathshala.ai.domain.model.AuthState
 import com.ncertpathshala.ai.domain.model.ProfileLimits
@@ -125,38 +123,6 @@ private fun AccountCard(
             onClick = onSignOut,
             modifier = Modifier.testTag("profile_sign_out"),
         )
-    }
-}
-
-@Composable
-fun BookmarksScreen(
-    bookmarkedIds: Set<String>,
-    onOpen: (String) -> Unit,
-    onRemove: (String) -> Unit,
-    onBack: () -> Unit,
-) {
-    // Ids without matching content are ignored.
-    val topics = SampleContent.topics.filter { it.id in bookmarkedIds }
-    ScreenColumn(stringResource(R.string.bookmarks_title), "screen_bookmarks", onBack = onBack) {
-        if (topics.isEmpty()) {
-            EmptyState(message = stringResource(R.string.bookmarks_empty))
-        } else {
-            SampleNotice()
-            topics.forEach { topic ->
-                SectionCard(stringResource(topic.titleRes)) {
-                    SecondaryButton(
-                        text = stringResource(topic.titleRes),
-                        onClick = { onOpen(topic.id) },
-                        modifier = Modifier.testTag("bookmark_open_${topic.id}"),
-                    )
-                    SecondaryButton(
-                        text = stringResource(R.string.content_bookmark_remove),
-                        onClick = { onRemove(topic.id) },
-                        modifier = Modifier.testTag("bookmark_remove_${topic.id}"),
-                    )
-                }
-            }
-        }
     }
 }
 

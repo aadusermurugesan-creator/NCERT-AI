@@ -61,3 +61,10 @@ Reported by the user: CI run #2 (branch phase2) green and phone checks passed.
 - The google-services plugin is applied only when `app/google-services.json` exists.
 - Domain interfaces hide Firebase, so ProfileSync is tested on the JVM and an unconfigured build uses stubs that always fail.
 - Cleartext traffic is allowed only in debug builds and only to 10.0.2.2.
+
+## 2026-12-28: Phases 4 and 5
+- The user asked to finish all phases before testing, waiving the per-phase gate.
+- Room 2.8.5: latest stable 2.x on developer.android.com/jetpack/androidx/releases/room. The page states Kotlin 2.0+ and KSP2 support; it says nothing about Kotlin 2.4 specifically. Room 3.0 was not adopted.
+- kotlinx-serialization-json 1.12.0: latest stable on the project's GitHub releases, built with Kotlin 2.4.10. Only the runtime is used.
+- Schemas are exported with the `room.schemaLocation` KSP argument rather than the Room Gradle plugin, to avoid another build plugin.
+- Kotlin and AGP versions are unchanged.

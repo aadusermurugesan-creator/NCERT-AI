@@ -52,3 +52,37 @@ Reported by the user: Android CI run #2 (branch phase2) green; on the phone, lan
 | Session persistence | SessionPersistenceTest, across process restarts | NOT RUN |
 | Unauthorised access | rules.test.js and FirebaseAccountTest | NOT RUN |
 | Live Firebase project, password reset email, App Check | manual | BLOCKED (no project) |
+
+## Phase 4: implemented, not verified
+1. Room database (version 2) with indexes, foreign keys, exported schema setting and a 1 to 2 migration without destructive fallback.
+2. Tables for classes, subjects, books, chapters, topics, concepts, source documents, summaries, questions, answers, translations, bookmarks, progress, notes, reading positions, audio lessons, downloads, examination records and content versions.
+3. Content pack import from JSON with validation, stable IDs, versions and source details (docs/CONTENT_FORMAT.md).
+4. Repositories replace the in-memory class list and resource-based sample content.
+5. Bookmarks from earlier versions move from DataStore into Room.
+6. Search in Tamil and English, filtered by class and subject.
+
+| Requirement (brief section 8) | Test | Status |
+|---|---|---|
+| Classes, subjects, chapters, topics load | ContentDatabaseTest | NOT RUN |
+| Local database works | ContentDatabaseTest | NOT RUN |
+| Data survives restart | ContentDatabaseTest (close and reopen) | NOT RUN |
+| Offline access | Content is inside the app; manual airplane-mode check | NOT RUN |
+| Migration | MigrationTest | NOT RUN |
+| Pack format and sample content | ContentPackTest | Passed outside Gradle |
+
+Not done: cloud synchronisation of content (no approved content to distribute) and of study data.
+
+## Phase 5: implemented, not verified
+1. Chapter screen with summary, one-line, short and detailed questions, facts, definitions, formulas, dates and events, exam points and revision notes; topic explanations with concepts.
+2. Tamil and English linked by ID; the reading position is a list item number, so it is independent of language.
+3. Continue reading, bookmarks, search, personal notes, mark as completed, chapter percentage.
+4. Practice quiz and sample test read their questions from the database.
+
+| Requirement (brief section 9) | Test | Status |
+|---|---|---|
+| Content displays | AppNavigationTest, ContentDatabaseTest | NOT RUN |
+| Languages linked | ContentPackTest | Passed outside Gradle |
+| Bookmarks and completion persist | ContentDatabaseTest | NOT RUN |
+| Offline lessons open | Manual | NOT RUN |
+| Progress calculation | StudyRulesTest | Passed outside Gradle |
+| Position kept on language change; small and large screens | Manual | NOT RUN |

@@ -4,7 +4,7 @@ Learn. Practice. Listen. Revise. Succeed.
 
 Android app (Kotlin, Jetpack Compose, Material 3, MVVM, Hilt) for government exam preparation on an NCERT foundation.
 
-**Current state:** Phases 1 and 2 are verified. Phase 3 (accounts and student profile) is written but **not yet built or tested**. See `PROJECT_STATUS.md`.
+**Current state:** Phases 1 and 2 are verified. Phases 3 to 5 (accounts, content database, learning) are written but **not yet built or tested**. Study content is original development sample text, not NCERT material. See `PROJECT_STATUS.md`.
 
 | Item | Value |
 |---|---|
@@ -98,10 +98,18 @@ Open **Settings** from Home or Profile to choose System default, English or Tami
 
 ```
 app/src/main/java/com/ncertpathshala/ai/
-  core/      common UI, navigation, theme, App Check
-  data/      repository implementations, Firebase access
+  core/      common UI, navigation, theme, database, App Check
+  data/      repository implementations, content import, Firebase access
   di/        Hilt modules
   domain/    models, repository interfaces and profile sync
   feature/   one package per screen group (onboarding, auth, home, ... profile)
 ```
-Packages for database, network and other features are added by the phase that first needs them.
+Packages for network and other features are added by the phase that first needs them.
+
+## Study content
+
+Content ships inside the app and works offline. To add approved material, see `docs/CONTENT_FORMAT.md`.
+
+## Database
+
+Room exports its schema to `app/schemas/` during a build. Commit those files. Any entity change needs a higher database version and a migration in `PathshalaDatabase`.
