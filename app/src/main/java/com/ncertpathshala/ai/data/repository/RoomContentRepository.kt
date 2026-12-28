@@ -4,6 +4,8 @@ import com.ncertpathshala.ai.core.database.BlockRow
 import com.ncertpathshala.ai.core.database.ChapterRow
 import com.ncertpathshala.ai.core.database.ContentDao
 import com.ncertpathshala.ai.core.database.LinkRow
+import com.ncertpathshala.ai.core.database.VisualItemRow
+import com.ncertpathshala.ai.core.database.VisualRow
 import com.ncertpathshala.ai.data.content.ContentInitializer
 import com.ncertpathshala.ai.data.content.classId
 import com.ncertpathshala.ai.domain.model.ChapterDetail
@@ -19,6 +21,10 @@ import com.ncertpathshala.ai.domain.model.SourceInfo
 import com.ncertpathshala.ai.domain.model.Subject
 import com.ncertpathshala.ai.domain.model.TopicDetail
 import com.ncertpathshala.ai.domain.model.TopicItem
+import com.ncertpathshala.ai.domain.model.Visual
+import com.ncertpathshala.ai.domain.model.VisualItem
+import com.ncertpathshala.ai.domain.model.VisualItemRole
+import com.ncertpathshala.ai.domain.model.VisualType
 import com.ncertpathshala.ai.domain.repository.ContentRepository
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -55,7 +61,8 @@ class RoomContentRepository @Inject constructor(
             dao.observeChapter(chapterId),
             dao.observeTopics(chapterId),
             dao.observeSectionNames(chapterId),
-        ) { row, topics, sections ->
+            dao.observeVisualCount(chapterId),
+        ) { row, topics, sections, visualCount ->
             val subject = Subject.entries.firstOrNull { it.name == row?.subjectId }
             if (row == null || subject == null) {
                 null
@@ -69,6 +76,7 @@ class RoomContentRepository @Inject constructor(
                     sourceRef = row.sourceRef,
                     topics = topics.map { TopicItem(it.id, LocalizedText(it.titleEn, it.titleTa)) },
                     sections = ContentSection.entries.filter { it.name in sections },
+                    hasVisuals = visualCount > 0,
                 )
             }
         }
@@ -107,6 +115,10 @@ class RoomContentRepository @Inject constructor(
             }
         }.map { it.map(::block) }
 
+    override fun observeVisuals(chapterId: String): Flow<List<Visual>> = whenReady {
+        combine(dao.observeVisuals(chapterId), dao.observeVisualItems(chapterId), ::visuals)
+    }
+
     override fun observePracticeQuestions(): Flow<List<McqQuestion>> =
         whenReady { dao.observeChoiceOptions() }.map { rows ->
             rows.groupBy { it.questionId }.map { (id, options) ->
@@ -142,6 +154,35 @@ class RoomContentRepository @Inject constructor(
         LocalizedText(row.bodyEn, row.bodyTa),
     )
 }
+
+/** Puts each visual together from its flat rows. Rows of an unknown type are left out. */
+internal fun visuals(rows: List<VisualRow>, items: List<VisualItemRow>): List<Visual> {
+    val byVisual = items.groupBy { it.visualId }
+    return rows.mapNotNull { row ->
+        val type = VisualType.entries.firstOrNull { it.name == row.type } ?: return@mapNotNull null
+        val own = byVisual[row.id].orEmpty()
+        val cells = own.filter { it.role == VisualItemRole.CELL.name }.groupBy { it.parentId }
+        Visual(
+            id = row.id,
+            type = type,
+            title = LocalizedText(row.titleEn, row.titleTa),
+            items = own.filter { it.role == VisualItemRole.ITEM.name }.map { item ->
+                VisualItem(
+                    id = item.id,
+                    title = LocalizedText(item.titleEn, item.titleTa),
+                    label = optionalText(item.labelEn, item.labelTa),
+                    detail = optionalText(item.detailEn, item.detailTa),
+                    cells = cells[item.id].orEmpty().map { LocalizedText(it.titleEn, it.titleTa) },
+                )
+            },
+            columns = own.filter { it.role == VisualItemRole.COLUMN.name }
+                .map { LocalizedText(it.titleEn, it.titleTa) },
+        )
+    }
+}
+
+private fun optionalText(en: String?, ta: String?): LocalizedText? =
+    if (en != null && ta != null) LocalizedText(en, ta) else null
 
 /** Treats %, _ and \ typed by the student as ordinary characters. */
 internal fun likePattern(text: String): String =

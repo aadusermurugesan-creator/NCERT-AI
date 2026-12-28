@@ -33,6 +33,7 @@ object Routes {
     const val CHAPTER = "chapter/{chapterId}"
     const val CONTENT = "content/{topicId}"
     const val SECTION = "section/{chapterId}/{section}"
+    const val VISUALS = "visuals/{chapterId}"
     const val RESULT = "result/{correct}/{incorrect}/{unanswered}"
 
     fun exam(attemptId: String) = "exam/$attemptId"
@@ -45,6 +46,8 @@ object Routes {
     fun chapters(classLevel: Int, subject: Subject) = "chapters/$classLevel/${subject.name}"
 
     fun content(topicId: String) = "content/$topicId"
+
+    fun visuals(chapterId: String) = "visuals/$chapterId"
 
     fun chapter(chapterId: String) = "chapter/$chapterId"
 

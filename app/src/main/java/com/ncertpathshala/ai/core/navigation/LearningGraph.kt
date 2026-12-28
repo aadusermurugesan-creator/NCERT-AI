@@ -23,6 +23,8 @@ import com.ncertpathshala.ai.feature.learning.SectionScreen
 import com.ncertpathshala.ai.feature.learning.SectionViewModel
 import com.ncertpathshala.ai.feature.learning.TopicScreen
 import com.ncertpathshala.ai.feature.learning.TopicViewModel
+import com.ncertpathshala.ai.feature.learning.VisualsViewModel
+import com.ncertpathshala.ai.feature.visuals.VisualsScreen
 import com.ncertpathshala.ai.feature.learning.labelRes
 
 /**
@@ -45,6 +47,7 @@ internal fun NavGraphBuilder.learningGraph(
                 onOpenTopic = { open(Routes.content(it)) },
                 onOpenSection = { section -> ui.chapter?.let { open(Routes.section(it.id, section)) } },
                 onContinue = { open(Routes.resume(it)) },
+                onOpenVisuals = { ui.chapter?.let { open(Routes.visuals(it.id)) } },
                 onSetBookmarked = viewModel::setBookmarked,
                 onSaveNote = viewModel::saveNote,
                 onBack = back,
@@ -90,6 +93,11 @@ internal fun NavGraphBuilder.learningGraph(
                 onBack = back,
             )
         }
+    }
+    composable(Routes.VISUALS) {
+        val viewModel: VisualsViewModel = hiltViewModel()
+        val state by viewModel.state.collectAsStateWithLifecycle()
+        Loaded(state, "screen_visuals", viewModel::retry, back) { ui -> VisualsScreen(ui, back) }
     }
     composable(Routes.SEARCH) {
         val viewModel: SearchViewModel = hiltViewModel()

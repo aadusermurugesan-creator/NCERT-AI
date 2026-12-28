@@ -15,7 +15,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /** Content packs shipped inside the app. Approved material is added here. */
-private val BUNDLED_PACKS = listOf("content/sample_pack.json")
+private val BUNDLED_PACKS = listOf("content/sample_pack.json", "content/history11_pack.json")
 
 /**
  * Fills the database from the bundled packs once per process. A pack is imported

@@ -26,7 +26,7 @@
     <string name="error_page">This page could not be opened.</string>
     <string name="error_load">The list could not be loaded.</string>
     <string name="error_save">Your change could not be saved.</string>
-    <string name="sample_notice">Sample for preview only. This is not NCERT content.</string>
+    <string name="sample_notice">Original study aid based on the chapter topics; not NCERT text; not yet reviewed by a subject expert.</string>
     <string name="class_label">Class %1$d</string>
 
     <!-- Onboarding -->
@@ -393,4 +393,10 @@
     <string name="advice_playlist_name">My revision</string>
     <string name="advice_playlist_done">Playlist created.</string>
     <string name="advice_open_library">Open playlists</string>
+    <string name="visuals_title">Timelines and diagrams</string>
+    <string name="visual_timeline">Timeline</string>
+    <string name="visual_flow">Flow of steps</string>
+    <string name="visual_concept_map">Concept map</string>
+    <string name="visual_comparison">Comparison</string>
+    <string name="visual_step">Step %1$d</string>
 </resources>

@@ -63,6 +63,22 @@ data class LinkRow(
     val titleTa: String,
 )
 
+/** One entry of a visual with the text of both languages. */
+data class VisualItemRow(
+    val id: String,
+    val visualId: String,
+    val parentId: String?,
+    val role: String,
+    val titleEn: String,
+    val titleTa: String,
+    val labelEn: String?,
+    val labelTa: String?,
+    val detailEn: String?,
+    val detailTa: String?,
+)
+
+data class VisualRow(val id: String, val type: String, val titleEn: String, val titleTa: String)
+
 /** Every row of one content pack. */
 data class ContentRows(
     val pack: ContentPackEntity,
@@ -75,6 +91,8 @@ data class ContentRows(
     val questions: List<QuestionEntity>,
     val answers: List<AnswerEntity>,
     val translations: List<TranslationEntity>,
+    val visuals: List<VisualEntity> = emptyList(),
+    val visualItems: List<VisualItemEntity> = emptyList(),
 )
 
 @Dao
@@ -115,6 +133,8 @@ interface ContentDao {
     @Insert suspend fun insertQuestions(rows: List<QuestionEntity>)
     @Insert suspend fun insertAnswers(rows: List<AnswerEntity>)
     @Insert suspend fun insertTranslations(rows: List<TranslationEntity>)
+    @Insert suspend fun insertVisuals(rows: List<VisualEntity>)
+    @Insert suspend fun insertVisualItems(rows: List<VisualItemEntity>)
 
     /** All or nothing: a failure leaves the previous version in place. */
     @Transaction
@@ -132,7 +152,44 @@ interface ContentDao {
         insertQuestions(rows.questions)
         insertAnswers(rows.answers)
         insertTranslations(rows.translations)
+        insertVisuals(rows.visuals)
+        insertVisualItems(rows.visualItems)
     }
+
+    @Query("SELECT COUNT(*) FROM visuals WHERE chapterId = :chapterId")
+    fun observeVisualCount(chapterId: String): Flow<Int>
+
+    @Query(
+        """
+        SELECT v.id AS id, v.type AS type, en.text AS titleEn, ta.text AS titleTa
+        FROM visuals v
+        JOIN translations en ON en.entityId = v.id AND en.field = 'title' AND en.language = 'en'
+        JOIN translations ta ON ta.entityId = v.id AND ta.field = 'title' AND ta.language = 'ta'
+        WHERE v.chapterId = :chapterId
+        ORDER BY v.position
+        """,
+    )
+    fun observeVisuals(chapterId: String): Flow<List<VisualRow>>
+
+    /** All entries of the chapter's visuals, in display order. */
+    @Query(
+        """
+        SELECT i.id AS id, i.visualId AS visualId, i.parentId AS parentId, i.role AS role,
+            en.text AS titleEn, ta.text AS titleTa, len.text AS labelEn, lta.text AS labelTa,
+            den.text AS detailEn, dta.text AS detailTa
+        FROM visual_items i
+        JOIN visuals v ON v.id = i.visualId
+        JOIN translations en ON en.entityId = i.id AND en.field = 'title' AND en.language = 'en'
+        JOIN translations ta ON ta.entityId = i.id AND ta.field = 'title' AND ta.language = 'ta'
+        LEFT JOIN translations len ON len.entityId = i.id AND len.field = 'label' AND len.language = 'en'
+        LEFT JOIN translations lta ON lta.entityId = i.id AND lta.field = 'label' AND lta.language = 'ta'
+        LEFT JOIN translations den ON den.entityId = i.id AND den.field = 'detail' AND den.language = 'en'
+        LEFT JOIN translations dta ON dta.entityId = i.id AND dta.field = 'detail' AND dta.language = 'ta'
+        WHERE v.chapterId = :chapterId
+        ORDER BY i.visualId, i.position
+        """,
+    )
+    fun observeVisualItems(chapterId: String): Flow<List<VisualItemRow>>
 
     @Query(
         """

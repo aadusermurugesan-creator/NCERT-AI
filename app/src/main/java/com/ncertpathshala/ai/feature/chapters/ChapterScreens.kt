@@ -75,6 +75,7 @@ fun ChapterScreen(
     onOpenTopic: (String) -> Unit,
     onOpenSection: (ContentSection) -> Unit,
     onContinue: (LastRead) -> Unit,
+    onOpenVisuals: () -> Unit,
     onSetBookmarked: (Boolean) -> Unit,
     onSaveNote: (String) -> Unit,
     onBack: () -> Unit,
@@ -120,6 +121,13 @@ fun ChapterScreen(
             }
         }
         SectionCard(stringResource(R.string.chapter_sections)) {
+            if (chapter.hasVisuals) {
+                SecondaryButton(
+                    text = stringResource(R.string.visuals_title),
+                    onClick = onOpenVisuals,
+                    modifier = Modifier.testTag("chapter_visuals"),
+                )
+            }
             chapter.sections.forEach { section ->
                 SecondaryButton(
                     text = stringResource(section.labelRes),

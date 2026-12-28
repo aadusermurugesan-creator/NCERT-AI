@@ -11,9 +11,13 @@ import com.ncertpathshala.ai.core.database.SourceDocumentEntity
 import com.ncertpathshala.ai.core.database.SummaryEntity
 import com.ncertpathshala.ai.core.database.TopicEntity
 import com.ncertpathshala.ai.core.database.TranslationEntity
+import com.ncertpathshala.ai.core.database.VisualEntity
+import com.ncertpathshala.ai.core.database.VisualItemEntity
 import com.ncertpathshala.ai.domain.model.ContentSection
 import com.ncertpathshala.ai.domain.model.ProfileLimits
 import com.ncertpathshala.ai.domain.model.Subject
+import com.ncertpathshala.ai.domain.model.VisualItemRole
+import com.ncertpathshala.ai.domain.model.VisualType
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -52,6 +56,8 @@ private class PackReader {
     private val questions = mutableListOf<QuestionEntity>()
     private val answers = mutableListOf<AnswerEntity>()
     private val translations = mutableListOf<TranslationEntity>()
+    private val visuals = mutableListOf<VisualEntity>()
+    private val visualItems = mutableListOf<VisualItemEntity>()
     private var packId = ""
     private var version = 0
 
@@ -65,7 +71,7 @@ private class PackReader {
         if (books.isEmpty()) fail("A pack needs at least one book")
         return ContentRows(
             ContentPackEntity(packId, version), source, books, chapters, topics,
-            concepts, summaries, questions, answers, translations,
+            concepts, summaries, questions, answers, translations, visuals, visualItems,
         )
     }
 
@@ -106,6 +112,50 @@ private class PackReader {
             translate(noteId, "body", note)
         }
         chapter.objects("questions").forEachIndexed { index, question -> readQuestion(question, id, index) }
+        chapter.objects("visuals").forEachIndexed { index, visual -> readVisual(visual, id, index) }
+    }
+
+    private fun readVisual(visual: JsonObject, chapterId: String, position: Int) {
+        val id = visual.id("id")
+        val typeName = visual.string("type")
+        val type = VisualType.entries.firstOrNull { it.name == typeName }
+            ?: fail("$id: unknown visual type $typeName")
+        visuals += VisualEntity(id, chapterId, type.name, position)
+        translate(id, "title", visual)
+
+        val items = visual.objects("items")
+        if (items.isEmpty()) fail("$id: needs at least one item")
+        val columns = visual.objects("columns")
+        if (type == VisualType.COMPARISON) {
+            if (columns.size < 2) fail("$id: a comparison needs at least two columns")
+        } else if (columns.isNotEmpty()) {
+            fail("$id: only a comparison has columns")
+        }
+        columns.forEachIndexed { index, column -> readVisualItem(column, id, null, VisualItemRole.COLUMN, index) }
+
+        items.forEachIndexed { index, item ->
+            val itemId = readVisualItem(item, id, null, VisualItemRole.ITEM, index)
+            // A date is what makes an entry belong to a timeline.
+            if (type == VisualType.TIMELINE && item["label"] == null) fail("$itemId: a timeline entry needs a label")
+            val cells = item.objects("cells")
+            if (cells.size != columns.size) fail("$itemId: needs one cell for each column")
+            cells.forEachIndexed { cell, value -> readVisualItem(value, id, itemId, VisualItemRole.CELL, cell) }
+        }
+    }
+
+    private fun readVisualItem(
+        item: JsonObject,
+        visualId: String,
+        parentId: String?,
+        role: VisualItemRole,
+        position: Int,
+    ): String {
+        val id = item.id("id")
+        visualItems += VisualItemEntity(id, visualId, parentId, role.name, position)
+        translate(id, "title", item)
+        // Optional, but never in one language only.
+        listOf("label", "detail").forEach { field -> if (item[field] != null) translate(id, field, item) }
+        return id
     }
 
     private fun readTopic(topic: JsonObject, chapterId: String, position: Int) {

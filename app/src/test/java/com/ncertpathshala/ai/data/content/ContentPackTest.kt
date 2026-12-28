@@ -1,5 +1,6 @@
 package com.ncertpathshala.ai.data.content
 
+import com.ncertpathshala.ai.core.database.ContentRows
 import com.ncertpathshala.ai.domain.model.ContentSection
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -53,6 +54,49 @@ class ContentPackTest {
         assertEquals(6, rows.translations.count { it.field == "explanation" })
         val oneLanguage = json.replaceFirst(Regex("\"explanation\": \\{\\s*\"en\""), "\"explanation\": {\"xx\"")
         assertThrows(ContentFormatException::class.java) { parseContentPack(oneLanguage) }
+    }
+
+    private val historyJson = File("src/main/assets/content/history11_pack.json").readText()
+    private val history = parseContentPack(historyJson)
+
+    @Test
+    fun theHistoryStudyAidIsLabelledAsUnreviewedAndNotNcertText() {
+        assertTrue(history.source.isSample)
+        assertTrue(history.source.license.contains("not NCERT text; not yet reviewed by a subject expert"))
+    }
+
+    @Test
+    fun everyHistoryChapterHasQuestionsAndVisuals() {
+        assertEquals((1..7).toList(), history.chapters.map { it.number })
+        history.chapters.forEach { chapter ->
+            val questions = history.questions.filter { it.chapterId == chapter.id }
+            val visuals = history.visuals.filter { it.chapterId == chapter.id }
+            assertEquals(chapter.id, 6, questions.count { it.type == "MCQ" })
+            assertEquals(chapter.id, 4, questions.count { it.type == "SHORT" })
+            assertTrue(chapter.id, visuals.any { it.type == "TIMELINE" })
+            assertTrue(chapter.id, visuals.any { it.type != "TIMELINE" })
+        }
+        // Every question explains or answers in both languages.
+        val explained = history.translations.filter { it.field == "explanation" }.map { it.entityId }.toSet()
+        assertTrue(history.questions.filter { it.type == "MCQ" }.all { it.id in explained })
+    }
+
+    @Test
+    fun idsAreUniqueAcrossBundledPacks() {
+        fun ids(pack: ContentRows) = pack.translations.map { it.entityId }.toSet()
+        assertEquals(emptySet<String>(), ids(rows) intersect ids(history))
+    }
+
+    @Test
+    fun badVisualsAreRejected() {
+        listOf(
+            historyJson.replaceFirst("\"type\": \"TIMELINE\"", "\"type\": \"PIE\""),
+            historyJson.replaceFirst("\"label\":", "\"note\":"),
+            historyJson.replaceFirst("\"cells\":", "\"values\":"),
+            historyJson.replaceFirst("\"columns\":", "\"headings\":"),
+        ).forEach { bad ->
+            assertThrows(ContentFormatException::class.java) { parseContentPack(bad) }
+        }
     }
 
     @Test

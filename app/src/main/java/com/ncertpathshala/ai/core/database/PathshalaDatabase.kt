@@ -10,10 +10,11 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 /**
  * Version history: 1 = content, bookmarks and progress; 2 = notes and reading positions;
  * 3 = audio lessons without a chapter key, listening positions, audio bookmarks and playlists;
- * 4 = test attempts, results, study time and the change log used for cloud sync.
+ * 4 = test attempts, results, study time and the change log used for cloud sync;
+ * 5 = chapter timelines and diagrams.
  */
 @Database(
-    version = 4,
+    version = 5,
     exportSchema = true,
     entities = [
         ClassEntity::class,
@@ -43,6 +44,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         TestResultEntity::class,
         StudyTimeEntity::class,
         StudyChangeEntity::class,
+        VisualEntity::class,
+        VisualItemEntity::class,
     ],
 )
 abstract class PathshalaDatabase : RoomDatabase() {
@@ -156,10 +159,32 @@ abstract class PathshalaDatabase : RoomDatabase() {
             }
         }
 
+        /** The new tables are content only; the next pack import fills them. */
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `visuals` (`id` TEXT NOT NULL, `chapterId` TEXT NOT NULL, " +
+                        "`type` TEXT NOT NULL, `position` INTEGER NOT NULL, PRIMARY KEY(`id`), " +
+                        "FOREIGN KEY(`chapterId`) REFERENCES `chapters`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE )",
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_visuals_chapterId` ON `visuals` (`chapterId`)")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `visual_items` (`id` TEXT NOT NULL, `visualId` TEXT NOT NULL, " +
+                        "`parentId` TEXT, `role` TEXT NOT NULL, `position` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`id`), FOREIGN KEY(`visualId`) REFERENCES `visuals`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE )",
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_visual_items_visualId` ON `visual_items` (`visualId`)",
+                )
+            }
+        }
+
         /** No destructive fallback: a missing migration must fail rather than delete data. */
         fun build(context: Context, name: String = NAME): PathshalaDatabase =
             Room.databaseBuilder(context, PathshalaDatabase::class.java, name)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                 .build()
     }
 }

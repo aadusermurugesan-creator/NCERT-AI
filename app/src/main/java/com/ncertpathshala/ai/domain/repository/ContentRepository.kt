@@ -9,6 +9,7 @@ import com.ncertpathshala.ai.domain.model.McqQuestion
 import com.ncertpathshala.ai.domain.model.SearchFilter
 import com.ncertpathshala.ai.domain.model.Subject
 import com.ncertpathshala.ai.domain.model.TopicDetail
+import com.ncertpathshala.ai.domain.model.Visual
 import kotlinx.coroutines.flow.Flow
 
 /** Read access to the study content stored on the device. Works offline. */
@@ -26,6 +27,9 @@ interface ContentRepository {
     fun observeTopic(topicId: String): Flow<TopicDetail?>
 
     fun observeSection(chapterId: String, section: ContentSection): Flow<List<ContentBlock>>
+
+    /** The chapter's timelines and diagrams, in pack order. */
+    fun observeVisuals(chapterId: String): Flow<List<Visual>>
 
     fun observePracticeQuestions(): Flow<List<McqQuestion>>
 

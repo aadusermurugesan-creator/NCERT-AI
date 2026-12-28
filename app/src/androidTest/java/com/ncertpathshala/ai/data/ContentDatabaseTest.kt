@@ -14,6 +14,7 @@ import com.ncertpathshala.ai.domain.model.ItemKind
 import com.ncertpathshala.ai.domain.model.LessonProgress
 import com.ncertpathshala.ai.domain.model.SearchFilter
 import com.ncertpathshala.ai.domain.model.Subject
+import com.ncertpathshala.ai.domain.model.VisualType
 import com.ncertpathshala.ai.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -33,7 +34,10 @@ private class MemorySettings(initial: AppSettings) : SettingsRepository {
     }
 }
 
-/** The real database, bundled pack and repositories, using a separate database file. */
+/** Topics in all bundled packs: 2 in the sample and 26 in the history study aid. */
+private const val TOPIC_COUNT = 28
+
+/** The real database, bundled packs and repositories, using a separate database file. */
 @RunWith(AndroidJUnit4::class)
 class ContentDatabaseTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
@@ -85,7 +89,21 @@ class ContentDatabaseTest {
         assertEquals("sample_topic_2", topic.nextId)
         assertEquals("Distance and displacement", topic.title.en)
         assertEquals("தொலைவும் இடப்பெயர்ச்சியும்", topic.title.ta)
-        assertEquals(3, content.observePracticeQuestions().first().size)
+        val practice = content.observePracticeQuestions().first()
+        assertEquals(3, practice.count { it.chapterId.startsWith("sample_") })
+    }
+
+    @Test
+    fun timelinesAndDiagramsLoadWithTheirRows() = runBlocking {
+        assertTrue(checkNotNull(content.observeChapter("wh11_c7").first()).hasVisuals)
+
+        val visuals = content.observeVisuals("wh11_c7").first()
+        val comparison = visuals.single { it.type == VisualType.COMPARISON }
+        assertEquals(listOf("Japan", "China"), comparison.columns.map { it.en })
+        assertTrue(comparison.items.all { it.cells.size == 2 })
+        val timeline = visuals.first { it.type == VisualType.TIMELINE }
+        assertEquals("1839-42", timeline.items.first().label?.en)
+        assertTrue(content.observeVisuals("sample_ch_motion").first().isEmpty())
     }
 
     @Test
@@ -117,7 +135,7 @@ class ContentDatabaseTest {
         reopen()
 
         assertTrue("sample_motion_q1" in study.observeBookmarkedIds().first())
-        assertEquals(LessonProgress(1, 3), study.observeProgress().first())
+        assertEquals(LessonProgress(1, TOPIC_COUNT), study.observeProgress().first())
         assertEquals("Revise this", study.observeNote("sample_topic_1").first())
         assertEquals(2, study.readingPosition("topic:sample_topic_1"))
         assertEquals("sample_topic_1", study.observeLastRead().first()?.topicId)
@@ -125,7 +143,7 @@ class ContentDatabaseTest {
         study.clear()
 
         assertTrue(study.observeBookmarkedIds().first().isEmpty())
-        assertEquals(LessonProgress(0, 3), study.observeProgress().first())
+        assertEquals(LessonProgress(0, TOPIC_COUNT), study.observeProgress().first())
         assertEquals("", study.observeNote("sample_topic_1").first())
     }
 }

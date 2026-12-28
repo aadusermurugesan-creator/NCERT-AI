@@ -24,7 +24,7 @@
     <string name="error_page">இந்தப் பக்கத்தைத் திறக்க முடியவில்லை.</string>
     <string name="error_load">பட்டியலை ஏற்ற முடியவில்லை.</string>
     <string name="error_save">உங்கள் மாற்றத்தைச் சேமிக்க முடியவில்லை.</string>
-    <string name="sample_notice">முன்னோட்டத்துக்கான மாதிரி மட்டுமே. இது NCERT பாடப்பொருள் அல்ல.</string>
+    <string name="sample_notice">பாடத் தலைப்புகளை அடிப்படையாகக் கொண்ட சொந்தப் படிப்புதவி; NCERT பாடநூல் உரை அல்ல; பாட வல்லுநரால் இன்னும் சரிபார்க்கப்படவில்லை.</string>
     <string name="class_label">வகுப்பு %1$d</string>
 
     <!-- Onboarding -->
@@ -390,4 +390,10 @@
     <string name="advice_playlist_name">என் மீள்பார்வை</string>
     <string name="advice_playlist_done">பட்டியல் உருவாக்கப்பட்டது.</string>
     <string name="advice_open_library">பட்டியல்களைத் திற</string>
+    <string name="visuals_title">காலவரிசைகளும் விளக்கப்படங்களும்</string>
+    <string name="visual_timeline">காலவரிசை</string>
+    <string name="visual_flow">படிநிலைகள்</string>
+    <string name="visual_concept_map">கருத்து வரைபடம்</string>
+    <string name="visual_comparison">ஒப்பீடு</string>
+    <string name="visual_step">படி %1$d</string>
 </resources>

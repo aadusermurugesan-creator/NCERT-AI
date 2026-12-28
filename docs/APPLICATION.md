@@ -25,15 +25,15 @@ Single Gradle module, layered MVVM: Compose screens, ViewModels, domain interfac
 | `domain/` | models, repository interfaces, exam, audio, analytics and sync rules |
 | `feature/` | one package per screen group |
 
-### Database (Room, version 4, 27 tables)
+### Database (Room, version 5, 29 tables)
 | Group | Tables (main ones) |
 |---|---|
-| Content | `classes`, `subjects`, `books`, `chapters`, `topics`, `concepts`, `summaries`, `questions`, `answers`, `translations`, `source_documents`, `content_packs` |
+| Content | `classes`, `subjects`, `books`, `chapters`, `topics`, `concepts`, `summaries`, `questions`, `answers`, `translations`, `source_documents`, `content_packs`, `visuals`, `visual_items` |
 | Study | `bookmarks`, `student_progress`, `notes`, `reading_positions`, `study_time`, `study_changes` |
 | Audio | `audio_lessons`, `downloads`, `audio_positions`, `audio_bookmarks`, `playlists`, `playlist_items` |
 | Exams | `exam_attempts`, `test_results`, `exam_records` (unused) |
 
-Migrations 1 to 4 are in `PathshalaDatabase`. See `CONTENT_FORMAT.md` for content packs.
+Migrations 1 to 5 are in `PathshalaDatabase`. See `CONTENT_FORMAT.md` for content packs.
 
 ### Firestore
 | Path | Access |

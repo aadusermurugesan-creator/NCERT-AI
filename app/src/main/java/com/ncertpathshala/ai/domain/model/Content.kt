@@ -55,6 +55,30 @@ data class ChapterDetail(
     val sourceRef: String,
     val topics: List<TopicItem>,
     val sections: List<ContentSection>,
+    val hasVisuals: Boolean = false,
+)
+
+enum class VisualType { TIMELINE, FLOW, CONCEPT_MAP, COMPARISON }
+
+/** An [ITEM] is a date, step, branch or comparison row; a [CELL] is one value of a row. */
+enum class VisualItemRole { ITEM, COLUMN, CELL }
+
+/** [label] is the date of a timeline entry. [cells] line up with [Visual.columns]. */
+data class VisualItem(
+    val id: String,
+    val title: LocalizedText,
+    val label: LocalizedText? = null,
+    val detail: LocalizedText? = null,
+    val cells: List<LocalizedText> = emptyList(),
+)
+
+/** A timeline or diagram. [columns] is used by comparisons only. */
+data class Visual(
+    val id: String,
+    val type: VisualType,
+    val title: LocalizedText,
+    val items: List<VisualItem>,
+    val columns: List<LocalizedText> = emptyList(),
 )
 
 /** A titled paragraph. For questions, [title] is the question and [body] the answer. */

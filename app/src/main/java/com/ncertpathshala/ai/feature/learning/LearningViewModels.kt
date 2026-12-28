@@ -14,6 +14,7 @@ import com.ncertpathshala.ai.domain.model.LessonProgress
 import com.ncertpathshala.ai.domain.model.SearchFilter
 import com.ncertpathshala.ai.domain.model.Subject
 import com.ncertpathshala.ai.domain.model.TopicDetail
+import com.ncertpathshala.ai.domain.model.Visual
 import com.ncertpathshala.ai.domain.repository.ContentRepository
 import com.ncertpathshala.ai.domain.repository.StudyRepository
 import com.ncertpathshala.ai.domain.usecase.ReadingKeys
@@ -165,6 +166,20 @@ class SectionViewModel @Inject constructor(
     }
 
     fun savePosition(index: Int) = write(failed) { study.saveReadingPosition(key, chapterId, index) }
+}
+
+data class VisualsUi(val chapter: ChapterDetail?, val visuals: List<Visual>)
+
+@HiltViewModel
+class VisualsViewModel @Inject constructor(
+    savedState: SavedStateHandle,
+    content: ContentRepository,
+) : LearningViewModel() {
+    private val chapterId = savedState.get<String>("chapterId").orEmpty()
+
+    val state: StateFlow<LoadState<VisualsUi>> = loadState(retries) {
+        combine(content.observeChapter(chapterId), content.observeVisuals(chapterId), ::VisualsUi)
+    }
 }
 
 @HiltViewModel

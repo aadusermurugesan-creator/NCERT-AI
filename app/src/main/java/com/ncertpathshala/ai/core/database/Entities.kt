@@ -148,6 +148,44 @@ data class AnswerEntity(
     val isCorrect: Boolean,
 )
 
+/* Added in database version 5. */
+
+/** A timeline or diagram of a chapter; [type] is a `VisualType` name. */
+@Entity(
+    tableName = "visuals",
+    foreignKeys = [
+        ForeignKey(
+            entity = ChapterEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["chapterId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [Index(value = ["chapterId"])],
+)
+data class VisualEntity(@PrimaryKey val id: String, val chapterId: String, val type: String, val position: Int)
+
+/** An entry, column or cell of a visual. [parentId] is the row that a cell belongs to. */
+@Entity(
+    tableName = "visual_items",
+    foreignKeys = [
+        ForeignKey(
+            entity = VisualEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["visualId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [Index(value = ["visualId"])],
+)
+data class VisualItemEntity(
+    @PrimaryKey val id: String,
+    val visualId: String,
+    val parentId: String?,
+    val role: String,
+    val position: Int,
+)
+
 @Entity(
     tableName = "translations",
     primaryKeys = ["entityId", "field", "language"],

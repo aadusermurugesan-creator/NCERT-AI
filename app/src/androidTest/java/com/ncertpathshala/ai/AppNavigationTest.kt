@@ -132,6 +132,19 @@ class AppNavigationTest {
     }
 
     @Test
+    fun historyChapterOpensItsTimelinesAndDiagrams() {
+        compose.onNodeWithTag("nav_learn").performClick()
+        compose.scrollAndClick("class_11")
+        compose.scrollAndClick("subject_HISTORY")
+        compose.scrollAndClick("chapter_wh11_c1")
+
+        compose.scrollAndClick("chapter_visuals")
+
+        compose.waitForTag("visual_wh11_c1_v1")
+        compose.onNodeWithTag("sample_notice").assertExists()
+    }
+
+    @Test
     fun profileLinksOpenAccountScreens() {
         compose.onNodeWithTag("nav_profile").performClick()
         compose.scrollAndClick("profile_login")

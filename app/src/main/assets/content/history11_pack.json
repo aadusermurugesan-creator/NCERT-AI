@@ -1,0 +1,4667 @@
+{
+ "formatVersion": 1,
+ "packId": "study-history-11",
+ "version": 1,
+ "source": {
+  "id": "study-history-11-source",
+  "title": "History study aid, Class 11 (not NCERT text; unreviewed)",
+  "publisher": "NCERT Pathshala AI development team",
+  "edition": "Draft 1",
+  "license": "Original study aid based on the chapter topics; not NCERT text; not yet reviewed by a subject expert. Written for this project; topics follow Themes in World History (Class 11).",
+  "isSample": true
+ },
+ "books": [
+  {
+   "id": "wh11_book",
+   "classLevel": 11,
+   "subject": "HISTORY",
+   "chapters": [
+    {
+     "id": "wh11_c1",
+     "number": 1,
+     "sourceRef": "Theme 1: Writing and City Life",
+     "title": {
+      "en": "Writing and City Life",
+      "ta": "எழுத்தும் நகர வாழ்வும்"
+     },
+     "topics": [
+      {
+       "id": "wh11_c1_t1",
+       "title": {
+        "en": "Land and the first cities",
+        "ta": "நிலமும் முதல் நகரங்களும்"
+       },
+       "body": {
+        "en": "Mesopotamia had very different landscapes: rainy hills in the north-east, grazing steppe in the north and desert in the south. The first cities and writing appeared in the dry south, because the Euphrates and Tigris brought fertile silt and their channels could water the fields.\n\nCities are more than crowded places. People specialise in different jobs and depend on one another, so trade, storage, coordination and written records become necessary.\n\nThe south had little stone, metal or good timber. These were probably obtained by exchanging textiles and farm produce, and rivers and canals gave cheap transport.",
+        "ta": "மெசபடோமியாவில் பலவகை நிலப்பரப்புகள் இருந்தன: வடகிழக்கில் மழை பெறும் மலைப்பகுதிகள், வடக்கில் மேய்ச்சல் புல்வெளி, தெற்கில் பாலைநிலம். ஆறுகள் வளமான வண்டலைக் கொண்டுவந்ததாலும், அவற்றின் கிளை வாய்க்கால்கள் வயல்களுக்கு நீர் தந்ததாலும், வறண்ட தெற்கிலேயே முதல் நகரங்களும் எழுத்தும் தோன்றின.\n\nநகரம் என்பது மக்கள் நெருக்கமாக வாழும் இடம் மட்டுமல்ல. மக்கள் வெவ்வேறு தொழில்களில் தேர்ச்சி பெற்று ஒருவரையொருவர் சார்கின்றனர்; அதனால் வணிகம், சேமிப்பு, ஒருங்கிணைப்பு, எழுத்துப் பதிவு ஆகியவை தேவைப்படுகின்றன.\n\nதெற்கில் கல், உலோகம், தரமான மரம் குறைவு. துணிகளையும் வேளாண் விளைபொருள்களையும் கொடுத்து இவற்றைப் பெற்றிருக்கலாம்; ஆறுகளும் வாய்க்கால்களும் மலிவான போக்குவரத்தைத் தந்தன."
+       }
+      },
+      {
+       "id": "wh11_c1_t2",
+       "title": {
+        "en": "Writing",
+        "ta": "எழுத்து"
+       },
+       "body": {
+        "en": "The earliest tablets (about 3200 BCE) have picture-like signs and numbers listing goods of the temples of Uruk. A scribe pressed wedge-shaped (cuneiform) signs into wet clay with a cut reed.\n\nEach sign stood for a syllable, so a scribe had to learn hundreds of signs. Very few people could read and write.\n\nSumerian was the first known language; Akkadian gradually replaced it after about 2400 BCE. People were still writing in cuneiform as late as the first century CE.",
+        "ta": "மிகப் பழைய பலகைகளில் (ஏறத்தாழ பொ.ஆ.மு. 3200) உருக் நகரக் கோயில்களின் பொருள்களைப் பட்டியலிடும் படக்குறிகளும் எண்களும் உள்ளன. எழுத்தர் ஈரக் களிமண்ணில் வெட்டப்பட்ட நாணல் நுனியால் ஆப்பு வடிவக் (கியூனிஃபார்ம்) குறிகளை அழுத்தி எழுதினார்.\n\nஒவ்வொரு குறியும் ஒரு அசையைக் குறித்ததால் நூற்றுக்கணக்கான குறிகளைக் கற்க வேண்டியிருந்தது. மிகச் சிலருக்கே எழுதப் படிக்கத் தெரிந்தது.\n\nஅறியப்பட்ட முதல் மொழி சுமேரியம்; ஏறத்தாழ பொ.ஆ.மு. 2400-க்குப் பின் அக்காடியம் படிப்படியாக அதன் இடத்தைப் பிடித்தது. கியூனிஃபார்ம் பொ.ஆ. முதல் நூற்றாண்டு வரை பயன்பட்டது."
+       }
+      },
+      {
+       "id": "wh11_c1_t3",
+       "title": {
+        "en": "Temples, kings and city life",
+        "ta": "கோயில்கள், அரசர்கள், நகர வாழ்வு"
+       },
+       "body": {
+        "en": "Temples began as small brick shrines and grew into the chief institution of the city, where they organised production, employed merchants and kept records. War leaders who rewarded followers and gave gifts to temples slowly gained the standing of kings. War captives and local people were made to work for the temple or the ruler and were paid rations.\n\nAt Ur the streets were narrow and winding, with no street drains, which suggests there was no town planning. The nuclear family was the usual household, and sons inherited the father's property.",
+        "ta": "சிறிய செங்கல் வழிபாட்டு இடங்களாகத் தொடங்கிய கோயில்கள் முதன்மையான நகர அமைப்பாக வளர்ந்தன: உற்பத்தியை ஒழுங்கமைத்தன, வணிகர்களை அமர்த்தின, பதிவேடுகளைப் பராமரித்தன. தம்மைப் பின்பற்றுவோருக்குப் பரிசளித்து, கோயில்களுக்குக் கொடை அளித்த போர்த்தலைவர்கள் படிப்படியாக அரசர் நிலையை அடைந்தனர். போர்க் கைதிகளும் உள்ளூர் மக்களும் கோயிலுக்கோ ஆட்சியாளருக்கோ வேலை செய்யக் கட்டாயப்படுத்தப்பட்டு, படிப்பொருள் பெற்றனர்.\n\nஊர் நகரில் தெருக்கள் குறுகலாகவும் வளைந்தும் இருந்தன; தெரு வடிகால்கள் இல்லை. இது நகரத் திட்டமிடல் இல்லாததைக் காட்டுகிறது. தனிக்குடும்பமே வழக்கம்; தந்தையின் சொத்து மகன்களுக்குச் சென்றது."
+       }
+      },
+      {
+       "id": "wh11_c1_t4",
+       "title": {
+        "en": "Mari and the legacy",
+        "ta": "மாரியும் மரபும்"
+       },
+       "body": {
+        "en": "Mari, high up on the Euphrates, prospered after 2000 BCE mainly through trade and the charges it levied on river boats. Its kings were Amorites, and farmers and herders lived side by side, sometimes helping and sometimes fighting each other.\n\nMesopotamians developed multiplication tables, square roots and careful records of eclipses. Our 12-month year, 24-hour day and 60-minute hour come from them. The Assyrian king Assurbanipal built a great library at Nineveh, while Babylon's final independent king, Nabonidus, was curious about what earlier kings had left behind.",
+        "ta": "யூப்ரடீஸ் ஆற்றின் மேல்பகுதியில் இருந்த மாரி, பொ.ஆ.மு. 2000-க்குப் பின் முக்கியமாக வணிகத்தாலும் ஆற்றுப் படகுகள்மீது விதித்த வரியாலும் செழித்தது. அதன் அரசர்கள் அமோரைட்டுகள்; உழவர்களும் மேய்ப்பர்களும் அருகருகே வாழ்ந்து, சில நேரம் உதவியும் சில நேரம் சண்டையும் செய்தனர்.\n\nமெசபடோமியர்கள் பெருக்கல் வாய்ப்பாடு, வர்க்கமூலம், கிரகணங்கள் பற்றிய கவனமான பதிவுகள் ஆகியவற்றை உருவாக்கினர். 12 மாத ஆண்டு, 24 மணி நாள், 60 நிமிட மணி ஆகியவை அவர்களிடமிருந்து வந்தவை. அசிரிய அரசன் அசூர்பானிபால் நினிவேயில் பெரிய நூலகம் அமைத்தான்; சுதந்திர பாபிலோனின் கடைசி ஆட்சியாளர் நபோனிடஸ் முந்தைய அரசர்களின் சின்னங்களில் ஆர்வம் காட்டினார்."
+       }
+      }
+     ],
+     "notes": [
+      {
+       "id": "wh11_c1_sum",
+       "kind": "SUMMARY",
+       "title": {
+        "en": "Chapter summary",
+        "ta": "அத்தியாயச் சுருக்கம்"
+       },
+       "body": {
+        "en": "Mesopotamia, today's Iraq, lies between two rivers, the Tigris and the Euphrates, and saw some of the earliest cities. Rich farming, herding and trade, together with division of labour and organised authority, helped towns grow. Temples and later kings organised labour and goods. Writing on clay tablets began around 3200 BCE to keep accounts and grew into a tool for law, letters, literature and science. Mesopotamia left a lasting legacy in mathematics and in the way we divide time.",
+        "ta": "யூப்ரடீஸ், டைகிரிஸ் ஆறுகளுக்கு இடைப்பட்ட மெசபடோமியாவில் (இன்றைய ஈராக்) நகர வாழ்வு தொடங்கியது. வளமான வேளாண்மை, கால்நடை வளர்ப்பு, வணிகம், உழைப்புப் பிரிவு, ஒழுங்கமைந்த அதிகாரம் ஆகியவை நகரங்கள் வளர உதவின. கோயில்களும் பின்னர் அரசர்களும் உழைப்பையும் பொருள்களையும் ஒழுங்குபடுத்தினர். கணக்கு வைப்பதற்காக ஏறத்தாழ பொ.ஆ.மு. 3200-இல் களிமண் பலகைகளில் எழுத்து தொடங்கி, சட்டம், கடிதம், இலக்கியம், அறிவியல் ஆகியவற்றுக்கும் பயன்பட்டது. கணிதமும் காலத்தைப் பிரிக்கும் முறையும் மெசபடோமியா விட்டுச்சென்ற நிலையான கொடை."
+       }
+      },
+      {
+       "id": "wh11_c1_n2",
+       "kind": "FACT",
+       "title": {
+        "en": "Meaning of Mesopotamia",
+        "ta": "மெசபடோமியா - பொருள்"
+       },
+       "body": {
+        "en": "The name comes from Greek words for 'middle' and 'river': the land between rivers.",
+        "ta": "'நடுவில்', 'ஆறு' எனப் பொருள்படும் கிரேக்கச் சொற்களிலிருந்து வந்த பெயர்: ஆறுகளுக்கு இடைப்பட்ட நிலம்."
+       }
+      },
+      {
+       "id": "wh11_c1_n3",
+       "kind": "DEFINITION",
+       "title": {
+        "en": "Cuneiform",
+        "ta": "கியூனிஃபார்ம்"
+       },
+       "body": {
+        "en": "Wedge-shaped writing pressed into clay. The word comes from Latin words for 'wedge' and 'shape'.",
+        "ta": "களிமண்ணில் அழுத்தி எழுதப்பட்ட ஆப்பு வடிவ எழுத்து. 'ஆப்பு', 'வடிவம்' எனும் லத்தீன் சொற்களிலிருந்து வந்த பெயர்."
+       }
+      },
+      {
+       "id": "wh11_c1_n4",
+       "kind": "DEFINITION",
+       "title": {
+        "en": "Division of labour",
+        "ta": "உழைப்புப் பிரிவு"
+       },
+       "body": {
+        "en": "Different people specialise in different work and depend on each other. Cities rely on this.",
+        "ta": "வெவ்வேறு மக்கள் வெவ்வேறு வேலைகளில் தேர்ச்சி பெற்று ஒருவரையொருவர் சார்வது. இது நகர வாழ்வின் அடையாளம்."
+       }
+      },
+      {
+       "id": "wh11_c1_n5",
+       "kind": "EXAM_POINT",
+       "title": {
+        "en": "Why cities grew",
+        "ta": "நகரங்கள் ஏன் வளர்ந்தன"
+       },
+       "body": {
+        "en": "Do not answer with fertile land alone. Mention trade, transport, specialisation, social organisation and written records too.",
+        "ta": "வளமான நிலத்தை மட்டும் காரணமாக எழுதாதீர்கள். வணிகம், போக்குவரத்து, தொழில் தேர்ச்சி, சமூக அமைப்பு, எழுத்துப் பதிவு ஆகியவற்றையும் குறிப்பிடுங்கள்."
+       }
+      }
+     ],
+     "questions": [
+      {
+       "id": "wh11_c1_q1",
+       "type": "MCQ",
+       "text": {
+        "en": "Between which two rivers did Mesopotamia lie?",
+        "ta": "எந்த இரு ஆறுகளுக்கு இடையில் மெசபடோமியா இருந்தது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c1_q1_a1",
+         "text": {
+          "en": "Nile and Jordan",
+          "ta": "நைல், ஜோர்டான்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c1_q1_a2",
+         "text": {
+          "en": "Euphrates and Tigris",
+          "ta": "யூப்ரடீஸ், டைகிரிஸ்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c1_q1_a3",
+         "text": {
+          "en": "Indus and Ganga",
+          "ta": "சிந்து, கங்கை"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c1_q1_a4",
+         "text": {
+          "en": "Rhine and Danube",
+          "ta": "ரைன், டான்யூப்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Most of ancient Mesopotamia lies in present-day Iraq.",
+        "ta": "யூப்ரடீஸ், டைகிரிஸ் இடைப்பட்ட நிலம் இன்று ஈராக்கின் பகுதி."
+       }
+      },
+      {
+       "id": "wh11_c1_q2",
+       "type": "MCQ",
+       "text": {
+        "en": "The earliest Mesopotamian tablets (about 3200 BCE) mainly recorded what?",
+        "ta": "மிகப் பழைய மெசபடோமியப் பலகைகள் (ஏ. பொ.ஆ.மு. 3200) முக்கியமாக எதைப் பதிவு செய்தன?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c1_q2_a1",
+         "text": {
+          "en": "Lists of goods connected with temples",
+          "ta": "கோயில்களுடன் தொடர்புடைய பொருள் பட்டியல்கள்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c1_q2_a2",
+         "text": {
+          "en": "Love poems",
+          "ta": "காதல் கவிதைகள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c1_q2_a3",
+         "text": {
+          "en": "Maps of the world",
+          "ta": "உலக வரைபடங்கள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c1_q2_a4",
+         "text": {
+          "en": "Medical prescriptions",
+          "ta": "மருத்துவக் குறிப்புகள்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "The need to record exchanges of goods led to the first writing.",
+        "ta": "பரிவர்த்தனைகளைப் பதிவு செய்ய வேண்டிய தேவை எழுந்தபோது எழுத்து தொடங்கியது."
+       }
+      },
+      {
+       "id": "wh11_c1_q3",
+       "type": "MCQ",
+       "text": {
+        "en": "What did one cuneiform sign usually stand for?",
+        "ta": "ஒரு கியூனிஃபார்ம் குறி பொதுவாக எதைக் குறித்தது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c1_q3_a1",
+         "text": {
+          "en": "A single consonant",
+          "ta": "ஒரு தனி மெய்யெழுத்து"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c1_q3_a2",
+         "text": {
+          "en": "A whole book",
+          "ta": "ஒரு முழு நூல்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c1_q3_a3",
+         "text": {
+          "en": "Only a number",
+          "ta": "எண் மட்டும்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c1_q3_a4",
+         "text": {
+          "en": "A syllable",
+          "ta": "ஒரு அசை"
+         },
+         "correct": true
+        }
+       ],
+       "explanation": {
+        "en": "Because signs stood for syllables, scribes had to learn hundreds of them.",
+        "ta": "குறிகள் அசைகளைக் குறித்ததால் எழுத்தர்கள் நூற்றுக்கணக்கானவற்றைக் கற்க வேண்டியிருந்தது."
+       }
+      },
+      {
+       "id": "wh11_c1_q4",
+       "type": "MCQ",
+       "text": {
+        "en": "Which gave Mari much of its prosperity?",
+        "ta": "மாரியின் செழிப்புக்கு முக்கியக் காரணம் எது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c1_q4_a1",
+         "text": {
+          "en": "A very powerful army",
+          "ta": "வலிமைமிக்க படை"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c1_q4_a2",
+         "text": {
+          "en": "Gold mines",
+          "ta": "தங்கச் சுரங்கங்கள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c1_q4_a3",
+         "text": {
+          "en": "Trade along the Euphrates",
+          "ta": "யூப்ரடீஸ் வழி வணிகம்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c1_q4_a4",
+         "text": {
+          "en": "Sea fishing",
+          "ta": "கடல் மீன்பிடிப்பு"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Officers inspected river cargo and charged about one-tenth of its value.",
+        "ta": "அதிகாரிகள் ஆற்றுச் சரக்கைச் சோதித்து அதன் மதிப்பில் ஏறத்தாழ பத்தில் ஒரு பங்கு வரி வசூலித்தனர்."
+       }
+      },
+      {
+       "id": "wh11_c1_q5",
+       "type": "MCQ",
+       "text": {
+        "en": "Which king is known for collecting a great library at Nineveh?",
+        "ta": "நினிவேயில் பெரிய நூலகம் திரட்டியதற்காக அறியப்படும் அரசன் யார்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c1_q5_a1",
+         "text": {
+          "en": "Zimrilim",
+          "ta": "சிம்ரிலிம்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c1_q5_a2",
+         "text": {
+          "en": "Assurbanipal",
+          "ta": "அசூர்பானிபால்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c1_q5_a3",
+         "text": {
+          "en": "Enmerkar",
+          "ta": "என்மெர்கர்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c1_q5_a4",
+         "text": {
+          "en": "Nabopolassar",
+          "ta": "நபோபொலாசர்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Assurbanipal (668-627 BCE) had old tablets gathered, copied and catalogued.",
+        "ta": "அசூர்பானிபால் (பொ.ஆ.மு. 668-627) பழைய பலகைகளைத் திரட்டி, படியெடுத்து, வகைப்படுத்தினான்."
+       }
+      },
+      {
+       "id": "wh11_c1_q6",
+       "type": "MCQ",
+       "text": {
+        "en": "The division of an hour into 60 minutes comes to us from:",
+        "ta": "ஒரு மணியை 60 நிமிடங்களாகப் பிரிக்கும் முறை யாரிடமிருந்து வந்தது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c1_q6_a1",
+         "text": {
+          "en": "The Mesopotamians",
+          "ta": "மெசபடோமியர்கள்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c1_q6_a2",
+         "text": {
+          "en": "The Vikings",
+          "ta": "வைக்கிங்குகள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c1_q6_a3",
+         "text": {
+          "en": "The Mongols",
+          "ta": "மங்கோலியர்கள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c1_q6_a4",
+         "text": {
+          "en": "The Aztecs",
+          "ta": "அஸ்டெக்குகள்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Their time divisions passed to later Greek, Roman, Islamic and European worlds.",
+        "ta": "அவர்களின் காலப் பிரிவுகள் பின்னர் கிரேக்க, ரோமானிய, இஸ்லாமிய, ஐரோப்பிய உலகங்களுக்குச் சென்றன."
+       }
+      },
+      {
+       "id": "wh11_c1_q7",
+       "type": "SHORT",
+       "text": {
+        "en": "Why were fertile fields alone not enough to explain the rise of cities?",
+        "ta": "நகரங்கள் தோன்றியதை விளக்க வளமான வயல்கள் மட்டும் ஏன் போதாது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c1_q7_a1",
+         "text": {
+          "en": "Urban economies also need trade, crafts and services. This calls for specialised workers, supplies from far places, transport, storage, someone to coordinate and give orders, and written records.",
+          "ta": "நகரப் பொருளாதாரத்துக்கு வணிகம், கைத்தொழில், சேவைகளும் தேவை. இதற்குத் தேர்ந்த தொழிலாளர்கள், தொலைவிலிருந்து பொருள் வரத்து, போக்குவரத்து, சேமிப்பு, ஒருங்கிணைத்து ஆணையிடுவோர், எழுத்துப் பதிவு ஆகியவை வேண்டும்."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c1_q8",
+       "type": "SHORT",
+       "text": {
+        "en": "How was water transport useful to Mesopotamian cities?",
+        "ta": "நீர்வழிப் போக்குவரத்து மெசபடோமிய நகரங்களுக்கு எவ்வாறு உதவியது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c1_q8_a1",
+         "text": {
+          "en": "It was the cheapest way to move grain and goods: boats were carried by the current or wind, while pack animals had to be fed. Canals linked settlements and the Euphrates served as a trade route.",
+          "ta": "தானியமும் பொருள்களும் கொண்டுசெல்ல மிக மலிவான வழி: படகுகளை நீரோட்டமும் காற்றும் நகர்த்தின; பொதி விலங்குகளுக்கோ தீவனம் தேவை. வாய்க்கால்கள் குடியிருப்புகளை இணைத்தன; யூப்ரடீஸ் வணிகப் பாதையாக இருந்தது."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c1_q9",
+       "type": "SHORT",
+       "text": {
+        "en": "How did temples and war leaders help to create kingship?",
+        "ta": "கோயில்களும் போர்த்தலைவர்களும் அரசாட்சி உருவாக எவ்வாறு உதவினர்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c1_q9_a1",
+         "text": {
+          "en": "Successful war leaders rewarded followers and offered booty to temples. By beautifying temples, arranging supplies of stone and metal and accounting for wealth, they gained high status and the right to command the community.",
+          "ta": "வெற்றிபெற்ற போர்த்தலைவர்கள் பின்தொடர்வோருக்குப் பரிசளித்து, கொள்ளைப் பொருளைக் கோயில்களுக்கு அளித்தனர். கோயிலை அழகுபடுத்தி, கல்-உலோகம் வரவழைத்து, செல்வக் கணக்கைப் பேணியதன் மூலம் உயர்நிலையும் சமூகத்துக்கு ஆணையிடும் உரிமையும் பெற்றனர்."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c1_q10",
+       "type": "SHORT",
+       "text": {
+        "en": "What could scholars do because of writing and schools?",
+        "ta": "எழுத்தும் பள்ளிகளும் இருந்ததால் அறிஞர்கள் என்ன செய்ய முடிந்தது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c1_q10_a1",
+         "text": {
+          "en": "Students copied earlier tablets, so knowledge such as mathematics and astronomy could be stored, checked and built upon across generations.",
+          "ta": "மாணவர்கள் பழைய பலகைகளைப் படியெடுத்தனர்; அதனால் கணிதம், வானியல் போன்ற அறிவைச் சேமித்து, சரிபார்த்து, தலைமுறைகள் தோறும் வளர்க்க முடிந்தது."
+         },
+         "correct": true
+        }
+       ]
+      }
+     ],
+     "visuals": [
+      {
+       "id": "wh11_c1_v1",
+       "type": "TIMELINE",
+       "title": {
+        "en": "Mesopotamia through time",
+        "ta": "காலவரிசையில் மெசபடோமியா"
+       },
+       "items": [
+        {
+         "id": "wh11_c1_v1_i1",
+         "label": {
+          "en": "c. 7000-6000 BCE",
+          "ta": "ஏ. பொ.ஆ.மு. 7000-6000"
+         },
+         "title": {
+          "en": "Farming begins in the northern plains",
+          "ta": "வடக்குச் சமவெளிகளில் வேளாண்மை தொடக்கம்"
+         }
+        },
+        {
+         "id": "wh11_c1_v1_i2",
+         "label": {
+          "en": "c. 5000 BCE",
+          "ta": "ஏ. பொ.ஆ.மு. 5000"
+         },
+         "title": {
+          "en": "Earliest temples in the south",
+          "ta": "தெற்கில் முதல் கோயில்கள்"
+         }
+        },
+        {
+         "id": "wh11_c1_v1_i3",
+         "label": {
+          "en": "c. 3200 BCE",
+          "ta": "ஏ. பொ.ஆ.மு. 3200"
+         },
+         "title": {
+          "en": "First writing",
+          "ta": "முதல் எழுத்து"
+         }
+        },
+        {
+         "id": "wh11_c1_v1_i4",
+         "label": {
+          "en": "c. 3000 BCE",
+          "ta": "ஏ. பொ.ஆ.மு. 3000"
+         },
+         "title": {
+          "en": "Uruk becomes a huge city",
+          "ta": "உருக் பெருநகராக வளர்தல்"
+         }
+        },
+        {
+         "id": "wh11_c1_v1_i5",
+         "label": {
+          "en": "c. 2400 BCE",
+          "ta": "ஏ. பொ.ஆ.மு. 2400"
+         },
+         "title": {
+          "en": "Akkadian begins to replace Sumerian",
+          "ta": "சுமேரியத்தின் இடத்தை அக்காடியம் பிடிக்கத் தொடங்குதல்"
+         }
+        },
+        {
+         "id": "wh11_c1_v1_i6",
+         "label": {
+          "en": "c. 2000 BCE",
+          "ta": "ஏ. பொ.ஆ.மு. 2000"
+         },
+         "title": {
+          "en": "Mari and Babylon become important",
+          "ta": "மாரியும் பாபிலோனும் முக்கியத்துவம் பெறுதல்"
+         }
+        },
+        {
+         "id": "wh11_c1_v1_i7",
+         "label": {
+          "en": "668-627 BCE",
+          "ta": "பொ.ஆ.மு. 668-627"
+         },
+         "title": {
+          "en": "Rule of Assurbanipal",
+          "ta": "அசூர்பானிபால் ஆட்சி"
+         }
+        },
+        {
+         "id": "wh11_c1_v1_i8",
+         "label": {
+          "en": "331 BCE",
+          "ta": "பொ.ஆ.மு. 331"
+         },
+         "title": {
+          "en": "Alexander conquers Babylon",
+          "ta": "அலெக்சாண்டர் பாபிலோனைக் கைப்பற்றுதல்"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wh11_c1_v2",
+       "type": "FLOW",
+       "title": {
+        "en": "How city life led to writing",
+        "ta": "நகர வாழ்வு எழுத்துக்கு வழிவகுத்த விதம்"
+       },
+       "items": [
+        {
+         "id": "wh11_c1_v2_i1",
+         "title": {
+          "en": "Rich farming and herding",
+          "ta": "வளமான வேளாண்மை, கால்நடை"
+         },
+         "detail": {
+          "en": "Irrigated fields, sheep, goats and fish.",
+          "ta": "பாசன வயல்கள், ஆடுகள், மீன்."
+         }
+        },
+        {
+         "id": "wh11_c1_v2_i2",
+         "title": {
+          "en": "Specialised work",
+          "ta": "தொழில் தேர்ச்சி"
+         },
+         "detail": {
+          "en": "Craftspeople depend on others for food and materials.",
+          "ta": "கைவினைஞர்கள் உணவுக்கும் மூலப்பொருளுக்கும் பிறரைச் சார்கின்றனர்."
+         }
+        },
+        {
+         "id": "wh11_c1_v2_i3",
+         "title": {
+          "en": "Trade and transport",
+          "ta": "வணிகமும் போக்குவரத்தும்"
+         },
+         "detail": {
+          "en": "Stone, metal and wood come from far away.",
+          "ta": "கல், உலோகம், மரம் தொலைவிலிருந்து வருகின்றன."
+         }
+        },
+        {
+         "id": "wh11_c1_v2_i4",
+         "title": {
+          "en": "Organisation by temples and kings",
+          "ta": "கோயில்-அரசர் ஒழுங்கமைப்பு"
+         },
+         "detail": {
+          "en": "Work, rations and stores are managed.",
+          "ta": "உழைப்பு, படிப்பொருள், சேமிப்பு நிர்வகிக்கப்படுகின்றன."
+         }
+        },
+        {
+         "id": "wh11_c1_v2_i5",
+         "title": {
+          "en": "Written records",
+          "ta": "எழுத்துப் பதிவுகள்"
+         },
+         "detail": {
+          "en": "Clay tablets keep track of many transactions.",
+          "ta": "பல பரிவர்த்தனைகளைக் களிமண் பலகைகள் நினைவில் வைக்கின்றன."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "wh11_c2",
+     "number": 2,
+     "sourceRef": "Theme 2: An Empire Across Three Continents",
+     "title": {
+      "en": "An Empire Across Three Continents",
+      "ta": "மூன்று கண்டங்களில் ஒரு பேரரசு"
+     },
+     "topics": [
+      {
+       "id": "wh11_c2_t1",
+       "title": {
+        "en": "Sources and government",
+        "ta": "சான்றுகளும் ஆட்சியும்"
+       },
+       "body": {
+        "en": "Historians use texts (such as annals, letters and laws), documents (inscriptions and papyri) and material remains found by archaeologists.\n\nAugustus, the first emperor, set up the 'Principate' in 27 BCE and called himself merely the 'leading citizen', a gesture towards the Senate, the body of rich landowning families. The army was paid and professional, with at least 25 years of service, and could decide the fate of emperors. Cities were the base through which the provinces were taxed, with local elites helping.",
+        "ta": "வரலாற்றாசிரியர்கள் நூல் சான்றுகள் (ஆண்டுக்குறிப்புகள், கடிதங்கள், சட்டங்கள்), ஆவணச் சான்றுகள் (கல்வெட்டுகள், பாப்பிரஸ்), தொல்லியல் எச்சங்கள் ஆகியவற்றைப் பயன்படுத்துகின்றனர்.\n\nமுதல் பேரரசர் அகஸ்டஸ் பொ.ஆ.மு. 27-இல் 'பிரின்சிபேட்' ஆட்சியை அமைத்தார். செல்வமிக்க நிலவுடைமைக் குடும்பங்களின் அவையான செனட்டை மதித்து, தம்மை 'முதன்மைக் குடிமகன்' என்றே காட்டிக்கொண்டார். படைவீரர்கள் ஊதியம் பெற்று குறைந்தது 25 ஆண்டுகள் பணிபுரிந்தனர்; பேரரசர்களின் விதியை நிர்ணயிக்கும் வலிமை படைக்கு இருந்தது. மாகாணங்களுக்கு நகரங்கள் வழியாகவும் உள்ளூர் மேட்டுக்குடியினரின் உதவியுடனும் வரி விதிக்கப்பட்டது."
+       }
+      },
+      {
+       "id": "wh11_c2_t2",
+       "title": {
+        "en": "Crisis, society and culture",
+        "ta": "நெருக்கடி, சமூகம், பண்பாடு"
+       },
+       "body": {
+        "en": "From the 230s the empire fought on several fronts: the new Sasanian dynasty of Iran and Germanic tribes attacked, and 25 emperors ruled in 47 years.\n\nThe nuclear family was common. A married woman kept rights in her father's property and could own property, though husbands often dominated wives. Literacy differed greatly from place to place. Many languages were spoken, but Latin and Greek were used for administration.",
+        "ta": "230-களில் இருந்து பேரரசு பல முனைகளில் போரிட்டது: ஈரானின் புதிய சாசானிய வம்சமும் ஜெர்மானியப் பழங்குடிகளும் தாக்கின; 47 ஆண்டுகளில் 25 பேரரசர்கள் ஆண்டனர்.\n\nதனிக்குடும்பம் பரவலாக இருந்தது. திருமணமான பெண் தந்தையின் சொத்தில் உரிமையைத் தக்கவைத்துச் சொத்து வைத்திருக்க முடிந்தது; ஆயினும் கணவர்கள் பெரும்பாலும் மனைவிகளை அடக்கினர். எழுத்தறிவு இடத்துக்கு இடம் பெரிதும் வேறுபட்டது. பல மொழிகள் பேசப்பட்டாலும் ஆட்சிக்கு லத்தீனும் கிரேக்கமும் பயன்பட்டன."
+       }
+      },
+      {
+       "id": "wh11_c2_t3",
+       "title": {
+        "en": "Economy and labour",
+        "ta": "பொருளாதாரமும் உழைப்பும்"
+       },
+       "body": {
+        "en": "Harbours, mines, quarries and olive oil factories supported large-scale trade. Wine and oil moved in jars called amphorae, whose remains help archaeologists trace trade. Hydraulic mining and water mills show advanced technology.\n\nSlavery was deeply rooted, but slaves did not do most of the work across the whole empire. When wars became fewer, the supply of slaves fell and employers turned to slave breeding or wage labour. Supervision, gangs and debt contracts were used to control workers.",
+        "ta": "துறைமுகங்கள், சுரங்கங்கள், கல்குவாரிகள், ஆலிவ் எண்ணெய் ஆலைகள் பேரளவு வணிகத்தைத் தாங்கின. மதுவும் எண்ணெயும் 'ஆம்ஃபோரா' எனும் சாடிகளில் அனுப்பப்பட்டன; அவற்றின் எச்சங்கள் வணிகப் பாதைகளை அறிய உதவுகின்றன. நீர்விசைச் சுரங்க முறையும் நீராலைகளும் முன்னேறிய தொழில்நுட்பத்தைக் காட்டுகின்றன.\n\nஅடிமைமுறை ஆழமாக வேரூன்றியிருந்தாலும், பேரரசு முழுவதும் பெரும்பாலான வேலையை அடிமைகளே செய்யவில்லை. போர்கள் குறைந்ததும் அடிமை வரத்து குறைந்து, முதலாளிகள் அடிமைப் பெருக்கத்தையோ கூலி உழைப்பையோ நாடினர். மேற்பார்வை, குழுக்களாகப் பிரித்தல், கடன் ஒப்பந்தங்கள் ஆகியவற்றால் தொழிலாளர் கட்டுப்படுத்தப்பட்டனர்."
+       }
+      },
+      {
+       "id": "wh11_c2_t4",
+       "title": {
+        "en": "Late antiquity",
+        "ta": "பிற்காலத் தொன்மை"
+       },
+       "body": {
+        "en": "'Late antiquity' means roughly the fourth to seventh centuries. Diocletian (284-305) gave up less useful territories, strengthened frontiers and separated civil and military duties. Constantine introduced the solidus, a gold coin of about 4.5 grams, made Constantinople a second capital and became a Christian.\n\nGermanic groups set up kingdoms in the West. In the East, Justinian's reign was a high point. From the 630s, Arab armies brought down the Sasanian empire of Iran and took much of the eastern Roman lands.",
+        "ta": "'பிற்காலத் தொன்மை' என்பது ஏறத்தாழ நான்கு முதல் ஏழாம் நூற்றாண்டு வரை. டயோகிளீஷியன் (284-305) பயன் குறைந்த பகுதிகளைக் கைவிட்டு, எல்லைகளை வலுப்படுத்தி, குடிமைப் பணியையும் படைப்பணியையும் பிரித்தார். கான்ஸ்டன்டைன் ஏறத்தாழ 4.5 கிராம் தங்க 'சாலிடஸ்' நாணயத்தை அறிமுகப்படுத்தி, கான்ஸ்டான்டிநோபிளை இரண்டாம் தலைநகராக்கி, கிறிஸ்தவரானார்.\n\nமேற்கில் ஜெர்மானியக் குழுக்கள் அரசுகளை அமைத்தன. கிழக்கில் ஜஸ்டீனியன் ஆட்சி உச்சநிலை. 630-களில் தொடங்கிய அரபு வெற்றிகள் கிழக்கு ரோம, சாசானியப் பேரரசுகளின் பெரும்பகுதியைக் கைப்பற்றின."
+       }
+      }
+     ],
+     "notes": [
+      {
+       "id": "wh11_c2_sum",
+       "kind": "SUMMARY",
+       "title": {
+        "en": "Chapter summary",
+        "ta": "அத்தியாயச் சுருக்கம்"
+       },
+       "body": {
+        "en": "The Roman Empire spread around the Mediterranean over parts of Europe, West Asia and North Africa. The emperor, the Senate and a paid professional army shaped its politics, and cities were the base of its government and taxation. The third century brought crisis. Later, Diocletian and Constantine reorganised the state. The economy was advanced and used both slave and free labour. The western empire broke up in the fifth century, while the eastern half stayed prosperous until the Arab conquests of the seventh century took much of it.",
+        "ta": "ரோமப் பேரரசு மத்தியதரைக் கடலைச் சுற்றி ஐரோப்பா, மேற்கு ஆசியா, வட ஆப்பிரிக்காவின் பகுதிகளில் பரவியிருந்தது. பேரரசர், செனட், ஊதியம் பெறும் தொழில்முறைப் படை ஆகியோர் அதன் அரசியலை வடிவமைத்தனர்; நகரங்களே ஆட்சிக்கும் வரிவசூலுக்கும் அடித்தளம். மூன்றாம் நூற்றாண்டில் நெருக்கடி வந்தது. பின்னர் டயோகிளீஷியனும் கான்ஸ்டன்டைனும் அரசை மறுசீரமைத்தனர். பொருளாதாரம் முன்னேறியது; அடிமை, சுதந்திரத் தொழிலாளர் இருவரும் பயன்படுத்தப்பட்டனர். ஐந்தாம் நூற்றாண்டில் மேற்குப் பேரரசு சிதைந்தது; கிழக்குப் பகுதி ஏழாம் நூற்றாண்டு அரபு வெற்றிகள் பெரும்பகுதியைக் கைப்பற்றும் வரை செழித்திருந்தது."
+       }
+      },
+      {
+       "id": "wh11_c2_n2",
+       "kind": "DEFINITION",
+       "title": {
+        "en": "Principate",
+        "ta": "பிரின்சிபேட்"
+       },
+       "body": {
+        "en": "The rule founded by Augustus, where the emperor was formally only the 'leading citizen' though he held real power.",
+        "ta": "அகஸ்டஸ் நிறுவிய ஆட்சிமுறை: உண்மை அதிகாரம் பேரரசரிடம் இருந்தாலும், அவர் பெயரளவில் 'முதன்மைக் குடிமகன்' மட்டுமே."
+       }
+      },
+      {
+       "id": "wh11_c2_n3",
+       "kind": "DEFINITION",
+       "title": {
+        "en": "Amphora",
+        "ta": "ஆம்ஃபோரா"
+       },
+       "body": {
+        "en": "A container used to transport liquids such as wine and olive oil.",
+        "ta": "மது, ஆலிவ் எண்ணெய் போன்ற திரவங்களைக் கொண்டுசெல்லப் பயன்பட்ட சாடி."
+       }
+      },
+      {
+       "id": "wh11_c2_n4",
+       "kind": "FACT",
+       "title": {
+        "en": "The two superpowers",
+        "ta": "இரு வல்லரசுகள்"
+       },
+       "body": {
+        "en": "Rome and Iran were rivals for much of their history, separated in part by the Euphrates.",
+        "ta": "ரோமும் ஈரானும் நீண்டகாலப் போட்டியாளர்கள்; யூப்ரடீஸ் ஆறு ஒரு பகுதியில் அவற்றைப் பிரித்தது."
+       }
+      },
+      {
+       "id": "wh11_c2_n5",
+       "kind": "EXAM_POINT",
+       "title": {
+        "en": "Three political players",
+        "ta": "அரசியலின் மூன்று சக்திகள்"
+       },
+       "body": {
+        "en": "Emperor, aristocracy (Senate) and army. An emperor's success depended on controlling the army.",
+        "ta": "பேரரசர், மேட்டுக்குடி (செனட்), படை. படையைக் கட்டுப்படுத்துவதைப் பொறுத்தே பேரரசரின் வெற்றி."
+       }
+      }
+     ],
+     "questions": [
+      {
+       "id": "wh11_c2_q1",
+       "type": "MCQ",
+       "text": {
+        "en": "Which sea was at the heart of the Roman Empire?",
+        "ta": "ரோமப் பேரரசின் மையமாக இருந்த கடல் எது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c2_q1_a1",
+         "text": {
+          "en": "Caspian",
+          "ta": "காஸ்பியன் கடல்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c2_q1_a2",
+         "text": {
+          "en": "Black Sea",
+          "ta": "கருங்கடல்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c2_q1_a3",
+         "text": {
+          "en": "Mediterranean",
+          "ta": "மத்தியதரைக் கடல்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c2_q1_a4",
+         "text": {
+          "en": "Red Sea",
+          "ta": "செங்கடல்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Rome dominated the Mediterranean and the lands around it.",
+        "ta": "ரோம் மத்தியதரைக் கடலையும் அதைச் சுற்றிய நிலங்களையும் ஆண்டது."
+       }
+      },
+      {
+       "id": "wh11_c2_q2",
+       "type": "MCQ",
+       "text": {
+        "en": "Who was the first Roman emperor?",
+        "ta": "முதல் ரோமப் பேரரசர் யார்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c2_q2_a1",
+         "text": {
+          "en": "Julius Caesar",
+          "ta": "ஜூலியஸ் சீசர்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c2_q2_a2",
+         "text": {
+          "en": "Augustus",
+          "ta": "அகஸ்டஸ்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c2_q2_a3",
+         "text": {
+          "en": "Trajan",
+          "ta": "டிராஜன்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c2_q2_a4",
+         "text": {
+          "en": "Constantine",
+          "ta": "கான்ஸ்டன்டைன்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Augustus founded the Principate in 27 BCE.",
+        "ta": "அகஸ்டஸ் பொ.ஆ.மு. 27-இல் பிரின்சிபேட்டை நிறுவினார்."
+       }
+      },
+      {
+       "id": "wh11_c2_q3",
+       "type": "MCQ",
+       "text": {
+        "en": "The solidus introduced by Constantine was a coin of:",
+        "ta": "கான்ஸ்டன்டைன் அறிமுகப்படுத்திய 'சாலிடஸ்' எந்த நாணயம்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c2_q3_a1",
+         "text": {
+          "en": "Gold",
+          "ta": "தங்கம்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c2_q3_a2",
+         "text": {
+          "en": "Silver",
+          "ta": "வெள்ளி"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c2_q3_a3",
+         "text": {
+          "en": "Copper",
+          "ta": "செம்பு"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c2_q3_a4",
+         "text": {
+          "en": "Iron",
+          "ta": "இரும்பு"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "It weighed about 4.5 grams of pure gold and outlasted the empire.",
+        "ta": "ஏறத்தாழ 4.5 கிராம் தூய தங்கம்; பேரரசுக்குப் பிறகும் நீடித்தது."
+       }
+      },
+      {
+       "id": "wh11_c2_q4",
+       "type": "MCQ",
+       "text": {
+        "en": "Which dynasty came to power in Iran in the third century?",
+        "ta": "மூன்றாம் நூற்றாண்டில் ஈரானில் ஆட்சிக்கு வந்த வம்சம் எது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c2_q4_a1",
+         "text": {
+          "en": "Umayyads",
+          "ta": "உமையாக்கள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c2_q4_a2",
+         "text": {
+          "en": "Lombards",
+          "ta": "லோம்பார்டுகள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c2_q4_a3",
+         "text": {
+          "en": "Vandals",
+          "ta": "வண்டல்கள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c2_q4_a4",
+         "text": {
+          "en": "Sasanians",
+          "ta": "சாசானியர்கள்"
+         },
+         "correct": true
+        }
+       ],
+       "explanation": {
+        "en": "The Sasanians emerged in the 220s and expanded towards the Euphrates.",
+        "ta": "சாசானியர்கள் 220-களில் எழுந்து யூப்ரடீஸ் நோக்கி விரிந்தனர்."
+       }
+      },
+      {
+       "id": "wh11_c2_q5",
+       "type": "MCQ",
+       "text": {
+        "en": "Why did employers turn to other kinds of labour as peace spread?",
+        "ta": "அமைதி பரவியபோது முதலாளிகள் ஏன் பிற உழைப்பு முறைகளை நாடினர்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c2_q5_a1",
+         "text": {
+          "en": "Slavery was banned by law",
+          "ta": "அடிமைமுறை சட்டத்தால் தடை செய்யப்பட்டது"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c2_q5_a2",
+         "text": {
+          "en": "All farms were abandoned",
+          "ta": "எல்லா வயல்களும் கைவிடப்பட்டன"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c2_q5_a3",
+         "text": {
+          "en": "The supply of slaves declined",
+          "ta": "அடிமைகள் வரத்து குறைந்தது"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c2_q5_a4",
+         "text": {
+          "en": "Money stopped being used",
+          "ta": "பணப் பயன்பாடு நின்றது"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Fewer wars meant fewer captives, so slave breeding or wage labour was used.",
+        "ta": "போர் குறைந்தால் கைதிகள் குறைவு; அதனால் அடிமைப் பெருக்கம் அல்லது கூலி உழைப்பு."
+       }
+      },
+      {
+       "id": "wh11_c2_q6",
+       "type": "MCQ",
+       "text": {
+        "en": "Which city became Constantine's new capital?",
+        "ta": "கான்ஸ்டன்டைனின் புதிய தலைநகர் எது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c2_q6_a1",
+         "text": {
+          "en": "Alexandria",
+          "ta": "அலெக்சாண்ட்ரியா"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c2_q6_a2",
+         "text": {
+          "en": "Constantinople",
+          "ta": "கான்ஸ்டான்டிநோபிள்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c2_q6_a3",
+         "text": {
+          "en": "Carthage",
+          "ta": "கார்த்தேஜ்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c2_q6_a4",
+         "text": {
+          "en": "Antioch",
+          "ta": "அந்தியோக்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "It was built at Byzantium, the site of modern Istanbul.",
+        "ta": "இன்றைய இஸ்தான்புல் இருக்கும் பைசான்டியம் நகரில் அமைக்கப்பட்டது."
+       }
+      },
+      {
+       "id": "wh11_c2_q7",
+       "type": "SHORT",
+       "text": {
+        "en": "Why were cities important to the Roman government?",
+        "ta": "ரோம ஆட்சிக்கு நகரங்கள் ஏன் முக்கியம்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c2_q7_a1",
+         "text": {
+          "en": "Through cities the government taxed the provincial countryside that produced much of the wealth. Local upper classes cooperated in running their areas and collecting taxes.",
+          "ta": "செல்வத்தின் பெரும்பகுதியை உருவாக்கிய மாகாணக் கிராமப்புறங்களுக்கு நகரங்கள் வழியே வரி விதிக்கப்பட்டது. உள்ளூர் மேட்டுக்குடியினர் நிர்வாகத்திலும் வரிவசூலிலும் ஒத்துழைத்தனர்."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c2_q8",
+       "type": "SHORT",
+       "text": {
+        "en": "What rights did Roman women have in marriage, and what limits did they face?",
+        "ta": "திருமணத்தில் ரோமப் பெண்களுக்கு இருந்த உரிமைகளும் வரம்புகளும் என்ன?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c2_q8_a1",
+         "text": {
+          "en": "In law a wife kept her rights in her natal family's property, could own and manage property, and could divorce fairly easily. In practice marriages were arranged, wives were much younger and often dominated or even beaten.",
+          "ta": "சட்டப்படி மனைவி பிறந்த வீட்டுச் சொத்துரிமையைத் தக்கவைத்தாள்; சொத்தை வைத்திருந்து நிர்வகிக்கலாம்; விவாகரத்தும் எளிது. நடைமுறையில் திருமணங்கள் ஏற்பாடு செய்யப்பட்டன; மனைவிகள் வயதில் மிக இளையவர்கள்; பெரும்பாலும் அடக்கப்பட்டனர், அடிக்கவும்பட்டனர்."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c2_q9",
+       "type": "SHORT",
+       "text": {
+        "en": "Name two signs that the Roman economy was advanced.",
+        "ta": "ரோமப் பொருளாதாரம் முன்னேறியது என்பதற்கு இரண்டு சான்றுகள் கூறுக."
+       },
+       "answers": [
+        {
+         "id": "wh11_c2_q9_a1",
+         "text": {
+          "en": "Water-powered milling and hydraulic mining, large-scale mines, organised trading and banking networks and wide use of money.",
+          "ta": "நீர்விசை ஆலைகளும் சுரங்க முறையும், பேரளவுச் சுரங்கங்கள், ஒழுங்கமைந்த வணிக-வங்கி வலையமைப்பு, பரவலான பணப் பயன்பாடு."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c2_q10",
+       "type": "SHORT",
+       "text": {
+        "en": "How did late Roman society differ from the earlier three-centuries' order?",
+        "ta": "பிற்காலச் சமூக அடுக்கு முன்பிருந்ததிலிருந்து எப்படி வேறுபட்டது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c2_q10_a1",
+         "text": {
+          "en": "Senators and equestrians merged into one wealthy aristocracy, a middle group depended on government service, and below were the large lower classes called humiliores.",
+          "ta": "செனட்டர்களும் குதிரைவீரர் வகுப்பும் ஒரே செல்வ மேட்டுக்குடியாக இணைந்தன; அரசுப் பணியைச் சார்ந்த நடுத்தரப் பிரிவு உருவானது; கீழே 'ஹுமிலியோரேஸ்' எனப்பட்ட பெருந்திரள் கீழ்வகுப்பினர்."
+         },
+         "correct": true
+        }
+       ]
+      }
+     ],
+     "visuals": [
+      {
+       "id": "wh11_c2_v1",
+       "type": "TIMELINE",
+       "title": {
+        "en": "Key moments of the Roman Empire",
+        "ta": "ரோமப் பேரரசின் முக்கியத் தருணங்கள்"
+       },
+       "items": [
+        {
+         "id": "wh11_c2_v1_i1",
+         "label": {
+          "en": "27 BCE",
+          "ta": "பொ.ஆ.மு. 27"
+         },
+         "title": {
+          "en": "Augustus founds the Principate",
+          "ta": "அகஸ்டஸ் பிரின்சிபேட் நிறுவுதல்"
+         }
+        },
+        {
+         "id": "wh11_c2_v1_i2",
+         "label": {
+          "en": "79 CE",
+          "ta": "பொ.ஆ. 79"
+         },
+         "title": {
+          "en": "Eruption of Vesuvius buries Pompeii",
+          "ta": "வெசுவியஸ் வெடிப்பில் பாம்பெய் புதைதல்"
+         }
+        },
+        {
+         "id": "wh11_c2_v1_i3",
+         "label": {
+          "en": "c. 115 CE",
+          "ta": "ஏ. பொ.ஆ. 115"
+         },
+         "title": {
+          "en": "Greatest extent under Trajan",
+          "ta": "டிராஜன் காலத்தில் உச்ச விரிவு"
+         }
+        },
+        {
+         "id": "wh11_c2_v1_i4",
+         "label": {
+          "en": "212",
+          "ta": "212"
+         },
+         "title": {
+          "en": "Free inhabitants become Roman citizens",
+          "ta": "சுதந்திர மக்கள் அனைவரும் ரோமக் குடிமக்களாதல்"
+         }
+        },
+        {
+         "id": "wh11_c2_v1_i5",
+         "label": {
+          "en": "284-305",
+          "ta": "284-305"
+         },
+         "title": {
+          "en": "Diocletian reorganises the state",
+          "ta": "டயோகிளீஷியன் அரசை மறுசீரமைத்தல்"
+         }
+        },
+        {
+         "id": "wh11_c2_v1_i6",
+         "label": {
+          "en": "324",
+          "ta": "324"
+         },
+         "title": {
+          "en": "Constantine sole ruler; Constantinople founded",
+          "ta": "கான்ஸ்டன்டைன் தனி ஆட்சியாளர்; கான்ஸ்டான்டிநோபிள் நிறுவுதல்"
+         }
+        },
+        {
+         "id": "wh11_c2_v1_i7",
+         "label": {
+          "en": "410",
+          "ta": "410"
+         },
+         "title": {
+          "en": "Visigoths sack Rome",
+          "ta": "விசிகோத்துகள் ரோமைச் சூறையாடுதல்"
+         }
+        },
+        {
+         "id": "wh11_c2_v1_i8",
+         "label": {
+          "en": "527-565",
+          "ta": "527-565"
+         },
+         "title": {
+          "en": "Reign of Justinian",
+          "ta": "ஜஸ்டீனியன் ஆட்சி"
+         }
+        },
+        {
+         "id": "wh11_c2_v1_i9",
+         "label": {
+          "en": "633-642",
+          "ta": "633-642"
+         },
+         "title": {
+          "en": "First phase of the Arab conquests",
+          "ta": "அரபு வெற்றிகளின் முதல் கட்டம்"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wh11_c2_v2",
+       "type": "COMPARISON",
+       "title": {
+        "en": "Early empire and late empire",
+        "ta": "முற்காலப் பேரரசும் பிற்காலப் பேரரசும்"
+       },
+       "columns": [
+        {
+         "id": "wh11_c2_v2_h1",
+         "title": {
+          "en": "Early empire",
+          "ta": "முற்காலம்"
+         }
+        },
+        {
+         "id": "wh11_c2_v2_h2",
+         "title": {
+          "en": "Late empire",
+          "ta": "பிற்காலம்"
+         }
+        }
+       ],
+       "items": [
+        {
+         "id": "wh11_c2_v2_r1",
+         "title": {
+          "en": "Period",
+          "ta": "காலம்"
+         },
+         "cells": [
+          {
+           "id": "wh11_c2_v2_r1c1",
+           "title": {
+            "en": "Until about the late third century",
+            "ta": "மூன்றாம் நூற்றாண்டின் பெரும்பகுதி வரை"
+           }
+          },
+          {
+           "id": "wh11_c2_v2_r1c2",
+           "title": {
+            "en": "After that, to the seventh century",
+            "ta": "அதன் பின், ஏழாம் நூற்றாண்டு வரை"
+           }
+          }
+         ]
+        },
+        {
+         "id": "wh11_c2_v2_r2",
+         "title": {
+          "en": "Main coin",
+          "ta": "முதன்மை நாணயம்"
+         },
+         "cells": [
+          {
+           "id": "wh11_c2_v2_r2c1",
+           "title": {
+            "en": "Silver denarius",
+            "ta": "வெள்ளி டெனாரியஸ்"
+           }
+          },
+          {
+           "id": "wh11_c2_v2_r2c2",
+           "title": {
+            "en": "Gold solidus",
+            "ta": "தங்க சாலிடஸ்"
+           }
+          }
+         ]
+        },
+        {
+         "id": "wh11_c2_v2_r3",
+         "title": {
+          "en": "Religion",
+          "ta": "சமயம்"
+         },
+         "cells": [
+          {
+           "id": "wh11_c2_v2_r3c1",
+           "title": {
+            "en": "Many gods (polytheism) was usual",
+            "ta": "பல தெய்வ வழிபாடு பொது"
+           }
+          },
+          {
+           "id": "wh11_c2_v2_r3c2",
+           "title": {
+            "en": "Christianity became the state religion",
+            "ta": "கிறிஸ்தவம் அரசு சமயமானது"
+           }
+          }
+         ]
+        },
+        {
+         "id": "wh11_c2_v2_r4",
+         "title": {
+          "en": "Capital",
+          "ta": "தலைநகர்"
+         },
+         "cells": [
+          {
+           "id": "wh11_c2_v2_r4c1",
+           "title": {
+            "en": "Rome",
+            "ta": "ரோம்"
+           }
+          },
+          {
+           "id": "wh11_c2_v2_r4c2",
+           "title": {
+            "en": "Constantinople became a second capital",
+            "ta": "கான்ஸ்டான்டிநோபிள் இரண்டாம் தலைநகர்"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "wh11_c3",
+     "number": 3,
+     "sourceRef": "Theme 3: Nomadic Empires",
+     "title": {
+      "en": "Nomadic Empires",
+      "ta": "நாடோடிப் பேரரசுகள்"
+     },
+     "topics": [
+      {
+       "id": "wh11_c3_t1",
+       "title": {
+        "en": "The steppe and its people",
+        "ta": "புல்வெளியும் அதன் மக்களும்"
+       },
+       "body": {
+        "en": "The Mongols were linked by language to neighbouring peoples. Pastoralists kept horses and sheep, and to a smaller extent cattle, goats and camels; hunter-gatherers lived in the northern forests. They lived in tents called gers.\n\nResources were scarce, so there were no cities and families sometimes fought over pastures and livestock. They traded horses and furs with China for farm produce and iron goods, and sometimes raided.\n\nOur knowledge comes mostly from writers of settled societies, whose accounts can be hostile or biased, so historians read them carefully.",
+        "ta": "மங்கோலியர்கள் அண்டை மக்களுடன் மொழித் தொடர்பு கொண்டிருந்தனர். மேய்ப்பர்கள் குதிரை, செம்மறியாடுகளையும், குறைந்த அளவில் மாடு, வெள்ளாடு, ஒட்டகங்களையும் வளர்த்தனர்; வடக்குக் காடுகளில் வேட்டையாடிச் சேகரிப்போர் வாழ்ந்தனர். அவர்கள் 'கெர்' எனும் கூடாரங்களில் வசித்தனர்.\n\nவளங்கள் குறைவு என்பதால் நகரங்கள் இல்லை; மேய்ச்சல் நிலம், கால்நடைக்காகக் குடும்பங்கள் சில நேரம் சண்டையிட்டன. சீனாவுடன் குதிரை, விலங்குத்தோல்களைக் கொடுத்து வேளாண் பொருள், இரும்புப் பொருள்களைப் பெற்றனர்; சில நேரம் கொள்ளையடித்தனர்.\n\nநமக்கு அவர்களைப் பற்றிய அறிவு பெரும்பாலும் நிலைத்த சமூகத்து எழுத்தாளர்களிடமிருந்து வருகிறது. அவை பகைமையோ சார்போ கொண்டிருக்கலாம்; எனவே வரலாற்றாசிரியர்கள் கவனமாகப் படிக்கின்றனர்."
+       }
+      },
+      {
+       "id": "wh11_c3_t2",
+       "title": {
+        "en": "Genghis Khan and conquest",
+        "ta": "செங்கிஸ் கானும் வெற்றிகளும்"
+       },
+       "body": {
+        "en": "Born around the 1160s and named Temujin, he lost his father early and went through years of hardship. By building alliances and defeating rivals he became the leading figure of the steppe, and in 1206 an assembly of chiefs (quriltai) proclaimed him Genghis Khan, 'Universal Ruler'.\n\nHe attacked north China and then Khwarazm, where great cities fell between 1219 and 1221. He died in 1227. Under his successors, armies reached Russia, Poland and Hungary, and Baghdad fell in 1258.",
+        "ta": "ஏறத்தாழ 1160-களில் பிறந்த தெமுஜின் சிறுவயதில் தந்தையை இழந்து பல ஆண்டுகள் துன்பம் அனுபவித்தார். கூட்டணிகள் அமைத்தும் எதிரிகளை வென்றும் புல்வெளியின் முதன்மைத் தலைவரானார்; 1206-இல் தலைவர்களின் பேரவை (குரில்தாய்) அவரை 'செங்கிஸ் கான்' - 'உலகளாவிய ஆட்சியாளர்' - என அறிவித்தது.\n\nவடசீனாவையும் பின்னர் குவாரிஸ்மையும் தாக்கினார்; 1219-1221-இல் பெரு நகரங்கள் வீழ்ந்தன. 1227-இல் இறந்தார். வாரிசுகளின் காலத்தில் படைகள் ரஷ்யா, போலந்து, ஹங்கேரி வரை சென்றன; 1258-இல் பாக்தாத் வீழ்ந்தது."
+       }
+      },
+      {
+       "id": "wh11_c3_t3",
+       "title": {
+        "en": "Army and administration",
+        "ta": "படையும் நிர்வாகமும்"
+       },
+       "body": {
+        "en": "The army was organised in units of 10, 100, 1,000 and about 10,000 (tuman). Genghis broke up old tribal groups and spread their members across units, building a new loyalty to him. Captains were called noyan.\n\nHe gave his four sons shares called ulus. A courier system (yam) with fresh horses at regular posts linked the empire. Administrators were recruited from conquered peoples, and travel and trade grew along the Silk Route.",
+        "ta": "படை 10, 100, 1,000, ஏறத்தாழ 10,000 (துமன்) வீரர் கொண்ட பிரிவுகளாக அமைக்கப்பட்டது. செங்கிஸ் பழைய பழங்குடிக் குழுக்களைப் பிரித்து வெவ்வேறு பிரிவுகளில் சேர்த்து, தம்மீதான புதிய விசுவாசத்தை உருவாக்கினார். படைத்தலைவர்கள் 'நொயான்' எனப்பட்டனர்.\n\nநான்கு மகன்களுக்கும் 'உலுஸ்' எனும் பங்குகளை அளித்தார். சீரான தொலைவில் புதிய குதிரைகள் நிறுத்தப்பட்ட அஞ்சல் முறை ('யாம்') பேரரசை இணைத்தது. வெல்லப்பட்ட மக்களிடமிருந்து நிர்வாகிகள் அமர்த்தப்பட்டனர்; பட்டுப்பாதை வழியே பயணமும் வணிகமும் வளர்ந்தன."
+       }
+      },
+      {
+       "id": "wh11_c3_t4",
+       "title": {
+        "en": "Legacy",
+        "ta": "மரபு"
+       },
+       "body": {
+        "en": "Over time the family split into separate dynasties: the Yuan in China, the Il-Khans in Iran, the Golden Horde in the Russian steppes and the Chaghataids in Central Asia.\n\nRulers such as Qubilai Khan and Ghazan Khan saw the value of protecting peasants. The 'yasa', first meaning law or decree and especially administrative rules, later came to mean Genghis Khan's legal code and helped Mongols keep a shared identity. Remembered elsewhere as a destroyer, Genghis Khan is honoured in Mongolia as a national hero.",
+        "ta": "காலப்போக்கில் குடும்பம் தனித்தனி வம்சங்களாகப் பிரிந்தது: சீனாவில் யுவான், ஈரானில் இல்-கான்கள், ரஷ்யப் புல்வெளியில் 'கோல்டன் ஹோர்டு', மத்திய ஆசியாவில் சகதாய் வழியினர்.\n\nகுப்லாய் கான், கசான் கான் போன்றோர் உழவர்களைப் பாதுகாப்பதன் அவசியத்தை உணர்ந்தனர். முதலில் சட்டம் அல்லது ஆணை - குறிப்பாக நிர்வாக விதிகள் - எனப் பொருள்பட்ட 'யாசா', பின்னர் செங்கிஸ் கானின் சட்டத்தொகுப்பு எனப் பொருள்பட்டு, மங்கோலியர் பொது அடையாளத்தைக் காக்க உதவியது. பிற இடங்களில் அழிப்பவராக நினைக்கப்படும் செங்கிஸ் கான், மங்கோலியாவில் தேசிய வீரராகப் போற்றப்படுகிறார்."
+       }
+      }
+     ],
+     "notes": [
+      {
+       "id": "wh11_c3_sum",
+       "kind": "SUMMARY",
+       "title": {
+        "en": "Chapter summary",
+        "ta": "அத்தியாயச் சுருக்கம்"
+       },
+       "body": {
+        "en": "The Mongols were steppe pastoralists and hunters of Central Asia. Genghis Khan united them and was proclaimed ruler in 1206. He reorganised the army in decimal units that mixed old tribes. He and his successors built an empire across Asia and into Europe. Conquest caused great destruction, but later rulers also protected farmers and cities, ran a fast courier system and allowed trade and many faiths.",
+        "ta": "மங்கோலியர்கள் மத்திய ஆசியப் புல்வெளிகளின் மேய்ப்பரும் வேட்டையாடுவோருமாவர். அவர்களை ஒன்றிணைத்த செங்கிஸ் கான் 1206-இல் ஆட்சியாளராக அறிவிக்கப்பட்டார். பழைய பழங்குடிகளைக் கலந்து பத்தின் அடிப்படையிலான படைப்பிரிவுகளாகப் படையை மறுசீரமைத்தார். அவரும் வாரிசுகளும் ஆசியா முழுவதும் ஐரோப்பா வரையும் பேரரசை அமைத்தனர். வெற்றிப் போர்கள் பேரழிவை ஏற்படுத்தின; ஆனால் பிற்கால ஆட்சியாளர்கள் உழவர்களையும் நகரங்களையும் பாதுகாத்தனர், விரைவு அஞ்சல் முறையை நடத்தினர், வணிகத்தையும் பல சமயங்களையும் அனுமதித்தனர்."
+       }
+      },
+      {
+       "id": "wh11_c3_n2",
+       "kind": "DEFINITION",
+       "title": {
+        "en": "Quriltai",
+        "ta": "குரில்தாய்"
+       },
+       "body": {
+        "en": "An assembly of Mongol chiefs that decided campaigns, sharing of plunder, pastures and succession.",
+        "ta": "போர்ப்பயணம், கொள்ளைப் பங்கீடு, மேய்ச்சல் நிலம், வாரிசுரிமை ஆகியவற்றைத் தீர்மானித்த மங்கோலியத் தலைவர்களின் பேரவை."
+       }
+      },
+      {
+       "id": "wh11_c3_n3",
+       "kind": "DEFINITION",
+       "title": {
+        "en": "Yam and paiza",
+        "ta": "யாம், பைசா"
+       },
+       "body": {
+        "en": "Yam was the courier system; paiza (gerege) was a pass for safe travel.",
+        "ta": "'யாம்' என்பது விரைவு அஞ்சல் முறை; 'பைசா' (கெரேகே) பாதுகாப்பான பயணத்துக்கான அனுமதிச்சீட்டு."
+       }
+      },
+      {
+       "id": "wh11_c3_n4",
+       "kind": "FACT",
+       "title": {
+        "en": "Qubcur tax",
+        "ta": "குப்சுர் வரி"
+       },
+       "body": {
+        "en": "Mongol nomads gave a tenth of their herd to support the courier system.",
+        "ta": "அஞ்சல் முறையைப் பேண மங்கோலிய நாடோடிகள் தங்கள் மந்தையில் பத்தில் ஒரு பங்கைத் தந்தனர்."
+       }
+      },
+      {
+       "id": "wh11_c3_n5",
+       "kind": "EXAM_POINT",
+       "title": {
+        "en": "Judge sources carefully",
+        "ta": "சான்றுகளை ஆராய்ந்து எடுத்துக்கொள்ளுங்கள்"
+       },
+       "body": {
+        "en": "Numbers of people killed in chronicles are often exaggerated. Say who wrote the account and why it may be biased.",
+        "ta": "ஆண்டுக்குறிப்புகளில் கொல்லப்பட்டோர் எண்ணிக்கை பெரும்பாலும் மிகைப்படுத்தப்பட்டது. யார் எழுதினார், ஏன் சார்பு இருக்கலாம் என்பதைக் குறிப்பிடுங்கள்."
+       }
+      }
+     ],
+     "questions": [
+      {
+       "id": "wh11_c3_q1",
+       "type": "MCQ",
+       "text": {
+        "en": "What was Genghis Khan's original name?",
+        "ta": "செங்கிஸ் கானின் இயற்பெயர் என்ன?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c3_q1_a1",
+         "text": {
+          "en": "Jamuqa",
+          "ta": "ஜமுகா"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c3_q1_a2",
+         "text": {
+          "en": "Batu",
+          "ta": "பட்டு"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c3_q1_a3",
+         "text": {
+          "en": "Mongke",
+          "ta": "மோங்கே"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c3_q1_a4",
+         "text": {
+          "en": "Temujin",
+          "ta": "தெமுஜின்"
+         },
+         "correct": true
+        }
+       ],
+       "explanation": {
+        "en": "He was named Temujin and received the title Genghis Khan in 1206.",
+        "ta": "அவர் பெயர் தெமுஜின்; 1206-இல் 'செங்கிஸ் கான்' பட்டம் பெற்றார்."
+       }
+      },
+      {
+       "id": "wh11_c3_q2",
+       "type": "MCQ",
+       "text": {
+        "en": "What was a 'tuman'?",
+        "ta": "'துமன்' என்பது என்ன?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c3_q2_a1",
+         "text": {
+          "en": "A tent",
+          "ta": "ஒரு கூடாரம்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c3_q2_a2",
+         "text": {
+          "en": "A tax on traders",
+          "ta": "வணிகர் வரி"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c3_q2_a3",
+         "text": {
+          "en": "A unit of about 10,000 soldiers",
+          "ta": "ஏறத்தாழ 10,000 வீரர் கொண்ட பிரிவு"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c3_q2_a4",
+         "text": {
+          "en": "A law code",
+          "ta": "சட்டத்தொகுப்பு"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "The army was arranged in 10s, 100s, 1,000s and 10,000s.",
+        "ta": "படை 10, 100, 1,000, 10,000 என அமைக்கப்பட்டது."
+       }
+      },
+      {
+       "id": "wh11_c3_q3",
+       "type": "MCQ",
+       "text": {
+        "en": "What was the 'yam'?",
+        "ta": "'யாம்' என்பது என்ன?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c3_q3_a1",
+         "text": {
+          "en": "A type of siege engine",
+          "ta": "முற்றுகைப் பொறி"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c3_q3_a2",
+         "text": {
+          "en": "A courier system",
+          "ta": "விரைவு அஞ்சல் முறை"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c3_q3_a3",
+         "text": {
+          "en": "A royal family tree",
+          "ta": "அரச வம்சாவளி"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c3_q3_a4",
+         "text": {
+          "en": "A kind of pasture",
+          "ta": "ஒரு வகை மேய்ச்சல் நிலம்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Fresh horses and riders at regular posts carried messages quickly.",
+        "ta": "சீரான நிலையங்களில் புதிய குதிரைகளும் தூதர்களும் செய்திகளை விரைவாகக் கொண்டுசென்றனர்."
+       }
+      },
+      {
+       "id": "wh11_c3_q4",
+       "type": "MCQ",
+       "text": {
+        "en": "In which year did the Mongols capture Baghdad?",
+        "ta": "மங்கோலியர் பாக்தாதைக் கைப்பற்றிய ஆண்டு எது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c3_q4_a1",
+         "text": {
+          "en": "1258",
+          "ta": "1258"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c3_q4_a2",
+         "text": {
+          "en": "1206",
+          "ta": "1206"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c3_q4_a3",
+         "text": {
+          "en": "1227",
+          "ta": "1227"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c3_q4_a4",
+         "text": {
+          "en": "1368",
+          "ta": "1368"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "The fall of Baghdad in 1258 ended the Abbasid caliphate.",
+        "ta": "1258-இல் பாக்தாத் வீழ்ச்சியுடன் அப்பாசிய கிலாஃபத் முடிந்தது."
+       }
+      },
+      {
+       "id": "wh11_c3_q5",
+       "type": "MCQ",
+       "text": {
+        "en": "Which dynasty did Toluy's descendants found in China?",
+        "ta": "டோலுய் வழியினர் சீனாவில் அமைத்த வம்சம் எது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c3_q5_a1",
+         "text": {
+          "en": "Sung",
+          "ta": "சுங்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c3_q5_a2",
+         "text": {
+          "en": "Qing",
+          "ta": "சிங்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c3_q5_a3",
+         "text": {
+          "en": "Chin",
+          "ta": "சின்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c3_q5_a4",
+         "text": {
+          "en": "Yuan",
+          "ta": "யுவான்"
+         },
+         "correct": true
+        }
+       ],
+       "explanation": {
+        "en": "The Yuan ruled China until 1368.",
+        "ta": "யுவான் வம்சம் 1368 வரை சீனாவை ஆண்டது."
+       }
+      },
+      {
+       "id": "wh11_c3_q6",
+       "type": "MCQ",
+       "text": {
+        "en": "Why did Genghis Khan break up old tribal groups in the army?",
+        "ta": "செங்கிஸ் கான் ஏன் படையில் பழைய பழங்குடிக் குழுக்களைப் பிரித்தார்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c3_q6_a1",
+         "text": {
+          "en": "To make the army smaller",
+          "ta": "படையைச் சிறிதாக்க"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c3_q6_a2",
+         "text": {
+          "en": "To turn soldiers into farmers",
+          "ta": "வீரர்களை உழவராக்க"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c3_q6_a3",
+         "text": {
+          "en": "To create one new identity and loyalty",
+          "ta": "ஒரே புதிய அடையாளத்தையும் விசுவாசத்தையும் உருவாக்க"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c3_q6_a4",
+         "text": {
+          "en": "To stop all trade",
+          "ta": "வணிகத்தை நிறுத்த"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Mixing lineages weakened old chiefs and tied soldiers to Genghis Khan.",
+        "ta": "குலங்களைக் கலந்தது பழைய தலைவர்களை வலுவிழக்கச் செய்து வீரர்களைச் செங்கிஸ் கானுடன் பிணைத்தது."
+       }
+      },
+      {
+       "id": "wh11_c3_q7",
+       "type": "SHORT",
+       "text": {
+        "en": "Why was trade important to the steppe nomads?",
+        "ta": "புல்வெளி நாடோடிகளுக்கு வணிகம் ஏன் முக்கியம்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c3_q7_a1",
+         "text": {
+          "en": "The steppe had scarce resources. By trading horses, furs and game with China they got farm produce and iron utensils.",
+          "ta": "புல்வெளியில் வளங்கள் குறைவு. சீனாவுக்குக் குதிரை, தோல், வேட்டைப் பொருள் கொடுத்து வேளாண் பொருள், இரும்புக் கருவிகளைப் பெற்றனர்."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c3_q8",
+       "type": "SHORT",
+       "text": {
+        "en": "What made the Mongol army effective?",
+        "ta": "மங்கோலியப் படையின் வெற்றிக்குக் காரணம் என்ன?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c3_q8_a1",
+         "text": {
+          "en": "Skilled horse archers trained by hunting, speed and knowledge of land and weather, winter campaigns over frozen rivers, disciplined decimal units and use of siege engines and naphtha.",
+          "ta": "வேட்டையால் பயிற்சி பெற்ற குதிரை வில்லாளர்கள், வேகம், நிலம்-வானிலை அறிவு, உறைந்த ஆறுகள் வழிக் குளிர்காலப் போர், ஒழுங்கான பத்தின் அடிப்படைப் பிரிவுகள், முற்றுகைப் பொறிகளும் நாப்தாவும்."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c3_q9",
+       "type": "SHORT",
+       "text": {
+        "en": "Give one harmful and one helpful effect of Mongol rule.",
+        "ta": "மங்கோலிய ஆட்சியின் ஒரு தீய, ஒரு நல்ல விளைவைக் கூறுக."
+       },
+       "answers": [
+        {
+         "id": "wh11_c3_q9_a1",
+         "text": {
+          "en": "Harm: cities and farmland were destroyed, many were killed or enslaved and Iran's underground canals decayed. Help: after conquest, trade and travel between China and Europe grew.",
+          "ta": "தீமை: நகரங்களும் வயல்களும் அழிந்தன, பலர் கொல்லப்பட்டும் அடிமையாக்கப்பட்டும் துன்புற்றனர், ஈரானின் நிலத்தடிக் கால்வாய்கள் சிதைந்தன. நன்மை: வெற்றிகளுக்குப் பின் சீனா-ஐரோப்பா வணிகமும் பயணமும் வளர்ந்தன."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c3_q10",
+       "type": "SHORT",
+       "text": {
+        "en": "How did the Mongols treat different religions?",
+        "ta": "மங்கோலியர் பல்வேறு சமயங்களை எவ்வாறு நடத்தினர்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c3_q10_a1",
+         "text": {
+          "en": "Mongol rulers held various beliefs yet kept them out of state policy, and hired subjects of many peoples and faiths.",
+          "ta": "ஆட்சியாளர்கள் வெவ்வேறு சமயங்களைப் பின்பற்றினாலும் தனிப்பட்ட நம்பிக்கை அரசுக் கொள்கையைத் தீர்மானிக்க விடவில்லை; எல்லா இன, சமய மக்களையும் பணியில் அமர்த்தினர்."
+         },
+         "correct": true
+        }
+       ]
+      }
+     ],
+     "visuals": [
+      {
+       "id": "wh11_c3_v1",
+       "type": "TIMELINE",
+       "title": {
+        "en": "Rise and division of the Mongol empire",
+        "ta": "மங்கோலியப் பேரரசின் எழுச்சியும் பிரிவும்"
+       },
+       "items": [
+        {
+         "id": "wh11_c3_v1_i1",
+         "label": {
+          "en": "1206",
+          "ta": "1206"
+         },
+         "title": {
+          "en": "Temujin proclaimed Genghis Khan",
+          "ta": "தெமுஜின் செங்கிஸ் கானாக அறிவிப்பு"
+         }
+        },
+        {
+         "id": "wh11_c3_v1_i2",
+         "label": {
+          "en": "1219-1221",
+          "ta": "1219-1221"
+         },
+         "title": {
+          "en": "Conquest of Khwarazm's great cities",
+          "ta": "குவாரிஸ்ம் பெருநகரங்கள் வெற்றி"
+         }
+        },
+        {
+         "id": "wh11_c3_v1_i3",
+         "label": {
+          "en": "1227",
+          "ta": "1227"
+         },
+         "title": {
+          "en": "Death of Genghis Khan",
+          "ta": "செங்கிஸ் கான் மறைவு"
+         }
+        },
+        {
+         "id": "wh11_c3_v1_i4",
+         "label": {
+          "en": "1236-1242",
+          "ta": "1236-1242"
+         },
+         "title": {
+          "en": "Batu's campaigns in Russia and eastern Europe",
+          "ta": "ரஷ்யா, கிழக்கு ஐரோப்பாவில் பட்டுவின் படையெடுப்பு"
+         }
+        },
+        {
+         "id": "wh11_c3_v1_i5",
+         "label": {
+          "en": "1258",
+          "ta": "1258"
+         },
+         "title": {
+          "en": "Fall of Baghdad",
+          "ta": "பாக்தாத் வீழ்ச்சி"
+         }
+        },
+        {
+         "id": "wh11_c3_v1_i6",
+         "label": {
+          "en": "1260",
+          "ta": "1260"
+         },
+         "title": {
+          "en": "Qubilai Khan becomes Great Khan",
+          "ta": "குப்லாய் கான் பெருங்கானாதல்"
+         }
+        },
+        {
+         "id": "wh11_c3_v1_i7",
+         "label": {
+          "en": "1295-1304",
+          "ta": "1295-1304"
+         },
+         "title": {
+          "en": "Ghazan Khan rules Iran",
+          "ta": "ஈரானில் கசான் கான் ஆட்சி"
+         }
+        },
+        {
+         "id": "wh11_c3_v1_i8",
+         "label": {
+          "en": "1368",
+          "ta": "1368"
+         },
+         "title": {
+          "en": "Yuan dynasty ends",
+          "ta": "யுவான் வம்சம் முடிவு"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wh11_c3_v2",
+       "type": "CONCEPT_MAP",
+       "title": {
+        "en": "The four branches of Genghis Khan's family",
+        "ta": "செங்கிஸ் கான் குடும்பத்தின் நான்கு கிளைகள்"
+       },
+       "items": [
+        {
+         "id": "wh11_c3_v2_i1",
+         "title": {
+          "en": "Jochi (eldest)",
+          "ta": "ஜோச்சி (மூத்தவர்)"
+         },
+         "detail": {
+          "en": "Russian steppes; later the Golden Horde.",
+          "ta": "ரஷ்யப் புல்வெளி; பின்னர் 'கோல்டன் ஹோர்டு'."
+         }
+        },
+        {
+         "id": "wh11_c3_v2_i2",
+         "title": {
+          "en": "Chaghatai",
+          "ta": "சகதாய்"
+         },
+         "detail": {
+          "en": "Steppe of Transoxiana and the country beyond the Pamirs to the north.",
+          "ta": "டிரான்சாக்சியானா புல்வெளி, பாமீருக்கு வடக்கு நிலங்கள்."
+         }
+        },
+        {
+         "id": "wh11_c3_v2_i3",
+         "title": {
+          "en": "Ogodei",
+          "ta": "ஒகோதெய்"
+         },
+         "detail": {
+          "en": "Succeeded as Great Khan; capital at Karakorum.",
+          "ta": "பெருங்கானாகத் தொடர்ந்தார்; தலைநகர் கரகோரம்."
+         }
+        },
+        {
+         "id": "wh11_c3_v2_i4",
+         "title": {
+          "en": "Toluy (youngest)",
+          "ta": "டோலுய் (இளையவர்)"
+         },
+         "detail": {
+          "en": "Ancestral Mongolia; his line ruled China (Yuan) and Iran (Il-Khans).",
+          "ta": "மூதாதையர் நிலமான மங்கோலியா; இவர் வழியினர் சீனாவையும் (யுவான்) ஈரானையும் (இல்-கான்) ஆண்டனர்."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "wh11_c4",
+     "number": 4,
+     "sourceRef": "Theme 4: The Three Orders",
+     "title": {
+      "en": "The Three Orders",
+      "ta": "மூன்று வகுப்புகள்"
+     },
+     "topics": [
+      {
+       "id": "wh11_c4_t1",
+       "title": {
+        "en": "Feudalism and the orders",
+        "ta": "நிலப்பிரபுத்துவமும் வகுப்புகளும்"
+       },
+       "body": {
+        "en": "Feudalism describes relations in medieval Europe where peasants farmed their own and the lord's land and gave labour, while lords gave military protection and held courts.\n\nThe clergy were the first order. The Church owned land, could tax, and took a tithe, a tenth of the peasants' produce. Monks and nuns lived in monasteries.\n\nThe nobility, the second order, controlled land through vassalage: a vassal promised loyalty and the lord promised protection. Knights received land called a fief in return for military service.",
+        "ta": "நிலப்பிரபுத்துவம் என்பது, உழவர்கள் தம் நிலத்தையும் பிரபுவின் நிலத்தையும் உழுது உழைப்புப் பணி செய்ய, பிரபுக்கள் படைப்பாதுகாப்பு அளித்து நீதிமன்றம் நடத்திய இடைக்கால ஐரோப்பிய உறவுமுறை.\n\nமுதல் வகுப்பு சமயகுருக்கள். திருச்சபைக்கு நிலமும் வரிவிதிக்கும் உரிமையும் இருந்தன; உழவர் விளைச்சலில் பத்தில் ஒரு பங்கான 'டைத்' பெற்றது. துறவிகளும் துறவினிகளும் மடங்களில் வாழ்ந்தனர்.\n\nஇரண்டாம் வகுப்பான பிரபுக்கள் 'சார்புநிலை' (வசலேஜ்) வழியே நிலத்தைக் கட்டுப்படுத்தினர்: சார்ந்தவர் விசுவாசத்தையும் பிரபு பாதுகாப்பையும் உறுதியளித்தனர். போர்ப்பணிக்காக வீரர்கள் (நைட்) 'ஃபீஃப்' எனும் நிலம் பெற்றனர்."
+       }
+      },
+      {
+       "id": "wh11_c4_t2",
+       "title": {
+        "en": "Peasants and the manor",
+        "ta": "உழவர்களும் பண்ணையும்"
+       },
+       "body": {
+        "en": "A lord's manor included a house, villages, fields, pastures, woods, a church and a castle. It met most needs, though salt and metalware came from outside.\n\nFree peasants held land as tenants, gave military service and worked some days on the lord's land. Serfs could not leave without the lord's permission, got no wages for work on the lord's land and had to use the lord's mill, oven and wine-press.",
+        "ta": "பிரபுவின் பண்ணையில் (மேனர்) மாளிகை, ஊர்கள், வயல்கள், மேய்ச்சல் நிலம், காடுகள், தேவாலயம், கோட்டை ஆகியவை இருந்தன. பெரும்பாலான தேவைகள் அங்கேயே கிடைத்தன; உப்பு, உலோகப் பொருள்கள் வெளியிலிருந்து வந்தன.\n\nசுதந்திர உழவர்கள் குத்தகையாளராக நிலம் வைத்திருந்து, படைப்பணி செய்து, சில நாள்கள் பிரபுவின் நிலத்தில் உழைத்தனர். பண்ணையடிமைகள் பிரபுவின் அனுமதியின்றி வெளியேற முடியாது; பிரபுவின் நில வேலைக்குக் கூலி இல்லை; அவரது அரைவையாலை, அடுப்பு, திராட்சைப் பிழிவான் ஆகியவற்றையே பயன்படுத்த வேண்டும்."
+       }
+      },
+      {
+       "id": "wh11_c4_t3",
+       "title": {
+        "en": "Change and growth",
+        "ta": "மாற்றமும் வளர்ச்சியும்"
+       },
+       "body": {
+        "en": "From the eleventh century the climate warmed and forests receded. Heavy iron-tipped ploughs, shoulder harnesses, horseshoes, wind and water mills and the three-field system raised food output. Europe's population grew from about 42 million (1000) to 73 million (1300).\n\nTowns grew again around markets, castles and churches. A serf who stayed hidden in a town for a year and a day became free. Guilds controlled the quality, price and sale of goods. Money payments weakened personal feudal ties.",
+        "ta": "பதினோராம் நூற்றாண்டு முதல் காலநிலை வெப்பமடைந்து காடுகள் பின்வாங்கின. இரும்பு முனைக் கனக் கலப்பை, தோள் நுகப்பூட்டு, குதிரை லாடம், காற்றாலை-நீராலை, மூன்று வயல் முறை ஆகியவை உணவு விளைச்சலை உயர்த்தின. ஐரோப்பிய மக்கள்தொகை ஏறத்தாழ 4.2 கோடியிலிருந்து (1000) 7.3 கோடியாக (1300) உயர்ந்தது.\n\nசந்தைகள், கோட்டைகள், தேவாலயங்களைச் சுற்றி நகரங்கள் மீண்டும் வளர்ந்தன. ஓராண்டும் ஒருநாளும் பிரபுவுக்குத் தெரியாமல் நகரில் இருந்த பண்ணையடிமை விடுதலை பெற்றார். கைத்தொழில் சங்கங்கள் (கில்டு) பொருளின் தரம், விலை, விற்பனையைக் கட்டுப்படுத்தின. பணப் பரிவர்த்தனை தனிநபர் நிலப்பிரபுத்துவப் பிணைப்புகளைத் தளர்த்தியது."
+       }
+      },
+      {
+       "id": "wh11_c4_t4",
+       "title": {
+        "en": "Crisis and new monarchs",
+        "ta": "நெருக்கடியும் புதிய மன்னர்களும்"
+       },
+       "body": {
+        "en": "Colder weather, tired soil, a shortage of silver and then the bubonic plague (Black Death, 1347-1350) caused a crisis. Europe's population fell from 73 million in 1300 to 45 million in 1400. Labour became scarce and wages rose. When lords tried to bring back labour services, peasants revolted (Flanders 1323, France 1358, England 1381).\n\n'New monarchs' of the 1400s and 1500s built standing armies, bureaucracies and national taxes. France did not call its Estates-General from 1614 to 1789, while England's Parliament survived and gained power.",
+        "ta": "குளிர்ந்த காலநிலை, வளமிழந்த மண், வெள்ளித் தட்டுப்பாடு, பின்னர் பிளேக் ('கருப்புச் சாவு', 1347-1350) ஆகியவை நெருக்கடியை ஏற்படுத்தின. ஐரோப்பிய மக்கள்தொகை 1300-இல் 7.3 கோடியிலிருந்து 1400-இல் 4.5 கோடியாகக் குறைந்தது. தொழிலாளர் பற்றாக்குறையால் கூலி உயர்ந்தது. பிரபுக்கள் கட்டாய உழைப்பை மீண்டும் கொண்டுவர முயன்றபோது உழவர்கள் கிளர்ந்தனர் (பிளாண்டர்ஸ் 1323, பிரான்ஸ் 1358, இங்கிலாந்து 1381).\n\nபதினைந்து, பதினாறாம் நூற்றாண்டுகளில் 'புதிய மன்னர்கள்' நிலைப்படை, அதிகாரவர்க்கம், தேசிய வரி ஆகியவற்றை உருவாக்கினர். பிரான்ஸ் 1614 முதல் 1789 வரை 'எஸ்டேட்ஸ்-ஜெனரல்' அவையைக் கூட்டவில்லை; இங்கிலாந்தின் நாடாளுமன்றமோ நீடித்து அதிகாரம் பெற்றது."
+       }
+      }
+     ],
+     "notes": [
+      {
+       "id": "wh11_c4_sum",
+       "kind": "SUMMARY",
+       "title": {
+        "en": "Chapter summary",
+        "ta": "அத்தியாயச் சுருக்கம்"
+       },
+       "body": {
+        "en": "Land was the basis of society in western Europe from about 800 to 1600. It was seen as three orders: clergy who prayed, nobles who fought and peasants who worked. Feudalism linked lords and vassals. Better technology and a warmer climate increased food, population and towns. In the fourteenth century famine, plague and revolts shook the system, and strong new monarchs emerged.",
+        "ta": "ஒன்பது முதல் பதினாறாம் நூற்றாண்டு வரை மேற்கு ஐரோப்பியச் சமூகம் நிலத்தை மையமாகக் கொண்டிருந்தது. இறைவேண்டல் செய்யும் சமயகுருக்கள், போரிடும் பிரபுக்கள், உழைக்கும் உழவர்கள் என மூன்று வகுப்புகளாக அது கருதப்பட்டது. நிலப்பிரபுத்துவம் பிரபுவையும் சார்ந்தோரையும் பிணைத்தது. மேம்பட்ட தொழில்நுட்பமும் வெப்பமான காலநிலையும் உணவு, மக்கள்தொகை, நகரங்களைப் பெருக்கின. பதினான்காம் நூற்றாண்டில் பஞ்சம், பிளேக், கிளர்ச்சிகள் அமைப்பை உலுக்கின; வலிமையான புதிய மன்னர்கள் எழுந்தனர்."
+       }
+      },
+      {
+       "id": "wh11_c4_n2",
+       "kind": "DEFINITION",
+       "title": {
+        "en": "Tithe",
+        "ta": "டைத்"
+       },
+       "body": {
+        "en": "The Church's share of one tenth of what peasants produced in a year.",
+        "ta": "உழவர்கள் ஓராண்டில் விளைவித்ததில் திருச்சபைக்கு உரிய பத்தில் ஒரு பங்கு."
+       }
+      },
+      {
+       "id": "wh11_c4_n3",
+       "kind": "DEFINITION",
+       "title": {
+        "en": "Fief",
+        "ta": "ஃபீஃப்"
+       },
+       "body": {
+        "en": "Land given by a lord to a knight in return for service; it could be inherited.",
+        "ta": "பணிக்கு ஈடாகப் பிரபு வீரருக்கு அளித்த நிலம்; அது வாரிசுரிமையாகச் செல்லும்."
+       }
+      },
+      {
+       "id": "wh11_c4_n4",
+       "kind": "DEFINITION",
+       "title": {
+        "en": "Taille",
+        "ta": "டைல்"
+       },
+       "body": {
+        "en": "A direct tax kings sometimes put on peasants; clergy and nobles were exempt.",
+        "ta": "மன்னர்கள் சில நேரம் உழவர்மீது விதித்த நேரடி வரி; சமயகுருக்களுக்கும் பிரபுக்களுக்கும் விலக்கு."
+       }
+      },
+      {
+       "id": "wh11_c4_n5",
+       "kind": "EXAM_POINT",
+       "title": {
+        "en": "Link causes and effects",
+        "ta": "காரணமும் விளைவும்"
+       },
+       "body": {
+        "en": "Show the chain: warmer climate and new tools → more food → more people → towns and money → weaker feudal ties.",
+        "ta": "தொடர்ச்சியைக் காட்டுங்கள்: வெப்பக் காலநிலை, புதிய கருவிகள் → அதிக உணவு → அதிக மக்கள் → நகரங்கள், பணம் → தளர்ந்த நிலப்பிரபுத்துவப் பிணைப்பு."
+       }
+      }
+     ],
+     "questions": [
+      {
+       "id": "wh11_c4_q1",
+       "type": "MCQ",
+       "text": {
+        "en": "Which group formed the first order?",
+        "ta": "முதல் வகுப்பாக இருந்தவர் யார்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c4_q1_a1",
+         "text": {
+          "en": "Clergy",
+          "ta": "சமயகுருக்கள்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c4_q1_a2",
+         "text": {
+          "en": "Nobles",
+          "ta": "பிரபுக்கள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c4_q1_a3",
+         "text": {
+          "en": "Peasants",
+          "ta": "உழவர்கள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c4_q1_a4",
+         "text": {
+          "en": "Merchants",
+          "ta": "வணிகர்கள்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Priests placed themselves first and nobles second.",
+        "ta": "குருக்கள் தம்மை முதலிலும் பிரபுக்களை இரண்டாவதாகவும் வைத்தனர்."
+       }
+      },
+      {
+       "id": "wh11_c4_q2",
+       "type": "MCQ",
+       "text": {
+        "en": "What was a tithe?",
+        "ta": "'டைத்' என்பது என்ன?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c4_q2_a1",
+         "text": {
+          "en": "A knight's sword",
+          "ta": "வீரரின் வாள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c4_q2_a2",
+         "text": {
+          "en": "A town market",
+          "ta": "நகரச் சந்தை"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c4_q2_a3",
+         "text": {
+          "en": "A king's court",
+          "ta": "அரசவை"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c4_q2_a4",
+         "text": {
+          "en": "A tenth of peasants' produce paid to the Church",
+          "ta": "உழவர் விளைச்சலில் பத்தில் ஒரு பங்கைத் திருச்சபைக்குச் செலுத்துதல்"
+         },
+         "correct": true
+        }
+       ],
+       "explanation": {
+        "en": "Each year the Church could claim one-tenth of what farmers grew (the tithe).",
+        "ta": "ஆண்டு விளைச்சலில் பத்தில் ஒரு பங்கு திருச்சபைக்கு உரியது."
+       }
+      },
+      {
+       "id": "wh11_c4_q3",
+       "type": "MCQ",
+       "text": {
+        "en": "Which change in farming was the most revolutionary?",
+        "ta": "வேளாண்மையில் மிகப் புரட்சிகரமான மாற்றம் எது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c4_q3_a1",
+         "text": {
+          "en": "Wooden plough in place of iron",
+          "ta": "இரும்புக்குப் பதில் மரக் கலப்பை"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c4_q3_a2",
+         "text": {
+          "en": "Giving up crop rotation",
+          "ta": "பயிர்ச்சுழற்சியைக் கைவிடுதல்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c4_q3_a3",
+         "text": {
+          "en": "Two-field to three-field system",
+          "ta": "இரு வயல் முறையிலிருந்து மூன்று வயல் முறை"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c4_q3_a4",
+         "text": {
+          "en": "Closing water mills",
+          "ta": "நீராலைகளை மூடுதல்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Land could be used two years out of three, raising food output.",
+        "ta": "மூன்றில் இரண்டு ஆண்டுகள் நிலத்தைப் பயன்படுத்த முடிந்ததால் உணவு பெருகியது."
+       }
+      },
+      {
+       "id": "wh11_c4_q4",
+       "type": "MCQ",
+       "text": {
+        "en": "Europe was hit by the Black Death mainly during:",
+        "ta": "ஐரோப்பாவைக் 'கருப்புச் சாவு' முக்கியமாகத் தாக்கிய காலம்:"
+       },
+       "answers": [
+        {
+         "id": "wh11_c4_q4_a1",
+         "text": {
+          "en": "1066-1070",
+          "ta": "1066-1070"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c4_q4_a2",
+         "text": {
+          "en": "1347-1350",
+          "ta": "1347-1350"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c4_q4_a3",
+         "text": {
+          "en": "1215-1220",
+          "ta": "1215-1220"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c4_q4_a4",
+         "text": {
+          "en": "1614-1620",
+          "ta": "1614-1620"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "About a fifth of Europe's people are estimated to have died.",
+        "ta": "ஐரோப்பிய மக்களில் ஏறத்தாழ ஐந்தில் ஒரு பங்கினர் இறந்ததாக மதிப்பீடு."
+       }
+      },
+      {
+       "id": "wh11_c4_q5",
+       "type": "MCQ",
+       "text": {
+        "en": "How long had a serf to stay hidden in a town to become free?",
+        "ta": "விடுதலை பெறப் பண்ணையடிமை நகரில் எவ்வளவு காலம் மறைந்திருக்க வேண்டும்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c4_q5_a1",
+         "text": {
+          "en": "One year and one day",
+          "ta": "ஓராண்டும் ஒருநாளும்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c4_q5_a2",
+         "text": {
+          "en": "One month",
+          "ta": "ஒரு மாதம்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c4_q5_a3",
+         "text": {
+          "en": "Ten years",
+          "ta": "பத்து ஆண்டுகள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c4_q5_a4",
+         "text": {
+          "en": "Three days",
+          "ta": "மூன்று நாள்கள்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Hence the saying 'town air makes free'.",
+        "ta": "அதனால்தான் 'நகரக் காற்று விடுதலை தரும்' என்ற சொலவடை."
+       }
+      },
+      {
+       "id": "wh11_c4_q6",
+       "type": "MCQ",
+       "text": {
+        "en": "Which country's Parliament survived and grew in power?",
+        "ta": "எந்த நாட்டின் நாடாளுமன்றம் நீடித்து அதிகாரம் பெற்றது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c4_q6_a1",
+         "text": {
+          "en": "France",
+          "ta": "பிரான்ஸ்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c4_q6_a2",
+         "text": {
+          "en": "Spain",
+          "ta": "ஸ்பெயின்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c4_q6_a3",
+         "text": {
+          "en": "Austria",
+          "ta": "ஆஸ்திரியா"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c4_q6_a4",
+         "text": {
+          "en": "England",
+          "ta": "இங்கிலாந்து"
+         },
+         "correct": true
+        }
+       ],
+       "explanation": {
+        "en": "The English Parliament had the House of Lords and the House of Commons.",
+        "ta": "ஆங்கில நாடாளுமன்றத்தில் பிரபுக்கள் அவையும் பொதுமக்கள் அவையும் இருந்தன."
+       }
+      },
+      {
+       "id": "wh11_c4_q7",
+       "type": "SHORT",
+       "text": {
+        "en": "How were free peasants different from serfs?",
+        "ta": "சுதந்திர உழவர்களுக்கும் பண்ணையடிமைகளுக்கும் உள்ள வேறுபாடு என்ன?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c4_q7_a1",
+         "text": {
+          "en": "Free peasants were tenants who gave military service and set days of labour. Serfs worked the lord's land without wages, could not leave without permission and had to use the lord's mill, oven and wine-press.",
+          "ta": "சுதந்திர உழவர்கள் படைப்பணியும் குறிப்பிட்ட நாள் உழைப்பும் செய்த குத்தகையாளர்கள். பண்ணையடிமைகள் கூலியின்றிப் பிரபுவின் நிலத்தில் உழைத்தனர்; அனுமதியின்றி வெளியேற முடியாது; அவரது ஆலை, அடுப்பு, பிழிவானையே பயன்படுத்த வேண்டும்."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c4_q8",
+       "type": "SHORT",
+       "text": {
+        "en": "Why did knights become important?",
+        "ta": "வீரர்கள் (நைட்) ஏன் முக்கியத்துவம் பெற்றனர்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c4_q8_a1",
+         "text": {
+          "en": "Frequent local wars from the ninth century needed good cavalry, which part-time peasant soldiers could not provide.",
+          "ta": "ஒன்பதாம் நூற்றாண்டு முதல் அடிக்கடி நிகழ்ந்த உள்ளூர்ப் போர்களுக்குத் திறமையான குதிரைப்படை தேவைப்பட்டது; பகுதிநேர உழவர் படையால் அதைத் தர முடியவில்லை."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c4_q9",
+       "type": "SHORT",
+       "text": {
+        "en": "What were the three causes of the slowdown in the early fourteenth century?",
+        "ta": "பதினான்காம் நூற்றாண்டின் தொடக்கத்தில் தேக்கத்துக்கான மூன்று காரணங்கள் எவை?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c4_q9_a1",
+         "text": {
+          "en": "Colder summers with exhausted soil and famine, a shortage of silver for coins, and the plague that arrived with trading ships.",
+          "ta": "குளிர்ந்த கோடை, வளமிழந்த மண், பஞ்சம்; நாணயங்களுக்கான வெள்ளித் தட்டுப்பாடு; வணிகக் கப்பல்களுடன் வந்த பிளேக்."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c4_q10",
+       "type": "SHORT",
+       "text": {
+        "en": "Why is royal absolutism called a modified form of feudalism?",
+        "ta": "அரச முழுமுதல் ஆட்சி ஏன் திருத்தப்பட்ட நிலப்பிரபுத்துவம் எனப்படுகிறது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c4_q10_a1",
+         "text": {
+          "en": "The same class of lords stayed dominant: they changed from opponents to loyal supporters and received permanent posts in the king's administration.",
+          "ta": "அதே பிரபு வகுப்பே ஆதிக்கம் செலுத்தியது: எதிர்ப்பாளர்களாக இருந்தோர் விசுவாசிகளாக மாறி, அரச நிர்வாகத்தில் நிலையான பதவிகள் பெற்றனர்."
+         },
+         "correct": true
+        }
+       ]
+      }
+     ],
+     "visuals": [
+      {
+       "id": "wh11_c4_v1",
+       "type": "CONCEPT_MAP",
+       "title": {
+        "en": "The three orders and the 'fourth'",
+        "ta": "மூன்று வகுப்புகளும் 'நான்காவதும்'"
+       },
+       "items": [
+        {
+         "id": "wh11_c4_v1_i1",
+         "title": {
+          "en": "First order: clergy",
+          "ta": "முதல் வகுப்பு: சமயகுருக்கள்"
+         },
+         "detail": {
+          "en": "Pray. Church land, tithe, bishops, monks and nuns.",
+          "ta": "இறைவேண்டல். திருச்சபை நிலம், டைத், ஆயர்கள், துறவியர்."
+         }
+        },
+        {
+         "id": "wh11_c4_v1_i2",
+         "title": {
+          "en": "Second order: nobility",
+          "ta": "இரண்டாம் வகுப்பு: பிரபுக்கள்"
+         },
+         "detail": {
+          "en": "Fight. Land, vassalage, manor, courts, knights with fiefs.",
+          "ta": "போர். நிலம், சார்புநிலை, பண்ணை, நீதிமன்றம், ஃபீஃப் பெற்ற வீரர்கள்."
+         }
+        },
+        {
+         "id": "wh11_c4_v1_i3",
+         "title": {
+          "en": "Third order: peasants",
+          "ta": "மூன்றாம் வகுப்பு: உழவர்கள்"
+         },
+         "detail": {
+          "en": "Work. Free peasants and serfs sustain the other two.",
+          "ta": "உழைப்பு. சுதந்திர உழவரும் பண்ணையடிமையும் மற்ற இரு வகுப்புகளையும் தாங்கினர்."
+         }
+        },
+        {
+         "id": "wh11_c4_v1_i4",
+         "title": {
+          "en": "'Fourth' order: townspeople",
+          "ta": "'நான்காம்' வகுப்பு: நகர மக்கள்"
+         },
+         "detail": {
+          "en": "Merchants, craftspeople in guilds, later bankers and lawyers.",
+          "ta": "வணிகர்கள், கில்டு கைவினைஞர்கள், பின்னர் வங்கியாளர், வழக்கறிஞர்."
+         }
+        }
+       ]
+      },
+      {
+       "id": "wh11_c4_v2",
+       "type": "TIMELINE",
+       "title": {
+        "en": "From growth to crisis",
+        "ta": "வளர்ச்சியிலிருந்து நெருக்கடி வரை"
+       },
+       "items": [
+        {
+         "id": "wh11_c4_v2_i1",
+         "label": {
+          "en": "800",
+          "ta": "800"
+         },
+         "title": {
+          "en": "Charlemagne crowned by the Pope",
+          "ta": "போப் சார்லமேனுக்கு முடிசூட்டுதல்"
+         }
+        },
+        {
+         "id": "wh11_c4_v2_i2",
+         "label": {
+          "en": "1066",
+          "ta": "1066"
+         },
+         "title": {
+          "en": "Normans conquer England",
+          "ta": "நார்மன்கள் இங்கிலாந்தைக் கைப்பற்றுதல்"
+         }
+        },
+        {
+         "id": "wh11_c4_v2_i3",
+         "label": {
+          "en": "1315-1317",
+          "ta": "1315-1317"
+         },
+         "title": {
+          "en": "Great famine",
+          "ta": "பெரும் பஞ்சம்"
+         }
+        },
+        {
+         "id": "wh11_c4_v2_i4",
+         "label": {
+          "en": "1347-1350",
+          "ta": "1347-1350"
+         },
+         "title": {
+          "en": "Black Death",
+          "ta": "கருப்புச் சாவு"
+         }
+        },
+        {
+         "id": "wh11_c4_v2_i5",
+         "label": {
+          "en": "1381",
+          "ta": "1381"
+         },
+         "title": {
+          "en": "Peasants' revolt in England",
+          "ta": "இங்கிலாந்து உழவர் கிளர்ச்சி"
+         }
+        },
+        {
+         "id": "wh11_c4_v2_i6",
+         "label": {
+          "en": "1461-1559",
+          "ta": "1461-1559"
+         },
+         "title": {
+          "en": "New monarchs in France",
+          "ta": "பிரான்சில் புதிய மன்னர்கள்"
+         }
+        },
+        {
+         "id": "wh11_c4_v2_i7",
+         "label": {
+          "en": "1614",
+          "ta": "1614"
+         },
+         "title": {
+          "en": "Last Estates-General before 1789",
+          "ta": "1789-க்கு முன் கடைசி எஸ்டேட்ஸ்-ஜெனரல்"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "wh11_c5",
+     "number": 5,
+     "sourceRef": "Theme 5: Changing Cultural Traditions",
+     "title": {
+      "en": "Changing Cultural Traditions",
+      "ta": "மாறிவரும் பண்பாட்டு மரபுகள்"
+     },
+     "topics": [
+      {
+       "id": "wh11_c5_t1",
+       "title": {
+        "en": "Italian cities and humanism",
+        "ta": "இத்தாலிய நகரங்களும் மனிதநேயமும்"
+       },
+       "body": {
+        "en": "Trade revived Italy's ports, and city-states such as Florence and Venice governed themselves. Merchants and bankers took an active part, which encouraged the idea of citizenship.\n\nHumanists studied grammar, rhetoric, poetry, history and moral philosophy. Petrarch urged close reading of ancient authors. Much Greek learning reached Europe through Arabic translations.\n\nJacob Burckhardt's book of 1860 made the idea of the Renaissance influential.",
+        "ta": "வணிகம் இத்தாலியத் துறைமுகங்களை உயிர்ப்பித்தது; புளோரன்ஸ், வெனிஸ் போன்ற நகர அரசுகள் தம்மைத்தாமே ஆண்டன. வணிகரும் வங்கியாளரும் நிர்வாகத்தில் பங்கேற்றது குடிமை உணர்வை வளர்த்தது.\n\nமனிதநேயர்கள் இலக்கணம், சொல்வன்மை, கவிதை, வரலாறு, அறநெறித் தத்துவம் கற்பித்தனர். பெட்ரார்க் பண்டைய ஆசிரியர்களை ஆழ்ந்து படிக்க வலியுறுத்தினார். கிரேக்க அறிவின் பெரும்பகுதி அரபு மொழிபெயர்ப்புகள் வழியே ஐரோப்பாவை அடைந்தது.\n\nஜேக்கப் பர்க்ஹார்ட்டின் 1860 ஆம் ஆண்டு நூல் 'மறுமலர்ச்சி' என்ற கருத்தைப் பரவலாக்கியது."
+       }
+      },
+      {
+       "id": "wh11_c5_t2",
+       "title": {
+        "en": "Art, architecture, printing and women",
+        "ta": "கலை, கட்டடம், அச்சு, பெண்கள்"
+       },
+       "body": {
+        "en": "Artists studied anatomy, geometry, perspective and light to paint and sculpt realistically. Leonardo da Vinci and Michelangelo had many talents. Brunelleschi designed the dome (Duomo) of Florence.\n\nPrinting with movable type, developed in Europe by Gutenberg in the mid-fifteenth century and owing much to Chinese technology, spread books and ideas far and fast.\n\nWomen were largely excluded from public life, but some, such as Cassandra Fedele and Isabella d'Este, showed what women could achieve.",
+        "ta": "இயல்பொத்த ஓவியமும் சிற்பமும் படைக்கக் கலைஞர்கள் உடற்கூறு, வடிவவியல், தொலைவுக்காட்சி, ஒளி ஆகியவற்றைக் கற்றனர். லியோனார்டோ டா வின்சியும் மைக்கேலாஞ்சலோவும் பன்முகத் திறனாளர்கள். புருனலெஸ்கி புளோரன்ஸ் பேராலயக் குவிமாடத்தை (டுவோமோ) வடிவமைத்தார்.\n\nபதினைந்தாம் நூற்றாண்டின் நடுவில் கூட்டன்பர்க் ஐரோப்பாவில் நகர்த்தக்கூடிய எழுத்துரு அச்சை உருவாக்கினார்; சீனத் தொழில்நுட்பத்துக்கு இது பெரிதும் கடன்பட்டது. நூல்களும் கருத்துகளும் வேகமாகப் பரவின.\n\nபெண்கள் பெரும்பாலும் பொதுவாழ்விலிருந்து விலக்கப்பட்டனர்; ஆனால் கசாண்ட்ரா ஃபெடேல், இசபெல்லா டெஸ்தே போன்றோர் பெண்களின் திறனைக் காட்டினர்."
+       }
+      },
+      {
+       "id": "wh11_c5_t3",
+       "title": {
+        "en": "Reformation and science",
+        "ta": "சீர்திருத்தமும் அறிவியலும்"
+       },
+       "body": {
+        "en": "Christian humanists like Erasmus and Thomas More criticised the Church's greed, including the sale of 'indulgences'. In 1517 Martin Luther began a campaign that led to the Protestant Reformation. The Catholic Church also reformed itself, and the Jesuits (Society of Jesus, 1540) were founded.\n\nCopernicus argued that the earth and planets go round the sun. Kepler showed elliptical orbits, Galileo supported a moving earth and Newton explained gravitation. Knowledge came to rest on observation and experiment.",
+        "ta": "எராஸ்மஸ், தாமஸ் மூர் போன்ற கிறிஸ்தவ மனிதநேயர்கள், பாவமன்னிப்புச் சீட்டு விற்பனை உள்ளிட்ட திருச்சபையின் பேராசையைக் கண்டித்தனர். 1517-இல் மார்ட்டின் லூதர் தொடங்கிய இயக்கம் புராட்டஸ்டன்ட் சீர்திருத்தத்துக்கு வழிவகுத்தது. கத்தோலிக்கத் திருச்சபையும் தன்னைச் சீர்திருத்தியது; 'இயேசு சபை' (ஜெசூயிட்டுகள், 1540) தோன்றியது.\n\nபூமியும் கோள்களும் சூரியனைச் சுற்றுகின்றன என்று கோப்பர்நிக்கஸ் வாதிட்டார். கெப்ளர் நீள்வட்டப் பாதைகளைக் காட்டினார்; கலிலியோ இயங்கும் பூமியை உறுதிப்படுத்தினார்; நியூட்டன் ஈர்ப்பை விளக்கினார். அறிவு கவனிப்பையும் சோதனையையும் அடிப்படையாகக் கொண்டது."
+       }
+      }
+     ],
+     "notes": [
+      {
+       "id": "wh11_c5_sum",
+       "kind": "SUMMARY",
+       "title": {
+        "en": "Chapter summary",
+        "ta": "அத்தியாயச் சுருக்கம்"
+       },
+       "body": {
+        "en": "Expanding towns in Europe, above all Italian ones, nurtured, between the 1300s and 1600s, a new culture later called the Renaissance. Humanism stressed classical learning and individual ability. Art became more realistic and printing spread ideas quickly. The Reformation challenged the Catholic Church and science showed a sun-centred system. Historians now say the break with the past was less sharp than once claimed, and that Asia contributed much.",
+        "ta": "பதினான்கு முதல் பதினேழாம் நூற்றாண்டு வரை ஐரோப்பாவில், குறிப்பாக இத்தாலியில், வளர்ந்த நகரங்கள் பின்னர் 'மறுமலர்ச்சி' எனப்பட்ட புதிய பண்பாட்டை வளர்த்தன. மனிதநேயம் பண்டைய கல்வியையும் தனிமனிதத் திறனையும் வலியுறுத்தியது. கலை இயல்பொத்ததாக மாறியது; அச்சு கருத்துகளை வேகமாகப் பரப்பியது. சீர்திருத்தம் கத்தோலிக்கத் திருச்சபையை எதிர்த்தது; அறிவியல் சூரிய மையக் கோட்பாட்டைக் காட்டியது. கடந்த காலத்துடனான முறிவு முன்பு கூறியதுபோல் கூர்மையானதல்ல, ஆசியாவின் பங்களிப்பும் பெரிது என இன்றைய வரலாற்றாசிரியர்கள் கூறுகின்றனர்."
+       }
+      },
+      {
+       "id": "wh11_c5_n2",
+       "kind": "DEFINITION",
+       "title": {
+        "en": "Renaissance",
+        "ta": "மறுமலர்ச்சி"
+       },
+       "body": {
+        "en": "Literally 'rebirth'; a later label for the new culture of these centuries.",
+        "ta": "சொற்பொருள் 'மறுபிறப்பு'; இக்காலப் பண்பாட்டு மாற்றங்களுக்கு வரலாற்றாசிரியர்கள் இட்ட பெயர்."
+       }
+      },
+      {
+       "id": "wh11_c5_n3",
+       "kind": "DEFINITION",
+       "title": {
+        "en": "Humanism",
+        "ta": "மனிதநேயம்"
+       },
+       "body": {
+        "en": "A culture of learning centred on human abilities and subjects such as grammar, poetry, history and moral philosophy, not drawn only from religion.",
+        "ta": "சமயத்தை மட்டும் சாராமல் மனிதத் திறனையும் இலக்கணம், கவிதை, வரலாறு, அறநெறித் தத்துவம் போன்ற பாடங்களையும் மையப்படுத்திய கல்விப் பண்பாடு."
+       }
+      },
+      {
+       "id": "wh11_c5_n4",
+       "kind": "FACT",
+       "title": {
+        "en": "Debt to Asia",
+        "ta": "ஆசியாவுக்கான கடன்"
+       },
+       "body": {
+        "en": "Europe owed the compass, the abacus, firearms and printing methods to Asia, partly through contacts with Mongol courts.",
+        "ta": "அச்சுத் தொழில்நுட்பம், வெடிக்கருவிகள், திசைகாட்டி, மணிச்சட்டம் ஆகியவை ஆசியாவிலிருந்து, ஓரளவு மங்கோலிய அவைகளுடனான தொடர்பால், ஐரோப்பாவை அடைந்தன."
+       }
+      },
+      {
+       "id": "wh11_c5_n5",
+       "kind": "EXAM_POINT",
+       "title": {
+        "en": "Give both sides",
+        "ta": "இரு தரப்பையும் எழுதுங்கள்"
+       },
+       "body": {
+        "en": "When asked about the 'Renaissance', also mention criticism of the term: earlier centuries knew classical culture and religion stayed important.",
+        "ta": "'மறுமலர்ச்சி' குறித்த கேள்விக்கு, அச்சொல் மீதான விமர்சனத்தையும் குறிப்பிடுங்கள்: முந்தைய நூற்றாண்டுகளும் பண்டைய பண்பாட்டை அறிந்திருந்தன; சமயம் தொடர்ந்து முக்கியமாக இருந்தது."
+       }
+      }
+     ],
+     "questions": [
+      {
+       "id": "wh11_c5_q1",
+       "type": "MCQ",
+       "text": {
+        "en": "Which historian's work popularised the idea of the Renaissance in 1860?",
+        "ta": "1860-இல் 'மறுமலர்ச்சி' என்ற கருத்தைப் பரப்பிய வரலாற்றாசிரியர் யார்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c5_q1_a1",
+         "text": {
+          "en": "Marc Bloch",
+          "ta": "மார்க் பிளாக்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c5_q1_a2",
+         "text": {
+          "en": "Jacob Burckhardt",
+          "ta": "ஜேக்கப் பர்க்ஹார்ட்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c5_q1_a3",
+         "text": {
+          "en": "Peter Burke",
+          "ta": "பீட்டர் பர்க்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c5_q1_a4",
+         "text": {
+          "en": "Leopold von Ranke",
+          "ta": "லியோபோல்ட் வான் ரங்கே"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Burckhardt wrote 'The Civilisation of the Renaissance in Italy'.",
+        "ta": "பர்க்ஹார்ட் 'இத்தாலியில் மறுமலர்ச்சி நாகரிகம்' எனும் நூலை எழுதினார்."
+       }
+      },
+      {
+       "id": "wh11_c5_q2",
+       "type": "MCQ",
+       "text": {
+        "en": "Through whom did much Greek learning reach European scholars?",
+        "ta": "கிரேக்க அறிவின் பெரும்பகுதி ஐரோப்பிய அறிஞர்களை யார் வழியே அடைந்தது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c5_q2_a1",
+         "text": {
+          "en": "Arab translators",
+          "ta": "அரபு மொழிபெயர்ப்பாளர்கள்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c5_q2_a2",
+         "text": {
+          "en": "Viking sailors",
+          "ta": "வைக்கிங் மாலுமிகள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c5_q2_a3",
+         "text": {
+          "en": "Mongol soldiers",
+          "ta": "மங்கோலிய வீரர்கள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c5_q2_a4",
+         "text": {
+          "en": "Frankish knights",
+          "ta": "பிராங்க் வீரர்கள்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Arab scholars had preserved and translated ancient manuscripts.",
+        "ta": "அரபு அறிஞர்கள் பண்டைய கையெழுத்துப்படிகளைப் பாதுகாத்து மொழிபெயர்த்தனர்."
+       }
+      },
+      {
+       "id": "wh11_c5_q3",
+       "type": "MCQ",
+       "text": {
+        "en": "Who designed the dome of the cathedral of Florence?",
+        "ta": "புளோரன்ஸ் பேராலயக் குவிமாடத்தை வடிவமைத்தவர் யார்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c5_q3_a1",
+         "text": {
+          "en": "Donatello",
+          "ta": "டொனடெல்லோ"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c5_q3_a2",
+         "text": {
+          "en": "Vesalius",
+          "ta": "வெசாலியஸ்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c5_q3_a3",
+         "text": {
+          "en": "Giotto",
+          "ta": "ஜோட்டோ"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c5_q3_a4",
+         "text": {
+          "en": "Brunelleschi",
+          "ta": "புருனலெஸ்கி"
+         },
+         "correct": true
+        }
+       ],
+       "explanation": {
+        "en": "Filippo Brunelleschi began as a sculptor and later designed the Duomo.",
+        "ta": "சிற்பியாகத் தொடங்கிய ஃபிலிப்போ புருனலெஸ்கி பின்னர் டுவோமோவை வடிவமைத்தார்."
+       }
+      },
+      {
+       "id": "wh11_c5_q4",
+       "type": "MCQ",
+       "text": {
+        "en": "Martin Luther's campaign led to:",
+        "ta": "மார்ட்டின் லூதரின் இயக்கம் எதற்கு வழிவகுத்தது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c5_q4_a1",
+         "text": {
+          "en": "The Scientific Revolution",
+          "ta": "அறிவியல் புரட்சி"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c5_q4_a2",
+         "text": {
+          "en": "The Black Death",
+          "ta": "கருப்புச் சாவு"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c5_q4_a3",
+         "text": {
+          "en": "The Protestant Reformation",
+          "ta": "புராட்டஸ்டன்ட் சீர்திருத்தம்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c5_q4_a4",
+         "text": {
+          "en": "The crusades",
+          "ta": "சிலுவைப் போர்கள்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Luther argued that faith, not priests, connected a person to God.",
+        "ta": "மனிதனைக் கடவுளுடன் இணைப்பது குருக்கள் அல்ல, நம்பிக்கையே என லூதர் வாதிட்டார்."
+       }
+      },
+      {
+       "id": "wh11_c5_q5",
+       "type": "MCQ",
+       "text": {
+        "en": "Who argued that the planets, including the earth, go round the sun?",
+        "ta": "பூமி உள்ளிட்ட கோள்கள் சூரியனைச் சுற்றுகின்றன என வாதிட்டவர் யார்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c5_q5_a1",
+         "text": {
+          "en": "Harvey",
+          "ta": "ஹார்வி"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c5_q5_a2",
+         "text": {
+          "en": "Copernicus",
+          "ta": "கோப்பர்நிக்கஸ்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c5_q5_a3",
+         "text": {
+          "en": "Mercator",
+          "ta": "மெர்க்கேட்டர்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c5_q5_a4",
+         "text": {
+          "en": "Erasmus",
+          "ta": "எராஸ்மஸ்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "His theory challenged the earth-centred view of the universe.",
+        "ta": "அவரது கோட்பாடு பூமி மையக் கருத்தை எதிர்த்தது."
+       }
+      },
+      {
+       "id": "wh11_c5_q6",
+       "type": "MCQ",
+       "text": {
+        "en": "Which was a criticism of the Church by reformers?",
+        "ta": "சீர்திருத்தவாதிகள் திருச்சபை மீது வைத்த குற்றச்சாட்டு எது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c5_q6_a1",
+         "text": {
+          "en": "Selling indulgences",
+          "ta": "பாவமன்னிப்புச் சீட்டு விற்பனை"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c5_q6_a2",
+         "text": {
+          "en": "Building observatories",
+          "ta": "வானாய்வகம் கட்டுதல்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c5_q6_a3",
+         "text": {
+          "en": "Printing maps",
+          "ta": "வரைபடம் அச்சிடுதல்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c5_q6_a4",
+         "text": {
+          "en": "Teaching geometry",
+          "ta": "வடிவவியல் கற்பித்தல்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Indulgences were documents said to free buyers from the burden of sin.",
+        "ta": "பாவச் சுமையிலிருந்து விடுவிப்பதாகக் கூறி விற்கப்பட்ட ஆவணங்கள் இவை."
+       }
+      },
+      {
+       "id": "wh11_c5_q7",
+       "type": "SHORT",
+       "text": {
+        "en": "Why did the idea of citizenship grow in towns like Venice?",
+        "ta": "வெனிஸ் போன்ற நகரங்களில் குடிமை உணர்வு ஏன் வளர்ந்தது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c5_q7_a1",
+         "text": {
+          "en": "The towns were independent city-states where clergy and feudal lords did not dominate, and rich merchants and bankers took part in government.",
+          "ta": "அவை சுதந்திர நகர அரசுகள்; சமயகுருக்களும் நிலப்பிரபுக்களும் ஆதிக்கம் செலுத்தவில்லை; செல்வ வணிகரும் வங்கியாளரும் ஆட்சியில் பங்கேற்றனர்."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c5_q8",
+       "type": "SHORT",
+       "text": {
+        "en": "How did printing change the spread of ideas?",
+        "ta": "அச்சு கருத்துப் பரவலை எவ்வாறு மாற்றியது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c5_q8_a1",
+         "text": {
+          "en": "Books became available in many copies, so ideas reached many readers quickly, students did not depend only on lecture notes and the reading habit grew.",
+          "ta": "நூல்கள் பல படிகளில் கிடைத்தன; கருத்துகள் விரைவில் பலரை அடைந்தன; மாணவர்கள் விரிவுரைக் குறிப்புகளை மட்டும் நம்ப வேண்டியதில்லை; வாசிப்புப் பழக்கம் வளர்ந்தது."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c5_q9",
+       "type": "SHORT",
+       "text": {
+        "en": "What made Italian art of this period 'realistic'?",
+        "ta": "இக்கால இத்தாலியக் கலையை 'இயல்பொத்தது' ஆக்கியது எது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c5_q9_a1",
+         "text": {
+          "en": "Study of anatomy, geometry for perspective, attention to changing light and the use of oil paint.",
+          "ta": "உடற்கூறு ஆய்வு, தொலைவுக்காட்சிக்கு வடிவவியல், மாறும் ஒளியைக் கவனித்தல், எண்ணெய் வண்ணப் பயன்பாடு."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c5_q10",
+       "type": "SHORT",
+       "text": {
+        "en": "Why do some historians question the word 'Renaissance'?",
+        "ta": "'மறுமலர்ச்சி' என்ற சொல்லைச் சில வரலாற்றாசிரியர்கள் ஏன் கேள்வி எழுப்புகின்றனர்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c5_q10_a1",
+         "text": {
+          "en": "It suggests too sharp a break. Earlier scholars already knew Greek and Roman culture, religion remained important and Asia contributed many skills.",
+          "ta": "அது மிகக் கூர்மையான முறிவைக் குறிக்கிறது. முந்தைய அறிஞர்களும் கிரேக்க-ரோமப் பண்பாட்டை அறிந்திருந்தனர்; சமயம் முக்கியமாகவே இருந்தது; ஆசியா பல திறன்களை அளித்தது."
+         },
+         "correct": true
+        }
+       ]
+      }
+     ],
+     "visuals": [
+      {
+       "id": "wh11_c5_v1",
+       "type": "TIMELINE",
+       "title": {
+        "en": "Ideas, art and science",
+        "ta": "கருத்து, கலை, அறிவியல்"
+       },
+       "items": [
+        {
+         "id": "wh11_c5_v1_i1",
+         "label": {
+          "en": "1300",
+          "ta": "1300"
+         },
+         "title": {
+          "en": "Humanism taught at Padua",
+          "ta": "படுவாவில் மனிதநேயக் கல்வி"
+         }
+        },
+        {
+         "id": "wh11_c5_v1_i2",
+         "label": {
+          "en": "1453",
+          "ta": "1453"
+         },
+         "title": {
+          "en": "Ottoman Turks take Constantinople",
+          "ta": "ஒட்டோமான் துருக்கியர் கான்ஸ்டான்டிநோபிளைக் கைப்பற்றுதல்"
+         }
+        },
+        {
+         "id": "wh11_c5_v1_i3",
+         "label": {
+          "en": "mid-1450s",
+          "ta": "1450-களின் நடு"
+         },
+         "title": {
+          "en": "Gutenberg prints the Bible",
+          "ta": "கூட்டன்பர்க் விவிலியம் அச்சிடுதல்"
+         }
+        },
+        {
+         "id": "wh11_c5_v1_i4",
+         "label": {
+          "en": "1495",
+          "ta": "1495"
+         },
+         "title": {
+          "en": "Leonardo paints The Last Supper",
+          "ta": "லியோனார்டோவின் 'கடைசி இரவுணவு' ஓவியம்"
+         }
+        },
+        {
+         "id": "wh11_c5_v1_i5",
+         "label": {
+          "en": "1517",
+          "ta": "1517"
+         },
+         "title": {
+          "en": "Luther's Ninety-Five Theses",
+          "ta": "லூதரின் 95 கோட்பாடுகள்"
+         }
+        },
+        {
+         "id": "wh11_c5_v1_i6",
+         "label": {
+          "en": "1543",
+          "ta": "1543"
+         },
+         "title": {
+          "en": "Vesalius writes On Anatomy",
+          "ta": "வெசாலியஸின் உடற்கூறு நூல்"
+         }
+        },
+        {
+         "id": "wh11_c5_v1_i7",
+         "label": {
+          "en": "1687",
+          "ta": "1687"
+         },
+         "title": {
+          "en": "Newton's Principia published",
+          "ta": "நியூட்டனின் 'பிரின்சிப்பியா' வெளியீடு"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wh11_c5_v2",
+       "type": "COMPARISON",
+       "title": {
+        "en": "The medieval view and the humanist view",
+        "ta": "இடைக்காலப் பார்வையும் மனிதநேயப் பார்வையும்"
+       },
+       "columns": [
+        {
+         "id": "wh11_c5_v2_h1",
+         "title": {
+          "en": "Medieval view",
+          "ta": "இடைக்காலம்"
+         }
+        },
+        {
+         "id": "wh11_c5_v2_h2",
+         "title": {
+          "en": "New view",
+          "ta": "புதிய பார்வை"
+         }
+        }
+       ],
+       "items": [
+        {
+         "id": "wh11_c5_v2_r1",
+         "title": {
+          "en": "The individual",
+          "ta": "தனிமனிதன்"
+         },
+         "cells": [
+          {
+           "id": "wh11_c5_v2_r1c1",
+           "title": {
+            "en": "Mainly a member of one of three orders",
+            "ta": "முக்கியமாக மூன்று வகுப்புகளில் ஒன்றின் உறுப்பினர்"
+           }
+          },
+          {
+           "id": "wh11_c5_v2_r1c2",
+           "title": {
+            "en": "Able to develop skills and make choices",
+            "ta": "திறனை வளர்த்துத் தேர்வு செய்ய வல்லவர்"
+           }
+          }
+         ]
+        },
+        {
+         "id": "wh11_c5_v2_r2",
+         "title": {
+          "en": "Learning",
+          "ta": "கல்வி"
+         },
+         "cells": [
+          {
+           "id": "wh11_c5_v2_r2c1",
+           "title": {
+            "en": "Religious teaching central",
+            "ta": "சமயக் கல்வி மையம்"
+           }
+          },
+          {
+           "id": "wh11_c5_v2_r2c2",
+           "title": {
+            "en": "Classical texts, history, poetry, debate",
+            "ta": "பண்டைய நூல், வரலாறு, கவிதை, விவாதம்"
+           }
+          }
+         ]
+        },
+        {
+         "id": "wh11_c5_v2_r3",
+         "title": {
+          "en": "Universe",
+          "ta": "அண்டம்"
+         },
+         "cells": [
+          {
+           "id": "wh11_c5_v2_r3c1",
+           "title": {
+            "en": "Earth at the centre",
+            "ta": "பூமி மையம்"
+           }
+          },
+          {
+           "id": "wh11_c5_v2_r3c2",
+           "title": {
+            "en": "Later scientists: sun at the centre",
+            "ta": "பின்னைய அறிவியலாளர்: சூரியன் மையம்"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "wh11_c6",
+     "number": 6,
+     "sourceRef": "Theme 6: Displacing Indigenous Peoples",
+     "title": {
+      "en": "Displacing Indigenous Peoples",
+      "ta": "பூர்வகுடிகளின் இடப்பெயர்ப்பு"
+     },
+     "topics": [
+      {
+       "id": "wh11_c6_t1",
+       "title": {
+        "en": "Native North Americans and first contacts",
+        "ta": "வட அமெரிக்கப் பூர்வகுடிகளும் முதல் தொடர்புகளும்"
+       },
+       "body": {
+        "en": "The earliest inhabitants came from Asia more than 30,000 years ago over a land bridge at the Bering Straits. They lived by hunting, fishing, gathering and farming, spoke many languages and did not feel a need to own land.\n\nThe first Europeans came to trade fish and furs. Natives treated exchanged goods as gifts; Europeans saw commodities to sell for profit. Europeans also brought iron goods, guns and alcohol.",
+        "ta": "முதல் குடிகள் 30,000 ஆண்டுகளுக்கும் முன் பெரிங் நீரிணை நிலப்பாலம் வழியே ஆசியாவிலிருந்து வந்தனர். வேட்டை, மீன்பிடி, சேகரிப்பு, வேளாண்மையால் வாழ்ந்தனர்; பல மொழிகள் பேசினர்; நிலத்தைச் சொந்தமாக்க வேண்டும் என்று உணரவில்லை.\n\nமுதலில் வந்த ஐரோப்பியர் மீன், விலங்குத்தோல் வணிகத்துக்கு வந்தனர். பூர்வகுடிகள் பரிமாற்றப் பொருள்களைப் பரிசாகக் கருதினர்; ஐரோப்பியர் இலாபத்துக்கு விற்கும் சரக்காகக் கண்டனர். இரும்புப் பொருள்கள், துப்பாக்கி, மது ஆகியவற்றையும் ஐரோப்பியர் கொண்டுவந்தனர்."
+       }
+      },
+      {
+       "id": "wh11_c6_t2",
+       "title": {
+        "en": "Losing the land",
+        "ta": "நிலம் பறிபோதல்"
+       },
+       "body": {
+        "en": "The USA expanded by purchase (Louisiana, Alaska) and war (land from Mexico). Through pressure and persuasion, native peoples lost land at low prices and were moved to reservations.\n\nChief Justice John Marshall ruled in 1832 that Georgia's laws had no force in Cherokee territory, but President Andrew Jackson ignored this and had the Cherokees driven west. Over a quarter of about 15,000 died on the 'Trail of Tears'.\n\nThe Gold Rush, railways and industry followed. By 1890 the bison had almost been wiped out, and by 1892 continental expansion was complete.",
+        "ta": "அமெரிக்கா விலைக்கு வாங்கியும் (லூசியானா, அலாஸ்கா) போரிட்டும் (மெக்சிகோ நிலங்கள்) விரிந்தது. பூர்வகுடிகள் குறைந்த விலைக்கு நிலத்தை விற்று ஒதுக்கீட்டு நிலங்களுக்குச் செல்லத் தூண்டப்பட்டனர் அல்லது கட்டாயப்படுத்தப்பட்டனர்.\n\nசெரோக்கீ பகுதியில் ஜார்ஜியா சட்டங்கள் செல்லாது என 1832-இல் தலைமை நீதிபதி ஜான் மார்ஷல் தீர்ப்பளித்தார்; ஆனால் அதிபர் ஆண்ட்ரூ ஜாக்சன் அதை மதிக்காமல் செரோக்கீகளை மேற்கே விரட்டினார். ஏறத்தாழ 15,000 பேரில் கால்பங்கிற்கும் மேல் 'கண்ணீர்ப் பாதை'யில் இறந்தனர்.\n\nபின்னர் தங்கவேட்டை, தொடர்வண்டி, தொழில்கள் வந்தன. 1890-க்குள் காட்டெருமைகள் (பைசன்) ஏறத்தாழ அழிக்கப்பட்டன; 1892-க்குள் கண்ட விரிவாக்கம் நிறைவடைந்தது."
+       }
+      },
+      {
+       "id": "wh11_c6_t3",
+       "title": {
+        "en": "Australia and the winds of change",
+        "ta": "ஆஸ்திரேலியாவும் மாற்றக் காற்றும்"
+       },
+       "body": {
+        "en": "People reached Australia more than 40,000 years ago; by the late 1700s they formed several hundred communities. The British founded a penal colony and Sydney in 1788. Disease, loss of land and violence caused most natives to die over the following centuries.\n\nThe government treated the land as terra nullius, belonging to nobody. From the 1970s attitudes changed: the 'White Australia' policy ended in 1974, the Mabo case (1992) rejected terra nullius and a National Sorry Day was held in 1999.\n\nIn the USA the Indian Reorganisation Act (1934) helped natives buy land, and Canada's Constitution Act (1982) accepted aboriginal and treaty rights.",
+        "ta": "40,000 ஆண்டுகளுக்கும் முன் மக்கள் ஆஸ்திரேலியா வந்தனர்; பதினெட்டாம் நூற்றாண்டின் இறுதியில் நூற்றுக்கணக்கான பூர்வகுடிச் சமூகங்கள் இருந்தன. 1788-இல் பிரிட்டிஷார் குற்றவாளிக் குடியேற்றத்தையும் சிட்னியையும் நிறுவினர். நோய், நில இழப்பு, வன்முறையால் அடுத்த நூற்றாண்டுகளில் பெரும்பாலான பூர்வகுடிகள் மடிந்தனர்.\n\nநிலம் யாருக்கும் சொந்தமற்றது ('டெர்ரா நல்லியஸ்') என அரசு கருதியது. 1970-களில் இருந்து மனப்பாங்கு மாறியது: 'வெள்ளை ஆஸ்திரேலியா' கொள்கை 1974-இல் முடிந்தது; மாபோ வழக்கு (1992) 'டெர்ரா நல்லியஸ்' செல்லாது என்றது; 1999-இல் தேசிய மன்னிப்பு நாள் கடைப்பிடிக்கப்பட்டது.\n\nஅமெரிக்காவில் 1934 ஆம் ஆண்டு சட்டம் பூர்வகுடிகள் நிலம் வாங்க உதவியது; கனடாவின் 1982 அரசியலமைப்புச் சட்டம் அவர்களின் பூர்வீக, ஒப்பந்த உரிமைகளை ஏற்றது."
+       }
+      }
+     ],
+     "notes": [
+      {
+       "id": "wh11_c6_sum",
+       "kind": "SUMMARY",
+       "title": {
+        "en": "Chapter summary",
+        "ta": "அத்தியாயச் சுருக்கம்"
+       },
+       "body": {
+        "en": "From the eighteenth century, European settlers spread across North America and Australia and pushed native peoples off their lands. The two sides saw land, trade and nature very differently. Treaties, force, disease and reservations took away land and lives. In the twentieth century native peoples asserted their rights, and governments slowly began to recognise them.",
+        "ta": "பதினெட்டாம் நூற்றாண்டு முதல் ஐரோப்பியக் குடியேறிகள் வட அமெரிக்கா, ஆஸ்திரேலியாவில் பரவி, பூர்வகுடிகளை அவர்களின் நிலங்களிலிருந்து வெளியேற்றினர். நிலம், வணிகம், இயற்கை குறித்து இரு தரப்பாரின் பார்வைகளும் மிகவும் வேறுபட்டன. ஒப்பந்தங்கள், வன்முறை, நோய், ஒதுக்கீட்டு நிலங்கள் ஆகியவை நிலத்தையும் உயிர்களையும் பறித்தன. இருபதாம் நூற்றாண்டில் பூர்வகுடிகள் தம் உரிமைகளை வலியுறுத்தினர்; அரசுகள் மெல்ல அவற்றை ஏற்கத் தொடங்கின."
+       }
+      },
+      {
+       "id": "wh11_c6_n2",
+       "kind": "DEFINITION",
+       "title": {
+        "en": "Terra nullius",
+        "ta": "டெர்ரா நல்லியஸ்"
+       },
+       "body": {
+        "en": "Latin for land belonging to nobody: the claim Australian governments used about native land.",
+        "ta": "'யாருக்கும் சொந்தமில்லாத நிலம்' எனும் லத்தீன் தொடர்: பூர்வகுடி நிலம் குறித்து ஆஸ்திரேலிய அரசுகள் பயன்படுத்திய வாதம்."
+       }
+      },
+      {
+       "id": "wh11_c6_n3",
+       "kind": "DEFINITION",
+       "title": {
+        "en": "Reservation",
+        "ta": "ஒதுக்கீட்டு நிலம்"
+       },
+       "body": {
+        "en": "A small area where native peoples were confined, frequently in a region unfamiliar to them.",
+        "ta": "பூர்வகுடிகள் அடைக்கப்பட்ட சிறிய பகுதி; பெரும்பாலும் அவர்களுக்கு முன்தொடர்பில்லாத நிலம்."
+       }
+      },
+      {
+       "id": "wh11_c6_n4",
+       "kind": "FACT",
+       "title": {
+        "en": "Who could vote",
+        "ta": "யாருக்கு உரிமை"
+       },
+       "body": {
+        "en": "At first, only white men in the USA could vote or enjoy property rights.",
+        "ta": "தொடக்கக்கால அமெரிக்காவில் வாக்குரிமையும் சொத்துரிமையும் வெள்ளையின ஆண்களுக்கே."
+       }
+      },
+      {
+       "id": "wh11_c6_n5",
+       "kind": "EXAM_POINT",
+       "title": {
+        "en": "Show both viewpoints",
+        "ta": "இரு பார்வைகளையும் காட்டுங்கள்"
+       },
+       "body": {
+        "en": "Contrast native and European ideas of land, goods and nature, and give one example of native resistance or recovery.",
+        "ta": "நிலம், பொருள், இயற்கை குறித்த பூர்வகுடி-ஐரோப்பியக் கருத்துகளை ஒப்பிட்டு, எதிர்ப்பு அல்லது மீட்சிக்கு ஓர் எடுத்துக்காட்டு தாருங்கள்."
+       }
+      }
+     ],
+     "questions": [
+      {
+       "id": "wh11_c6_q1",
+       "type": "MCQ",
+       "text": {
+        "en": "How did the earliest inhabitants reach North America?",
+        "ta": "வட அமெரிக்காவின் முதல் குடிகள் எவ்வாறு அங்கு சென்றனர்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c6_q1_a1",
+         "text": {
+          "en": "By ship from Europe",
+          "ta": "ஐரோப்பாவிலிருந்து கப்பலில்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c6_q1_a2",
+         "text": {
+          "en": "By canoe from Africa",
+          "ta": "ஆப்பிரிக்காவிலிருந்து தோணியில்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c6_q1_a3",
+         "text": {
+          "en": "Over a land bridge from Asia",
+          "ta": "ஆசியாவிலிருந்து நிலப்பாலம் வழியே"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c6_q1_a4",
+         "text": {
+          "en": "From Antarctica",
+          "ta": "அண்டார்டிகாவிலிருந்து"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "The land bridge was across the Bering Straits.",
+        "ta": "அந்த நிலப்பாலம் பெரிங் நீரிணையில் இருந்தது."
+       }
+      },
+      {
+       "id": "wh11_c6_q2",
+       "type": "MCQ",
+       "text": {
+        "en": "How did natives see the goods they exchanged with early European traders?",
+        "ta": "முதல் ஐரோப்பிய வணிகருடன் பரிமாறிய பொருள்களைப் பூர்வகுடிகள் எப்படிக் கருதினர்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c6_q2_a1",
+         "text": {
+          "en": "As commodities for profit",
+          "ta": "இலாபச் சரக்காக"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c6_q2_a2",
+         "text": {
+          "en": "As gifts given in friendship",
+          "ta": "நட்பில் தரும் பரிசுகளாக"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c6_q2_a3",
+         "text": {
+          "en": "As taxes",
+          "ta": "வரியாக"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c6_q2_a4",
+         "text": {
+          "en": "As rent for land",
+          "ta": "நில வாடகையாக"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Europeans, in contrast, saw fish and furs as commodities.",
+        "ta": "ஐரோப்பியரோ மீனையும் தோலையும் விற்பனைச் சரக்காகக் கண்டனர்."
+       }
+      },
+      {
+       "id": "wh11_c6_q3",
+       "type": "MCQ",
+       "text": {
+        "en": "Which people travelled the 'Trail of Tears'?",
+        "ta": "'கண்ணீர்ப் பாதை'யில் விரட்டப்பட்டவர்கள் யார்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c6_q3_a1",
+         "text": {
+          "en": "Cherokees",
+          "ta": "செரோக்கீகள்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c6_q3_a2",
+         "text": {
+          "en": "Maoris",
+          "ta": "மாவோரிகள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c6_q3_a3",
+         "text": {
+          "en": "Metis",
+          "ta": "மெடிஸ்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c6_q3_a4",
+         "text": {
+          "en": "Daruks",
+          "ta": "டருக் மக்கள்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "President Jackson had the army evict them despite the Chief Justice's judgment.",
+        "ta": "தலைமை நீதிபதியின் தீர்ப்பையும் மீறி அதிபர் ஜாக்சன் படையால் அவர்களை வெளியேற்றினார்."
+       }
+      },
+      {
+       "id": "wh11_c6_q4",
+       "type": "MCQ",
+       "text": {
+        "en": "What did the Mabo judgment (1992) decide?",
+        "ta": "மாபோ தீர்ப்பு (1992) என்ன கூறியது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c6_q4_a1",
+         "text": {
+          "en": "Natives could not own land",
+          "ta": "பூர்வகுடிகள் நிலம் வைத்திருக்கக்கூடாது"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c6_q4_a2",
+         "text": {
+          "en": "Immigration must stop",
+          "ta": "குடியேற்றம் நிறுத்தப்பட வேண்டும்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c6_q4_a3",
+         "text": {
+          "en": "Canberra would be the capital",
+          "ta": "கான்பெரா தலைநகராகும்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c6_q4_a4",
+         "text": {
+          "en": "Terra nullius was legally invalid",
+          "ta": "'டெர்ரா நல்லியஸ்' சட்டப்படி செல்லாது"
+         },
+         "correct": true
+        }
+       ],
+       "explanation": {
+        "en": "The High Court recognised native claims to land from before 1770.",
+        "ta": "1770-க்கு முந்தைய நில உரிமைக் கோரிக்கைகளை உயர்நீதிமன்றம் ஏற்றது."
+       }
+      },
+      {
+       "id": "wh11_c6_q5",
+       "type": "MCQ",
+       "text": {
+        "en": "What does the name 'Canberra' mean in a native language?",
+        "ta": "'கான்பெரா' என்ற பூர்வகுடிச் சொல்லின் பொருள் என்ன?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c6_q5_a1",
+         "text": {
+          "en": "Golden hill",
+          "ta": "தங்கக் குன்று"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c6_q5_a2",
+         "text": {
+          "en": "Big river",
+          "ta": "பெரிய ஆறு"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c6_q5_a3",
+         "text": {
+          "en": "Meeting place",
+          "ta": "கூடும் இடம்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c6_q5_a4",
+         "text": {
+          "en": "Southern sea",
+          "ta": "தென்கடல்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "The name comes from the native word 'kamberra'.",
+        "ta": "'கம்பெரா' என்ற பூர்வகுடிச் சொல்லிலிருந்து வந்தது."
+       }
+      },
+      {
+       "id": "wh11_c6_q6",
+       "type": "MCQ",
+       "text": {
+        "en": "By 1890, which country had moved ahead of all others in industry?",
+        "ta": "1890-இல் உலகின் முன்னணித் தொழில் வல்லரசு எது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c6_q6_a1",
+         "text": {
+          "en": "Canada",
+          "ta": "கனடா"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c6_q6_a2",
+         "text": {
+          "en": "The USA",
+          "ta": "அமெரிக்கா"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c6_q6_a3",
+         "text": {
+          "en": "Australia",
+          "ta": "ஆஸ்திரேலியா"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c6_q6_a4",
+         "text": {
+          "en": "Mexico",
+          "ta": "மெக்சிகோ"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "In 1860 it was still undeveloped; by 1890 it led the world.",
+        "ta": "1860-இல் வளர்ச்சியற்றிருந்தது; 1890-க்குள் உலகில் முதலிடம்."
+       }
+      },
+      {
+       "id": "wh11_c6_q7",
+       "type": "SHORT",
+       "text": {
+        "en": "Why did natives and settlers disagree about land?",
+        "ta": "நிலம் குறித்துப் பூர்வகுடிகளும் குடியேறிகளும் ஏன் முரண்பட்டனர்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c6_q7_a1",
+         "text": {
+          "en": "Natives took food and shelter from land they held sacred and saw no need to own it. Settlers wanted private farms producing crops for sale and called unused land wasted.",
+          "ta": "பூர்வகுடிகள் புனிதமாகக் கருதிய நிலத்திலிருந்து உணவும் உறைவிடமும் பெற்றனர்; சொந்தமாக்கத் தேவை காணவில்லை. குடியேறிகள் விற்பனைப் பயிர் விளைக்கும் தனிப் பண்ணைகளை விரும்பி, பயன்படுத்தப்படாத நிலம் வீண் என்றனர்."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c6_q8",
+       "type": "SHORT",
+       "text": {
+        "en": "How were natives deprived of land in the USA?",
+        "ta": "அமெரிக்காவில் பூர்வகுடிகள் நிலத்தை எவ்வாறு இழந்தனர்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c6_q8_a1",
+         "text": {
+          "en": "By treaties at very low prices, cheating, military eviction, being moved again when minerals or oil were found, and confinement to reservations.",
+          "ta": "மிகக் குறைந்த விலை ஒப்பந்தங்கள், ஏமாற்று, படைமூலம் வெளியேற்றம், கனிமமோ எண்ணெயோ கிடைத்தால் மீண்டும் இடமாற்றம், ஒதுக்கீட்டு நிலங்களில் அடைப்பு."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c6_q9",
+       "type": "SHORT",
+       "text": {
+        "en": "What changes did the growth of industry bring to North America?",
+        "ta": "தொழில் வளர்ச்சி வட அமெரிக்காவில் என்ன மாற்றங்களைக் கொண்டுவந்தது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c6_q9_a1",
+         "text": {
+          "en": "Railways linked distant places, factories and industrial towns grew, large farms spread, and the bison were nearly destroyed, ending the native hunting life.",
+          "ta": "தொடர்வண்டி தொலைதூரங்களை இணைத்தது; ஆலைகளும் தொழில் நகரங்களும் பெரும்பண்ணைகளும் வளர்ந்தன; காட்டெருமைகள் ஏறத்தாழ அழிந்து பூர்வகுடிகளின் வேட்டை வாழ்வு முடிந்தது."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c6_q10",
+       "type": "SHORT",
+       "text": {
+        "en": "Give two signs of changing attitudes in Australia.",
+        "ta": "ஆஸ்திரேலியாவில் மனப்பாங்கு மாறியதற்கு இரண்டு சான்றுகள் தருக."
+       },
+       "answers": [
+        {
+         "id": "wh11_c6_q10_a1",
+         "text": {
+          "en": "Multiculturalism became official policy from 1974, and in 1992 the Mabo judgment recognised native land claims; a National Sorry Day followed in 1999.",
+          "ta": "1974 முதல் பன்முகப் பண்பாடு அரசுக் கொள்கையானது; 1992 மாபோ தீர்ப்பு நில உரிமையை ஏற்றது; 1999-இல் தேசிய மன்னிப்பு நாள்."
+         },
+         "correct": true
+        }
+       ]
+      }
+     ],
+     "visuals": [
+      {
+       "id": "wh11_c6_v1",
+       "type": "COMPARISON",
+       "title": {
+        "en": "Two ways of seeing",
+        "ta": "இரு வகைப் பார்வைகள்"
+       },
+       "columns": [
+        {
+         "id": "wh11_c6_v1_h1",
+         "title": {
+          "en": "Native peoples",
+          "ta": "பூர்வகுடிகள்"
+         }
+        },
+        {
+         "id": "wh11_c6_v1_h2",
+         "title": {
+          "en": "European settlers",
+          "ta": "ஐரோப்பியக் குடியேறிகள்"
+         }
+        }
+       ],
+       "items": [
+        {
+         "id": "wh11_c6_v1_r1",
+         "title": {
+          "en": "Land",
+          "ta": "நிலம்"
+         },
+         "cells": [
+          {
+           "id": "wh11_c6_v1_r1c1",
+           "title": {
+            "en": "Sacred; used but not owned",
+            "ta": "புனிதம்; பயன்பாடு உண்டு, உடைமை இல்லை"
+           }
+          },
+          {
+           "id": "wh11_c6_v1_r1c2",
+           "title": {
+            "en": "Property to clear, own and farm",
+            "ta": "அழித்துச் சொந்தமாக்கி உழவேண்டிய சொத்து"
+           }
+          }
+         ]
+        },
+        {
+         "id": "wh11_c6_v1_r2",
+         "title": {
+          "en": "Exchanged goods",
+          "ta": "பரிமாற்றப் பொருள்"
+         },
+         "cells": [
+          {
+           "id": "wh11_c6_v1_r2c1",
+           "title": {
+            "en": "Gifts and friendship",
+            "ta": "பரிசும் நட்பும்"
+           }
+          },
+          {
+           "id": "wh11_c6_v1_r2c2",
+           "title": {
+            "en": "Commodities for profit",
+            "ta": "இலாபச் சரக்கு"
+           }
+          }
+         ]
+        },
+        {
+         "id": "wh11_c6_v1_r3",
+         "title": {
+          "en": "Production",
+          "ta": "உற்பத்தி"
+         },
+         "cells": [
+          {
+           "id": "wh11_c6_v1_r3c1",
+           "title": {
+            "en": "For need",
+            "ta": "தேவைக்காக"
+           }
+          },
+          {
+           "id": "wh11_c6_v1_r3c2",
+           "title": {
+            "en": "For the market",
+            "ta": "சந்தைக்காக"
+           }
+          }
+         ]
+        },
+        {
+         "id": "wh11_c6_v1_r4",
+         "title": {
+          "en": "History",
+          "ta": "வரலாறு"
+         },
+         "cells": [
+          {
+           "id": "wh11_c6_v1_r4c1",
+           "title": {
+            "en": "Passed on orally",
+            "ta": "வாய்மொழியாகக் கடத்தல்"
+           }
+          },
+          {
+           "id": "wh11_c6_v1_r4c2",
+           "title": {
+            "en": "Written records; early books ignored natives",
+            "ta": "எழுத்துப் பதிவு; தொடக்க நூல்கள் பூர்வகுடிகளைப் புறக்கணித்தன"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "wh11_c6_v2",
+       "type": "TIMELINE",
+       "title": {
+        "en": "Loss and recovery of rights",
+        "ta": "உரிமை இழப்பும் மீட்பும்"
+       },
+       "items": [
+        {
+         "id": "wh11_c6_v2_i1",
+         "label": {
+          "en": "1788",
+          "ta": "1788"
+         },
+         "title": {
+          "en": "British penal colony and Sydney",
+          "ta": "பிரிட்டிஷ் குற்றவாளிக் குடியேற்றம், சிட்னி"
+         }
+        },
+        {
+         "id": "wh11_c6_v2_i2",
+         "label": {
+          "en": "1832",
+          "ta": "1832"
+         },
+         "title": {
+          "en": "Marshall's judgment on the Cherokees",
+          "ta": "செரோக்கீ குறித்த மார்ஷல் தீர்ப்பு"
+         }
+        },
+        {
+         "id": "wh11_c6_v2_i3",
+         "label": {
+          "en": "1892",
+          "ta": "1892"
+         },
+         "title": {
+          "en": "US continental expansion complete",
+          "ta": "அமெரிக்கக் கண்ட விரிவாக்கம் நிறைவு"
+         }
+        },
+        {
+         "id": "wh11_c6_v2_i4",
+         "label": {
+          "en": "1934",
+          "ta": "1934"
+         },
+         "title": {
+          "en": "Indian Reorganisation Act (USA)",
+          "ta": "இந்தியர் மறுசீரமைப்புச் சட்டம் (அமெரிக்கா)"
+         }
+        },
+        {
+         "id": "wh11_c6_v2_i5",
+         "label": {
+          "en": "1982",
+          "ta": "1982"
+         },
+         "title": {
+          "en": "Canada's Constitution Act accepts aboriginal rights",
+          "ta": "கனடா பூர்வீக உரிமைகளை ஏற்றல்"
+         }
+        },
+        {
+         "id": "wh11_c6_v2_i6",
+         "label": {
+          "en": "1992",
+          "ta": "1992"
+         },
+         "title": {
+          "en": "Mabo judgment in Australia",
+          "ta": "ஆஸ்திரேலியாவில் மாபோ தீர்ப்பு"
+         }
+        },
+        {
+         "id": "wh11_c6_v2_i7",
+         "label": {
+          "en": "1999",
+          "ta": "1999"
+         },
+         "title": {
+          "en": "National Sorry Day",
+          "ta": "தேசிய மன்னிப்பு நாள்"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "wh11_c7",
+     "number": 7,
+     "sourceRef": "Theme 7: Paths to Modernisation",
+     "title": {
+      "en": "Paths to Modernisation",
+      "ta": "நவீனமயமாதலின் பாதைகள்"
+     },
+     "topics": [
+      {
+       "id": "wh11_c7_t1",
+       "title": {
+        "en": "Japan: from shoguns to Meiji",
+        "ta": "ஜப்பான்: ஷோகன் முதல் மெய்ஜி வரை"
+       },
+       "body": {
+        "en": "From 1603 to 1867 Tokugawa shoguns ruled in the emperor's name, over daimyo lords and samurai warriors. Peace, land surveys, large towns and widespread reading prepared the ground for change.\n\nIn 1853 Commodore Perry of the USA demanded trade and relations. In 1868 the shogun was removed and the emperor came to Tokyo. Reforms aimed at 'fukoku kyohei', meaning a wealthy nation with a powerful military: compulsory schooling, conscription, new administration, railways, banks and large family firms (zaibatsu).",
+        "ta": "1603 முதல் 1867 வரை டோகுகாவா ஷோகன்கள் பேரரசர் பெயரில் ஆண்டனர்; அவர்களின் கீழ் டைம்யோ பிரபுக்களும் சாமுராய் வீரர்களும் இருந்தனர். அமைதி, நில அளவை, பெருநகரங்கள், பரவலான வாசிப்பு ஆகியவை மாற்றத்துக்குத் தளம் அமைத்தன.\n\n1853-இல் அமெரிக்கத் தளபதி பெர்ரி வணிகமும் தூதுறவும் கோரினார். 1868-இல் ஷோகன் அகற்றப்பட்டுப் பேரரசர் டோக்கியோ வந்தார். 'ஃபுகோக்கு கியோஹெய்' (செல்வ நாடு, வலிய படை) என்ற முழக்கத்தில் கட்டாயக் கல்வி, கட்டாயப் படைப்பணி, புதிய நிர்வாகம், தொடர்வண்டி, வங்கி, பெரிய குடும்ப நிறுவனங்கள் (சாய்பட்சு) உருவாகின."
+       }
+      },
+      {
+       "id": "wh11_c7_t2",
+       "title": {
+        "en": "Japan: empire, war and recovery",
+        "ta": "ஜப்பான்: பேரரசு, போர், மீட்சி"
+       },
+       "body": {
+        "en": "A strong army beat China (1894-95) and Russia (1904-05); Japan annexed Korea in 1910. Industry harmed the environment, and Tanaka Shozo led an early protest against pollution in 1897.\n\nAfter attacking the USA at Pearl Harbor, Japan was defeated; atom bombs fell on Hiroshima and Nagasaki in 1945. Under US-led Occupation a new constitution with Article 9 renounced war. By the 1970s Japan was a major economic power, helped also by its own long history, social cohesion and demand from wars in Korea and Vietnam.",
+        "ta": "வலிய படை சீனாவையும் (1894-95) ரஷ்யாவையும் (1904-05) வென்றது; 1910-இல் கொரியா இணைக்கப்பட்டது. தொழில்கள் சூழலைச் சீரழித்தன; 1897-இல் தனகா ஷோசோ மாசுக்கு எதிரான தொடக்கக்காலப் போராட்டத்தை நடத்தினார்.\n\nபேர்ல் துறைமுகத்தில் அமெரிக்காவைத் தாக்கிய ஜப்பான் தோற்றது; 1945-இல் ஹிரோஷிமா, நாகசாகியில் அணுகுண்டுகள் வீசப்பட்டன. அமெரிக்கத் தலைமையிலான ஆக்கிரமிப்பில் போரைத் துறக்கும் 9-ஆம் பிரிவுடன் புதிய அரசியலமைப்பு வந்தது. 1970-களில் ஜப்பான் பெரும் பொருளாதார வல்லரசானது; அதன் நீண்ட வரலாறு, சமூக ஒற்றுமை, கொரிய-வியட்நாம் போர்த் தேவை ஆகியவையும் உதவின."
+       }
+      },
+      {
+       "id": "wh11_c7_t3",
+       "title": {
+        "en": "China: from empire to reform",
+        "ta": "சீனா: பேரரசு முதல் சீர்திருத்தம் வரை"
+       },
+       "body": {
+        "en": "The Opium War (1839-42) exposed the weakness of the Qing dynasty. In 1911 a republic was set up under Sun Yat-sen, whose Three Principles were nationalism, democracy and socialism. The May Fourth Movement of 1919 called for science and democracy.\n\nThe Guomindang under Chiang Kai-shek neglected peasants. Mao Zedong built the Communist Party on peasant support, made the Long March (1934-35) and founded the People's Republic in 1949. The Great Leap Forward (1958) and the Cultural Revolution (mid-1960s) caused disruption. From 1978 Deng Xiaoping brought a socialist market economy. Student protests at Tiananmen Square were repressed in 1989.",
+        "ta": "அபினிப் போர் (1839-42) சிங் வம்சத்தின் பலவீனத்தைக் காட்டியது. 1911-இல் சன் யாட்-சென் தலைமையில் குடியரசு அமைந்தது; தேசியம், மக்களாட்சி, சமதர்மம் அவரது மூன்று கொள்கைகள். 1919 மே நான்கு இயக்கம் அறிவியலையும் மக்களாட்சியையும் கோரியது.\n\nசியாங் கை-ஷேக் தலைமையிலான குவோமின்டாங் உழவர்களைப் புறக்கணித்தது. மா சே-துங் உழவர் ஆதரவில் பொதுவுடைமைக் கட்சியை வளர்த்து, நெடும்பயணம் (1934-35) மேற்கொண்டு, 1949-இல் மக்கள் குடியரசை நிறுவினார். பெரும் பாய்ச்சல் (1958), பண்பாட்டுப் புரட்சி (1960-களின் நடுவில்) ஆகியவை சீர்குலைவை ஏற்படுத்தின. 1978 முதல் டெங் சியோபிங் சமதர்மச் சந்தைப் பொருளாதாரத்தைக் கொண்டுவந்தார். 1989-இல் தியனன்மன் சதுக்க மாணவர் போராட்டம் ஒடுக்கப்பட்டது."
+       }
+      },
+      {
+       "id": "wh11_c7_t4",
+       "title": {
+        "en": "Taiwan and Korea",
+        "ta": "தைவானும் கொரியாவும்"
+       },
+       "body": {
+        "en": "Chiang Kai-shek fled to Taiwan in 1949. Land reforms and a modern economy brought growth; martial law ended in 1987 and democracy followed.\n\nKorea was a Japanese colony from 1910 to 1945 and was then divided; the Korean War (1950-53) kept it divided. South Korea grew rapidly through export-led industry and high education. After years of military rule, mass protests won direct presidential elections in 1987. It faced a foreign currency crisis in 1997.",
+        "ta": "1949-இல் சியாங் கை-ஷேக் தைவானுக்குத் தப்பினார். நிலச் சீர்திருத்தமும் நவீனப் பொருளாதாரமும் வளர்ச்சி தந்தன; 1987-இல் இராணுவச் சட்டம் நீங்கி மக்களாட்சி மலர்ந்தது.\n\n1910 முதல் 1945 வரை கொரியா ஜப்பானின் குடியேற்ற நாடாக இருந்து, பின்னர் பிரிக்கப்பட்டது; கொரியப் போருக்குப் (1950-53) பின்னும் பிரிவு நீடித்தது. ஏற்றுமதி சார்ந்த தொழில், உயர் கல்வியால் தென் கொரியா விரைந்து வளர்ந்தது. பல ஆண்டு இராணுவ ஆட்சிக்குப் பின் 1987-இல் மக்கள் போராட்டம் நேரடி அதிபர் தேர்தலைப் பெற்றது. 1997-இல் அந்நியச் செலாவணி நெருக்கடியைச் சந்தித்தது."
+       }
+      }
+     ],
+     "notes": [
+      {
+       "id": "wh11_c7_sum",
+       "kind": "SUMMARY",
+       "title": {
+        "en": "Chapter summary",
+        "ta": "அத்தியாயச் சுருக்கம்"
+       },
+       "body": {
+        "en": "Japan and China took very different roads to the modern world. After the Meiji Restoration of 1868, Japan built a strong state, industry and army, turned to empire, was defeated in 1945 and rose again as an economic power. China faced foreign pressure and civil war; the Communists took power in 1949, and reforms from 1978 brought a market economy under party control. Taiwan and South Korea industrialised and later became democracies.",
+        "ta": "ஜப்பானும் சீனாவும் நவீன உலகுக்கு மிகவும் வேறுபட்ட பாதைகளில் சென்றன. 1868 மெய்ஜி மீட்சிக்குப் பின் ஜப்பான் வலிமையான அரசு, தொழில், படையை உருவாக்கி, பேரரசு விரிவில் இறங்கி, 1945-இல் தோற்று, மீண்டும் பொருளாதார வல்லரசாக எழுந்தது. சீனா அயல்நாட்டு நெருக்கடியையும் உள்நாட்டுப் போரையும் சந்தித்தது; 1949-இல் பொதுவுடைமையர் ஆட்சிக்கு வந்தனர்; 1978 முதல் சீர்திருத்தங்கள் கட்சிக் கட்டுப்பாட்டில் சந்தைப் பொருளாதாரத்தைக் கொண்டுவந்தன. தைவானும் தென் கொரியாவும் தொழில்மயமாகிப் பின்னர் மக்களாட்சி நாடுகளாயின."
+       }
+      },
+      {
+       "id": "wh11_c7_n2",
+       "kind": "DEFINITION",
+       "title": {
+        "en": "Zaibatsu",
+        "ta": "சாய்பட்சு"
+       },
+       "body": {
+        "en": "Giant family-run business groups with a commanding place in Japanese industry and finance.",
+        "ta": "தனிக் குடும்பங்களின் கட்டுப்பாட்டில் ஜப்பான் பொருளாதாரத்தில் ஆதிக்கம் செலுத்திய பெரு வணிக நிறுவனங்கள்."
+       }
+      },
+      {
+       "id": "wh11_c7_n3",
+       "kind": "DEFINITION",
+       "title": {
+        "en": "Three Principles",
+        "ta": "மூன்று கொள்கைகள்"
+       },
+       "body": {
+        "en": "Sun Yat-sen's programme: nationalism, democracy and socialism.",
+        "ta": "சன் யாட்-சென்னின் திட்டம்: தேசியம், மக்களாட்சி, சமதர்மம்."
+       }
+      },
+      {
+       "id": "wh11_c7_n4",
+       "kind": "FACT",
+       "title": {
+        "en": "Four Modernisations",
+        "ta": "நான்கு நவீனமயமாக்கல்கள்"
+       },
+       "body": {
+        "en": "China's 1978 goal: to develop science, industry, agriculture and defence.",
+        "ta": "1978-இல் சீனாவின் இலக்கு: அறிவியல், தொழில், வேளாண்மை, பாதுகாப்பு ஆகியவற்றின் வளர்ச்சி."
+       }
+      },
+      {
+       "id": "wh11_c7_n5",
+       "kind": "EXAM_POINT",
+       "title": {
+        "en": "Compare, do not just narrate",
+        "ta": "விவரிப்பதோடு ஒப்பிடுங்கள்"
+       },
+       "body": {
+        "en": "Compare Japan and China on: foreign pressure, who led change, economy and political freedom.",
+        "ta": "அயல்நாட்டு அழுத்தம், மாற்றத்தை வழிநடத்தியவர், பொருளாதாரம், அரசியல் சுதந்திரம் ஆகியவற்றில் ஜப்பானையும் சீனாவையும் ஒப்பிடுங்கள்."
+       }
+      }
+     ],
+     "questions": [
+      {
+       "id": "wh11_c7_q1",
+       "type": "MCQ",
+       "text": {
+        "en": "In which year was the shogun removed in the Meiji Restoration?",
+        "ta": "மெய்ஜி மீட்சியில் ஷோகன் அகற்றப்பட்ட ஆண்டு எது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c7_q1_a1",
+         "text": {
+          "en": "1603",
+          "ta": "1603"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c7_q1_a2",
+         "text": {
+          "en": "1911",
+          "ta": "1911"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c7_q1_a3",
+         "text": {
+          "en": "1945",
+          "ta": "1945"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c7_q1_a4",
+         "text": {
+          "en": "1868",
+          "ta": "1868"
+         },
+         "correct": true
+        }
+       ],
+       "explanation": {
+        "en": "The emperor moved to Edo, renamed Tokyo.",
+        "ta": "பேரரசர் எடோவுக்குச் சென்றார்; அது டோக்கியோ எனப் பெயர் பெற்றது."
+       }
+      },
+      {
+       "id": "wh11_c7_q2",
+       "type": "MCQ",
+       "text": {
+        "en": "What does the slogan 'fukoku kyohei' mean?",
+        "ta": "'ஃபுகோக்கு கியோஹெய்' என்ற முழக்கத்தின் பொருள் என்ன?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c7_q2_a1",
+         "text": {
+          "en": "Expel the foreigners",
+          "ta": "அயலாரை வெளியேற்று"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c7_q2_a2",
+         "text": {
+          "en": "Land to the peasant",
+          "ta": "உழவருக்கே நிலம்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c7_q2_a3",
+         "text": {
+          "en": "Rich country, strong army",
+          "ta": "செல்வ நாடு, வலிய படை"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c7_q2_a4",
+         "text": {
+          "en": "Science and democracy",
+          "ta": "அறிவியலும் மக்களாட்சியும்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "The Meiji government wanted to avoid being colonised.",
+        "ta": "குடியேற்ற நாடாவதைத் தவிர்க்க மெய்ஜி அரசு விரும்பியது."
+       }
+      },
+      {
+       "id": "wh11_c7_q3",
+       "type": "MCQ",
+       "text": {
+        "en": "Who is regarded as the founder of modern China?",
+        "ta": "நவீன சீனாவின் தந்தையாகக் கருதப்படுபவர் யார்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c7_q3_a1",
+         "text": {
+          "en": "Chiang Kai-shek",
+          "ta": "சியாங் கை-ஷேக்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c7_q3_a2",
+         "text": {
+          "en": "Sun Yat-sen",
+          "ta": "சன் யாட்-சென்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c7_q3_a3",
+         "text": {
+          "en": "Deng Xiaoping",
+          "ta": "டெங் சியோபிங்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c7_q3_a4",
+         "text": {
+          "en": "Liang Qichao",
+          "ta": "லியாங் கிச்சாவ்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "A republic was established in 1911 under Sun Yat-sen.",
+        "ta": "1911-இல் சன் யாட்-சென் தலைமையில் குடியரசு அமைந்தது."
+       }
+      },
+      {
+       "id": "wh11_c7_q4",
+       "type": "MCQ",
+       "text": {
+        "en": "On which group did Mao Zedong base his revolution?",
+        "ta": "மா சே-துங் தன் புரட்சியை எந்தப் பிரிவினரை அடிப்படையாகக் கொண்டு அமைத்தார்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c7_q4_a1",
+         "text": {
+          "en": "Peasants",
+          "ta": "உழவர்கள்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c7_q4_a2",
+         "text": {
+          "en": "City bankers",
+          "ta": "நகர வங்கியாளர்கள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c7_q4_a3",
+         "text": {
+          "en": "Foreign traders",
+          "ta": "அயல் வணிகர்கள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c7_q4_a4",
+         "text": {
+          "en": "Landlords",
+          "ta": "நிலக்கிழார்கள்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Other Marxists expected city workers to lead; Mao relied on peasants.",
+        "ta": "பிற மார்க்சியர் நகரத் தொழிலாளரை எதிர்பார்த்தனர்; மா உழவர்களை நம்பினார்."
+       }
+      },
+      {
+       "id": "wh11_c7_q5",
+       "type": "MCQ",
+       "text": {
+        "en": "Article 9 of Japan's post-war constitution:",
+        "ta": "ஜப்பானின் போருக்குப் பிந்தைய அரசியலமைப்பின் 9-ஆம் பிரிவு:"
+       },
+       "answers": [
+        {
+         "id": "wh11_c7_q5_a1",
+         "text": {
+          "en": "Creates the shogunate",
+          "ta": "ஷோகன் ஆட்சியை உருவாக்குகிறது"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c7_q5_a2",
+         "text": {
+          "en": "Bans political parties",
+          "ta": "அரசியல் கட்சிகளைத் தடை செய்கிறது"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c7_q5_a3",
+         "text": {
+          "en": "Ends compulsory schooling",
+          "ta": "கட்டாயக் கல்வியை நீக்குகிறது"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c7_q5_a4",
+         "text": {
+          "en": "Renounces war as state policy",
+          "ta": "அரசுக் கொள்கையாகப் போரைத் துறக்கிறது"
+         },
+         "correct": true
+        }
+       ],
+       "explanation": {
+        "en": "It is called the 'no war clause'.",
+        "ta": "இது 'போர் வேண்டாப் பிரிவு' எனப்படுகிறது."
+       }
+      },
+      {
+       "id": "wh11_c7_q6",
+       "type": "MCQ",
+       "text": {
+        "en": "Which policy did China adopt under Deng Xiaoping from 1978?",
+        "ta": "1978 முதல் டெங் சியோபிங் காலத்தில் சீனா பின்பற்றிய கொள்கை எது?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c7_q6_a1",
+         "text": {
+          "en": "Backyard steel furnaces",
+          "ta": "வீட்டுப்பின் எஃகு உலைகள்"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c7_q6_a2",
+         "text": {
+          "en": "Return of the Qing",
+          "ta": "சிங் வம்சத்தின் மீட்சி"
+         },
+         "correct": false
+        },
+        {
+         "id": "wh11_c7_q6_a3",
+         "text": {
+          "en": "A socialist market economy",
+          "ta": "சமதர்மச் சந்தைப் பொருளாதாரம்"
+         },
+         "correct": true
+        },
+        {
+         "id": "wh11_c7_q6_a4",
+         "text": {
+          "en": "Closing all foreign trade",
+          "ta": "அயல் வணிகம் முழுவதையும் நிறுத்தல்"
+         },
+         "correct": false
+        }
+       ],
+       "explanation": {
+        "en": "Market reforms came while the Party kept political control.",
+        "ta": "கட்சி அரசியல் கட்டுப்பாட்டைத் தக்கவைத்தபடியே சந்தைச் சீர்திருத்தம் வந்தது."
+       }
+      },
+      {
+       "id": "wh11_c7_q7",
+       "type": "SHORT",
+       "text": {
+        "en": "What conditions before 1868 helped Japan modernise quickly?",
+        "ta": "1868-க்கு முந்தைய எந்த நிலைமைகள் ஜப்பான் விரைவில் நவீனமாக உதவின?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c7_q7_a1",
+         "text": {
+          "en": "Long peace, land surveys giving stable revenue, large towns, a growing money economy and credit, and widespread reading and printing.",
+          "ta": "நீண்ட அமைதி, நிலையான வருவாய் தந்த நில அளவை, பெருநகரங்கள், வளரும் பணப் பொருளாதாரமும் கடன் முறையும், பரவலான வாசிப்பும் அச்சும்."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c7_q8",
+       "type": "SHORT",
+       "text": {
+        "en": "Why did the Guomindang fail while the Communists succeeded?",
+        "ta": "குவோமின்டாங் தோற்றதும் பொதுவுடைமையர் வென்றதும் ஏன்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c7_q8_a1",
+         "text": {
+          "en": "The Guomindang had a narrow urban base, ignored peasants and inequality and relied on military order. The Communists carried out land reform, built peasant support and fought Japan.",
+          "ta": "குவோமின்டாங்கின் நகர ஆதரவு குறுகியது; உழவர்களையும் ஏற்றத்தாழ்வையும் புறக்கணித்துப் படைக் கட்டுப்பாட்டை நம்பியது. பொதுவுடைமையர் நிலச் சீர்திருத்தம் செய்து, உழவர் ஆதரவு பெற்று, ஜப்பானை எதிர்த்தனர்."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c7_q9",
+       "type": "SHORT",
+       "text": {
+        "en": "How did Japan's industrialisation affect the environment, and how did people respond?",
+        "ta": "ஜப்பானின் தொழில்மயம் சூழலை எப்படிப் பாதித்தது? மக்கள் எவ்வாறு எதிர்வினையாற்றினர்?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c7_q9_a1",
+         "text": {
+          "en": "Unchecked growth polluted rivers and land, and later caused cadmium and mercury poisoning and air pollution. Protests led to action and strict environmental laws.",
+          "ta": "கட்டுப்பாடற்ற வளர்ச்சி ஆறுகளையும் நிலத்தையும் மாசுபடுத்தியது; பின்னர் காட்மியம், பாதரச நச்சும் காற்று மாசும் ஏற்பட்டன. மக்கள் போராட்டங்களால் நடவடிக்கையும் கடுமையான சூழல் சட்டங்களும் வந்தன."
+         },
+         "correct": true
+        }
+       ]
+      },
+      {
+       "id": "wh11_c7_q10",
+       "type": "SHORT",
+       "text": {
+        "en": "What helped South Korea's rapid economic growth?",
+        "ta": "தென் கொரியாவின் விரைவான பொருளாதார வளர்ச்சிக்கு உதவியவை எவை?"
+       },
+       "answers": [
+        {
+         "id": "wh11_c7_q10_a1",
+         "text": {
+          "en": "Export-oriented state plans, support for industry, a literate and skilled workforce, open technology adoption, investment and high savings.",
+          "ta": "ஏற்றுமதி நோக்கிய அரசுத் திட்டங்கள், தொழில்களுக்கு ஆதரவு, கல்வியறிவும் திறனும் கொண்ட தொழிலாளர், தொழில்நுட்பம் ஏற்பு, முதலீடு, உயர் சேமிப்பு."
+         },
+         "correct": true
+        }
+       ]
+      }
+     ],
+     "visuals": [
+      {
+       "id": "wh11_c7_v1",
+       "type": "COMPARISON",
+       "title": {
+        "en": "Japan and China",
+        "ta": "ஜப்பானும் சீனாவும்"
+       },
+       "columns": [
+        {
+         "id": "wh11_c7_v1_h1",
+         "title": {
+          "en": "Japan",
+          "ta": "ஜப்பான்"
+         }
+        },
+        {
+         "id": "wh11_c7_v1_h2",
+         "title": {
+          "en": "China",
+          "ta": "சீனா"
+         }
+        }
+       ],
+       "items": [
+        {
+         "id": "wh11_c7_v1_r1",
+         "title": {
+          "en": "Foreign challenge",
+          "ta": "அயல் சவால்"
+         },
+         "cells": [
+          {
+           "id": "wh11_c7_v1_r1c1",
+           "title": {
+            "en": "Perry's arrival, 1853",
+            "ta": "1853-இல் பெர்ரி வருகை"
+           }
+          },
+          {
+           "id": "wh11_c7_v1_r1c2",
+           "title": {
+            "en": "Opium War, 1839-42",
+            "ta": "அபினிப் போர், 1839-42"
+           }
+          }
+         ]
+        },
+        {
+         "id": "wh11_c7_v1_r2",
+         "title": {
+          "en": "Turning point",
+          "ta": "திருப்புமுனை"
+         },
+         "cells": [
+          {
+           "id": "wh11_c7_v1_r2c1",
+           "title": {
+            "en": "Meiji Restoration, 1868",
+            "ta": "மெய்ஜி மீட்சி, 1868"
+           }
+          },
+          {
+           "id": "wh11_c7_v1_r2c2",
+           "title": {
+            "en": "Republic 1911; People's Republic 1949",
+            "ta": "குடியரசு 1911; மக்கள் குடியரசு 1949"
+           }
+          }
+         ]
+        },
+        {
+         "id": "wh11_c7_v1_r3",
+         "title": {
+          "en": "Led by",
+          "ta": "வழிநடத்தியவர்"
+         },
+         "cells": [
+          {
+           "id": "wh11_c7_v1_r3c1",
+           "title": {
+            "en": "Elite-led government in the emperor's name",
+            "ta": "பேரரசர் பெயரில் மேட்டுக்குடி அரசு"
+           }
+          },
+          {
+           "id": "wh11_c7_v1_r3c2",
+           "title": {
+            "en": "Revolutionaries, later the Communist Party",
+            "ta": "புரட்சியாளர்கள், பின்னர் பொதுவுடைமைக் கட்சி"
+           }
+          }
+         ]
+        },
+        {
+         "id": "wh11_c7_v1_r4",
+         "title": {
+          "en": "Path",
+          "ta": "பாதை"
+         },
+         "cells": [
+          {
+           "id": "wh11_c7_v1_r4c1",
+           "title": {
+            "en": "Capitalism, then empire, defeat and recovery",
+            "ta": "முதலாளித்துவம், பேரரசு, தோல்வி, மீட்சி"
+           }
+          },
+          {
+           "id": "wh11_c7_v1_r4c2",
+           "title": {
+            "en": "Socialist planning, then market reforms",
+            "ta": "சமதர்மத் திட்டமிடல், பின்னர் சந்தைச் சீர்திருத்தம்"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "wh11_c7_v2",
+       "type": "TIMELINE",
+       "title": {
+        "en": "China: key events",
+        "ta": "சீனா: முக்கிய நிகழ்வுகள்"
+       },
+       "items": [
+        {
+         "id": "wh11_c7_v2_i1",
+         "label": {
+          "en": "1839-42",
+          "ta": "1839-42"
+         },
+         "title": {
+          "en": "First Opium War",
+          "ta": "முதல் அபினிப் போர்"
+         }
+        },
+        {
+         "id": "wh11_c7_v2_i2",
+         "label": {
+          "en": "1911",
+          "ta": "1911"
+         },
+         "title": {
+          "en": "Republic established",
+          "ta": "குடியரசு அமைதல்"
+         }
+        },
+        {
+         "id": "wh11_c7_v2_i3",
+         "label": {
+          "en": "1919",
+          "ta": "1919"
+         },
+         "title": {
+          "en": "May Fourth Movement",
+          "ta": "மே நான்கு இயக்கம்"
+         }
+        },
+        {
+         "id": "wh11_c7_v2_i4",
+         "label": {
+          "en": "1921",
+          "ta": "1921"
+         },
+         "title": {
+          "en": "Communist Party founded",
+          "ta": "பொதுவுடைமைக் கட்சி நிறுவுதல்"
+         }
+        },
+        {
+         "id": "wh11_c7_v2_i5",
+         "label": {
+          "en": "1934-35",
+          "ta": "1934-35"
+         },
+         "title": {
+          "en": "Long March",
+          "ta": "நெடும்பயணம்"
+         }
+        },
+        {
+         "id": "wh11_c7_v2_i6",
+         "label": {
+          "en": "1949",
+          "ta": "1949"
+         },
+         "title": {
+          "en": "People's Republic of China",
+          "ta": "சீன மக்கள் குடியரசு"
+         }
+        },
+        {
+         "id": "wh11_c7_v2_i7",
+         "label": {
+          "en": "1958",
+          "ta": "1958"
+         },
+         "title": {
+          "en": "Great Leap Forward",
+          "ta": "பெரும் பாய்ச்சல்"
+         }
+        },
+        {
+         "id": "wh11_c7_v2_i8",
+         "label": {
+          "en": "1978",
+          "ta": "1978"
+         },
+         "title": {
+          "en": "Reforms begin",
+          "ta": "சீர்திருத்தத் தொடக்கம்"
+         }
+        },
+        {
+         "id": "wh11_c7_v2_i9",
+         "label": {
+          "en": "1989",
+          "ta": "1989"
+         },
+         "title": {
+          "en": "Tiananmen protests repressed",
+          "ta": "தியனன்மன் போராட்ட ஒடுக்குமுறை"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wh11_c7_v3",
+       "type": "TIMELINE",
+       "title": {
+        "en": "Japan: key events",
+        "ta": "ஜப்பான்: முக்கிய நிகழ்வுகள்"
+       },
+       "items": [
+        {
+         "id": "wh11_c7_v3_i1",
+         "label": {
+          "en": "1603",
+          "ta": "1603"
+         },
+         "title": {
+          "en": "Tokugawa shogunate begins",
+          "ta": "டோகுகாவா ஷோகன் ஆட்சி தொடக்கம்"
+         }
+        },
+        {
+         "id": "wh11_c7_v3_i2",
+         "label": {
+          "en": "1854",
+          "ta": "1854"
+         },
+         "title": {
+          "en": "Treaty with the USA",
+          "ta": "அமெரிக்காவுடன் ஒப்பந்தம்"
+         }
+        },
+        {
+         "id": "wh11_c7_v3_i3",
+         "label": {
+          "en": "1868",
+          "ta": "1868"
+         },
+         "title": {
+          "en": "Meiji Restoration",
+          "ta": "மெய்ஜி மீட்சி"
+         }
+        },
+        {
+         "id": "wh11_c7_v3_i4",
+         "label": {
+          "en": "1889",
+          "ta": "1889"
+         },
+         "title": {
+          "en": "Meiji Constitution",
+          "ta": "மெய்ஜி அரசியலமைப்பு"
+         }
+        },
+        {
+         "id": "wh11_c7_v3_i5",
+         "label": {
+          "en": "1910",
+          "ta": "1910"
+         },
+         "title": {
+          "en": "Korea annexed",
+          "ta": "கொரியா இணைப்பு"
+         }
+        },
+        {
+         "id": "wh11_c7_v3_i6",
+         "label": {
+          "en": "1945",
+          "ta": "1945"
+         },
+         "title": {
+          "en": "Atom bombs and defeat",
+          "ta": "அணுகுண்டுகளும் தோல்வியும்"
+         }
+        },
+        {
+         "id": "wh11_c7_v3_i7",
+         "label": {
+          "en": "1964",
+          "ta": "1964"
+         },
+         "title": {
+          "en": "Tokyo Olympics and bullet train",
+          "ta": "டோக்கியோ ஒலிம்பிக், புல்லட் தொடர்வண்டி"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

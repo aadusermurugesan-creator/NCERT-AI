@@ -57,7 +57,9 @@ class MigrationTest {
             assertEquals(1, audio.observePlaylistItems().first().size)
             audio.removePlaylist(playlist)
             assertEquals(emptyList<Any>(), audio.observePlaylistItems().first())
-            assertEquals(4, database.openHelper.readableDatabase.version)
+            assertEquals(5, database.openHelper.readableDatabase.version)
+            // The tables added in version 5 exist and are empty until a pack is imported.
+            assertEquals(0, database.contentDao().observeVisualCount("c1").first())
             // Data from before cloud sync is queued for upload (the note was added above).
             val queued = dao.pendingChanges().map { it.type to it.itemId }.toSet()
             assertEquals(setOf("bookmark" to "t1", "progress" to "t1"), queued)
