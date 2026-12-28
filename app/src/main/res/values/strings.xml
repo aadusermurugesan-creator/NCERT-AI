@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">NCERT Pathshala AI</string>
+    <string name="tagline">Learn. Practice. Listen. Revise. Succeed.</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_learn">Learn</string>
+    <string name="nav_listen">Listen</string>
+    <string name="nav_practice">Practice</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="home_welcome">Welcome</string>
+    <string name="home_classes_title">Classes 6 to 12</string>
+    <string name="home_subjects_title">Subjects</string>
+    <string name="home_foundation_notice">This is an early foundation version. Lessons, audio and practice tests are not available yet.</string>
+    <string name="home_open_learn">Go to Learn</string>
+
+    <string name="learn_later">Lessons are not available yet. They arrive in a later phase (Phases 4 and 5).</string>
+    <string name="listen_later">Audio learning is not available yet. It arrives in a later phase (Phase 7).</string>
+    <string name="practice_later">Practice tests are not available yet. They arrive in a later phase (Phase 8).</string>
+    <string name="profile_later">Sign-in and student profile are not available yet. They arrive in a later phase (Phase 3).</string>
+
+    <string name="area_mathematics">Mathematics</string>
+    <string name="area_science">Science</string>
+    <string name="area_social_science">Social Science</string>
+
+    <string name="subject_arithmetic">Arithmetic</string>
+    <string name="subject_algebra">Algebra</string>
+    <string name="subject_geometry">Geometry</string>
+    <string name="subject_statistics">Statistics</string>
+    <string name="subject_physics">Physics</string>
+    <string name="subject_chemistry">Chemistry</string>
+    <string name="subject_biology">Biology</string>
+    <string name="subject_history">History</string>
+    <string name="subject_geography">Geography</string>
+    <string name="subject_civics">Civics</string>
+    <string name="subject_economics">Economics</string>
+</resources>

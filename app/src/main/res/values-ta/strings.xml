@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Draft Tamil translation: needs review by a native Tamil reader before release. -->
+<resources>
+    <string name="tagline">கற்க. பயிற்சி செய்க. கேட்க. மீள்பார்க்க. வெல்க.</string>
+
+    <string name="nav_home">முகப்பு</string>
+    <string name="nav_learn">கற்றல்</string>
+    <string name="nav_listen">கேட்டல்</string>
+    <string name="nav_practice">பயிற்சி</string>
+    <string name="nav_profile">சுயவிவரம்</string>
+
+    <string name="home_welcome">நல்வரவு</string>
+    <string name="home_classes_title">6 முதல் 12 வரை வகுப்புகள்</string>
+    <string name="home_subjects_title">பாடங்கள்</string>
+    <string name="home_foundation_notice">இது ஆரம்பக்கட்ட அடித்தளப் பதிப்பு. பாடங்கள், ஒலிப்பாடங்கள், பயிற்சித் தேர்வுகள் இன்னும் கிடைக்கவில்லை.</string>
+    <string name="home_open_learn">கற்றல் பக்கத்துக்குச் செல்</string>
+
+    <string name="learn_later">பாடங்கள் இன்னும் கிடைக்கவில்லை. அவை பின்வரும் கட்டத்தில் (கட்டங்கள் 4, 5) வரும்.</string>
+    <string name="listen_later">ஒலிவழிக் கற்றல் இன்னும் கிடைக்கவில்லை. அது பின்வரும் கட்டத்தில் (கட்டம் 7) வரும்.</string>
+    <string name="practice_later">பயிற்சித் தேர்வுகள் இன்னும் கிடைக்கவில்லை. அவை பின்வரும் கட்டத்தில் (கட்டம் 8) வரும்.</string>
+    <string name="profile_later">உள்நுழைவும் மாணவர் சுயவிவரமும் இன்னும் கிடைக்கவில்லை. அவை பின்வரும் கட்டத்தில் (கட்டம் 3) வரும்.</string>
+
+    <string name="area_mathematics">கணிதம்</string>
+    <string name="area_science">அறிவியல்</string>
+    <string name="area_social_science">சமூக அறிவியல்</string>
+
+    <string name="subject_arithmetic">எண்கணிதம்</string>
+    <string name="subject_algebra">இயற்கணிதம்</string>
+    <string name="subject_geometry">வடிவியல்</string>
+    <string name="subject_statistics">புள்ளியியல்</string>
+    <string name="subject_physics">இயற்பியல்</string>
+    <string name="subject_chemistry">வேதியியல்</string>
+    <string name="subject_biology">உயிரியல்</string>
+    <string name="subject_history">வரலாறு</string>
+    <string name="subject_geography">புவியியல்</string>
+    <string name="subject_civics">குடிமையியல்</string>
+    <string name="subject_economics">பொருளியல்</string>
+</resources>

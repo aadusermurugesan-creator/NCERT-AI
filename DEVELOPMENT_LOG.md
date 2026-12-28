@@ -1,0 +1,34 @@
+# Development log
+
+## 2026-12-28: Phase 1
+
+### Analysis
+- No existing code or workspace was supplied; a new project was created.
+- Available: JDK 21, system Gradle 8.14.9. Not available: Android SDK, Android Studio, Android package repositories.
+- Gradle wrapper generated offline for 9.5.1. The wrapper JAR checksum (from 8.14.9) and the distribution checksum match gradle.org/release-checksums.
+
+### Design decisions
+- AGP built-in Kotlin, so the `kotlin-android` plugin is not applied.
+- Stable Kotlin 2.4.21 instead of 2.5.0, because Hilt's metadata reader is reported to stop at 2.4.0 (google/dagger issue 5415).
+- AGP 9.3 line instead of 9.5, to stay within Kotlin 2.4.21's documented AGP and Gradle range.
+- compileSdk 37.1 is required by Compose 1.13. minSdk 24 is required by Navigation 2.10.
+- No core-ktx, icon library, Room, Retrofit or Firebase: Phase 1 does not use them.
+- String routes are enough for five tabs, so no serialization plugin.
+
+### Version verification (from published pages; no dependency was downloaded or resolved)
+| Item | Version | Checked against | Confidence |
+|---|---|---|---|
+| AGP | 9.3.3 (raised from 9.3.1 after QA; see D1) | developer.android.com: AGP release notes and API level table | Documented |
+| Gradle | 9.5.1 | AGP 9.3 requires 9.5.0+; checksum on gradle.org | Documented |
+| Kotlin / Compose compiler plugin | 2.4.21 | kotlinlang.org releases and compatibility table (Gradle to 9.7.0, AGP to 9.3.1) | Documented |
+| compileSdk | 37.1 | Compose UI release notes; package `platforms;android-37.1` seen only in a third-party pull request | Partly |
+| Compose BOM | 2026.12.00 | Shown on the official BOM page. Its mapping to Compose 1.13.1 / Material 3 1.5.0 could **not** be read | Partly |
+| KSP | 2.3.13 | github.com/google/ksp releases. No compatibility matrix for this Kotlin/AGP pair | Partly |
+| Hilt | 2.61 | dagger.dev setup page | Partly: no statement on Kotlin 2.4.21 |
+| androidx.hilt | 1.4.0 | AndroidX release notes | Documented |
+| Activity, Lifecycle, Navigation, SplashScreen, test libraries | see catalog | AndroidX stable channel and release notes | Documented as released |
+| Coroutines | 1.11.0 | GitHub releases | Documented as released |
+| JUnit | 4.13.2 | Present in the local Gradle distribution | Known |
+| GitHub actions | checkout v7, setup-java v6, setup-gradle v6, upload-artifact v7, emulator-runner v2 | Each action's README | Documented |
+
+Not verified: whether these versions resolve and work **together**. Only a real build can show that.

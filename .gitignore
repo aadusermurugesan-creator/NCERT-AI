@@ -1,0 +1,15 @@
+*.iml
+.gradle/
+.idea/
+.kotlin/
+.vscode/
+build/
+local.properties
+captures/
+.DS_Store
+# Signing material and secrets must never be committed
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+.env
