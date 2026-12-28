@@ -13,3 +13,8 @@ captures/
 keystore.properties
 google-services.json
 .env
+firebase-appcheck.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+node_modules/
+*-debug.log

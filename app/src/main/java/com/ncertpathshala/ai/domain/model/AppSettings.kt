@@ -16,4 +16,6 @@ data class AppSettings(
     val playbackSpeed: Float = 1f,
     val bookmarkedTopicIds: Set<String> = emptySet(),
     val lastPosition: StudyPosition? = null,
+    /** The account whose data is currently on this device, or null for a guest. */
+    val accountUid: String? = null,
 )

@@ -5,6 +5,12 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
+// Firebase is optional: without the config file the app builds and reports that
+// sign-in is not configured.
+if (file("google-services.json").exists()) {
+    apply(plugin = libs.plugins.google.services.get().pluginId)
+}
+
 android {
     namespace = "com.ncertpathshala.ai"
 
@@ -62,6 +68,15 @@ dependencies {
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.compose.material3)
     implementation(libs.coroutines.android)
+
+    val firebaseBom = platform(libs.firebase.bom)
+    implementation(firebaseBom)
+    androidTestImplementation(firebaseBom)
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.coroutines.play.services)
+    debugImplementation(libs.firebase.appcheck.debug)
+    releaseImplementation(libs.firebase.appcheck.playintegrity)
 
     implementation(libs.hilt.android)
     implementation(libs.androidx.hilt.viewmodel.compose)

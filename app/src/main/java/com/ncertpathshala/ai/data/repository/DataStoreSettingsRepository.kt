@@ -38,6 +38,7 @@ private object Keys {
     val BOOKMARKS = stringSetPreferencesKey("bookmarked_topics")
     val LAST_CLASS = intPreferencesKey("last_class")
     val LAST_SUBJECT = stringPreferencesKey("last_subject")
+    val ACCOUNT_UID = stringPreferencesKey("account_uid")
 }
 
 /** Stores [AppSettings] in Preferences DataStore. */
@@ -75,6 +76,7 @@ class DataStoreSettingsRepository @Inject constructor(
             } else {
                 null
             },
+            accountUid = this[Keys.ACCOUNT_UID],
         )
     }
 
@@ -91,6 +93,8 @@ class DataStoreSettingsRepository @Inject constructor(
         } else {
             this[Keys.PREFERRED_CLASS] = preferredClass
         }
+        val accountUid = settings.accountUid
+        if (accountUid == null) remove(Keys.ACCOUNT_UID) else this[Keys.ACCOUNT_UID] = accountUid
         val position = settings.lastPosition
         if (position == null) {
             remove(Keys.LAST_CLASS)

@@ -28,6 +28,7 @@ import com.ncertpathshala.ai.R
 import com.ncertpathshala.ai.core.common.LoadingState
 import com.ncertpathshala.ai.domain.model.AppSettings
 import com.ncertpathshala.ai.feature.onboarding.OnboardingScreen
+import com.ncertpathshala.ai.feature.profile.AccountUiState
 
 /** Root layout: onboarding on first launch, then bottom navigation and the graph. */
 @Composable
@@ -37,6 +38,9 @@ fun PathshalaApp(
     saveFailed: Boolean,
     onSaveFailureShown: () -> Unit,
     onUpdateSettings: ((AppSettings) -> AppSettings) -> Unit,
+    account: AccountUiState,
+    onSignOut: () -> Unit,
+    onRetrySync: () -> Unit,
 ) {
     // The tag lets UI tests confirm which theme is applied.
     Surface(modifier = Modifier.fillMaxSize().testTag(if (darkTheme) "theme_dark" else "theme_light")) {
@@ -47,7 +51,15 @@ fun PathshalaApp(
                 modifier = Modifier.safeDrawingPadding(),
             )
 
-            else -> MainScaffold(settings, saveFailed, onSaveFailureShown, onUpdateSettings)
+            else -> MainScaffold(
+                settings = settings,
+                saveFailed = saveFailed,
+                onSaveFailureShown = onSaveFailureShown,
+                onUpdateSettings = onUpdateSettings,
+                account = account,
+                onSignOut = onSignOut,
+                onRetrySync = onRetrySync,
+            )
         }
     }
 }
@@ -59,9 +71,13 @@ private fun MainScaffold(
     saveFailed: Boolean,
     onSaveFailureShown: () -> Unit,
     onUpdateSettings: ((AppSettings) -> AppSettings) -> Unit,
+    account: AccountUiState,
+    onSignOut: () -> Unit,
+    onRetrySync: () -> Unit,
     navController: NavHostController = rememberNavController(),
 ) {
     val settingsState = rememberUpdatedState(settings)
+    val accountState = rememberUpdatedState(account)
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     var selectedTab by rememberSaveable { mutableStateOf(TopLevelDestination.HOME.route) }
@@ -104,6 +120,9 @@ private fun MainScaffold(
                 navController = navController,
                 settingsState = settingsState,
                 onUpdateSettings = onUpdateSettings,
+                accountState = accountState,
+                onSignOut = onSignOut,
+                onRetrySync = onRetrySync,
                 onOpenTab = { destination ->
                     navController.openTab(destination, reselected = false)
                     // openTab restores the tab's saved screens. A button that names a tab must

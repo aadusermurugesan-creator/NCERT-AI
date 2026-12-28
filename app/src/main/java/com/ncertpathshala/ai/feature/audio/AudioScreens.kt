@@ -16,6 +16,7 @@ import com.ncertpathshala.ai.core.common.EmptyState
 import com.ncertpathshala.ai.core.common.ScreenColumn
 import com.ncertpathshala.ai.core.common.SecondaryButton
 import com.ncertpathshala.ai.core.common.SectionCard
+import com.ncertpathshala.ai.domain.model.ProfileLimits
 
 private val audioTypes = listOf(
     R.string.audio_type_1,
@@ -28,8 +29,6 @@ private val audioTypes = listOf(
     R.string.audio_type_8,
     R.string.audio_type_9,
 )
-
-private val playbackSpeeds = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
 
 @Composable
 fun ListenScreen(onOpenPlayer: () -> Unit, onOpenDownloads: () -> Unit) {
@@ -67,7 +66,7 @@ fun PlayerScreen(speed: Float, onSpeedSelected: (Float) -> Unit, onBack: () -> U
         }
         SectionCard(stringResource(R.string.player_speed)) {
             ChipGroup(
-                options = playbackSpeeds,
+                options = ProfileLimits.PLAYBACK_SPEEDS,
                 selected = speed,
                 label = { stringResource(R.string.player_speed_value, it.toString().removeSuffix(".0")) },
                 tag = { "speed_$it" },

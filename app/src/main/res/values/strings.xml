@@ -35,7 +35,7 @@
     <string name="onboarding_title_2">Tamil and English</string>
     <string name="onboarding_body_2">You can change the language and theme at any time in Settings.</string>
     <string name="onboarding_title_3">An early version</string>
-    <string name="onboarding_body_3">Lessons, audio, sign-in and the AI assistant are coming soon. Sample screens are clearly marked.</string>
+    <string name="onboarding_body_3">Lessons, audio and the AI assistant are coming soon. Sample screens are clearly marked.</string>
     <string name="onboarding_step">Step %1$d of %2$d</string>
     <string name="onboarding_start">Get started</string>
 
@@ -50,7 +50,17 @@
     <string name="auth_show_password">Show password</string>
     <string name="auth_hide_password">Hide password</string>
     <string name="auth_send_reset">Send reset link</string>
-    <string name="auth_unavailable">Accounts are coming soon. Nothing was sent or saved.</string>
+    <string name="auth_not_configured">Sign-in is not configured in this build. Nothing will be sent or saved.</string>
+    <string name="auth_working">Please wait…</string>
+    <string name="auth_reset_sent">If an account exists for this email, a reset link has been sent. Check your inbox and spam folder.</string>
+    <string name="auth_error_credentials">The email or password is incorrect.</string>
+    <string name="auth_error_email_in_use">An account already exists for this email. Sign in or reset the password.</string>
+    <string name="auth_error_weak_password">This password does not meet the requirements. Choose a stronger one.</string>
+    <string name="auth_error_disabled">This account has been disabled.</string>
+    <string name="auth_error_too_many">Too many attempts. Wait a while and try again.</string>
+    <string name="auth_error_network">No connection. Check your internet and try again.</string>
+    <string name="auth_error_not_enabled">Email sign-in is turned off for this app.</string>
+    <string name="auth_error_unknown">The request failed. Try again.</string>
     <string name="error_name_required">Enter your name.</string>
     <string name="error_email_invalid">Enter a valid email address.</string>
     <string name="error_password_short">Use at least %1$d characters.</string>
@@ -62,6 +72,13 @@
     <string name="profile_name_label">Your name (optional)</string>
     <string name="profile_class_label">My class</string>
     <string name="profile_saved">Saved on this device.</string>
+    <string name="profile_account_title">My account</string>
+    <string name="profile_signed_in_as">Signed in as %1$s</string>
+    <string name="profile_sync_running">Saving your profile to your account…</string>
+    <string name="profile_sync_done">Your profile is saved to your account.</string>
+    <string name="profile_sync_failed">Your profile could not reach your account. It is kept on this device.</string>
+    <string name="profile_sign_out_note">Signing out removes your name, class, study position and bookmarks from this device.</string>
+    <string name="profile_sign_out">Sign out</string>
 
     <!-- Dashboard -->
     <string name="home_welcome">Welcome</string>

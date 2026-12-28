@@ -1,0 +1,35 @@
+rules_version = '2';
+
+// Everything is denied unless allowed below.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // One profile document per student, named after their Authentication uid.
+    match /users/{userId} {
+      allow get, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidProfile(request.resource.data);
+      // No "list": nobody can query other people's profiles.
+    }
+  }
+
+  function isOwner(userId) {
+    return request.auth != null && request.auth.uid == userId;
+  }
+
+  // Keep in step with ProfileDocument.kt and ProfileLimits in the app.
+  function isValidProfile(data) {
+    return data.keys().hasOnly([
+          'name', 'language', 'preferredClass', 'dailyTargetMinutes', 'playbackSpeed', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'name', 'language', 'dailyTargetMinutes', 'playbackSpeed', 'updatedAt'
+        ])
+        && data.name is string && data.name.size() <= 40
+        && data.language in ['system', 'en', 'ta']
+        && (!('preferredClass' in data)
+          || (data.preferredClass is int && data.preferredClass >= 6 && data.preferredClass <= 12))
+        && data.dailyTargetMinutes is int && data.dailyTargetMinutes in [15, 30, 45, 60]
+        && data.playbackSpeed is number
+        && data.playbackSpeed >= 0.75 && data.playbackSpeed <= 2
+        && data.updatedAt == request.time;
+  }
+}

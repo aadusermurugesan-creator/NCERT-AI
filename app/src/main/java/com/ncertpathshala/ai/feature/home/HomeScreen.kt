@@ -16,9 +16,8 @@ import com.ncertpathshala.ai.core.navigation.Routes
 import com.ncertpathshala.ai.core.navigation.TopLevelDestination
 import com.ncertpathshala.ai.domain.model.AppSettings
 import com.ncertpathshala.ai.domain.model.Curriculum
+import com.ncertpathshala.ai.domain.model.ProfileLimits
 import com.ncertpathshala.ai.domain.model.SubjectArea
-
-private val targetOptions = listOf(15, 30, 45, 60)
 
 /** Where the dashboard can lead. */
 class HomeActions(
@@ -58,7 +57,7 @@ fun HomeRoute(
 private fun DailyTarget(selected: Int, onSelect: (Int) -> Unit) {
     SectionCard(stringResource(R.string.home_target_title)) {
         ChipGroup(
-            options = targetOptions,
+            options = ProfileLimits.DAILY_TARGETS,
             selected = selected,
             label = { stringResource(R.string.home_target_minutes, it) },
             tag = { "target_$it" },

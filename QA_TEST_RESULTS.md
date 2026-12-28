@@ -1,5 +1,38 @@
 # QA test results
 
+## Phase 2: passed (reported by the user)
+The development agent did not observe these runs. The "not executed" sections further down record the state before them.
+
+| Check | Result |
+|---|---|
+| Android CI run #2 (branch phase2) | PASS (green) |
+| Phone: language persists after restart | PASS |
+| Phone: light and dark themes | PASS |
+| Phone: all tabs and Back | PASS |
+| Phone: Tamil at the largest font size | PASS |
+
+## Phase 3: development agent checks
+| Check | Result |
+|---|---|
+| ProfileSyncTest, AuthErrorsTest, InputValidationTest (14 tests), compiled with Kotlin 2.0.21 outside Gradle | PASS (not a Gradle run) |
+| AuthViewModel and AccountViewModel type-check against stubbed AndroidX/Hilt types | PASS (stubs only) |
+| No syntax errors reported for `app/src` (Android and Firebase types unresolved) | PASS (syntax only) |
+| English and Tamil: 189 keys and placeholders match; no missing or unused string; XML, YAML and JSON parse | PASS (static) |
+| Auth emulator, REST only: wrong password and unknown user both return INVALID_LOGIN_CREDENTIALS with protection on; reset for an unknown address succeeds; reset code is listed by the emulator | PASS (does not exercise app code) |
+| Firestore rules tests | BLOCKED here (emulator download not permitted); JavaScript syntax check only |
+| Gradle build, lint, instrumented tests, account tests | BLOCKED here; run in CI |
+| Live Firebase project | BLOCKED (not created yet) |
+
+### Manual checks for Phase 3
+1. Without the config file: Profile, Sign in shows "not configured" and nothing is sent.
+2. Register with a new email; the Profile screen shows it and says the profile is saved.
+3. Firebase console: `users/{uid}` holds name, language, class, target and speed.
+4. Sign out; name, class and bookmarks disappear from the device.
+5. Sign in again; name, class, target, speed and language return.
+6. Wrong password, existing email and airplane mode show a clear message, in Tamil too.
+7. Forgot password: the email arrives and the new password works.
+8. Close the app fully and reopen: still signed in.
+
 ## Phase 1: passed (CI)
 CI run #1 (commit 2ce00dd, branch phase1): build, unit tests, lint and instrumented tests on API 24, 34 and 36 succeeded.
 

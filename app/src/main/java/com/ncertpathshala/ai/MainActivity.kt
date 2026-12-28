@@ -15,6 +15,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ncertpathshala.ai.core.navigation.PathshalaApp
 import com.ncertpathshala.ai.core.theme.PathshalaTheme
 import com.ncertpathshala.ai.domain.model.ThemeMode
+import com.ncertpathshala.ai.feature.profile.AccountViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 /**
@@ -24,17 +25,21 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     private val appViewModel: AppViewModel by viewModels()
+    private val accountViewModel: AccountViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Must be called before super.onCreate to hand over from the splash theme.
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
+        // A language change recreates the activity; this also starts the profile sync.
+        accountViewModel.onLanguageMayHaveChanged()
         // Holding the splash avoids a flash of the wrong theme or screen.
         splashScreen.setKeepOnScreenCondition { appViewModel.settings.value == null }
         enableEdgeToEdge()
         setContent {
             val settings by appViewModel.settings.collectAsStateWithLifecycle()
             val saveFailed by appViewModel.saveFailed.collectAsStateWithLifecycle()
+            val account by accountViewModel.state.collectAsStateWithLifecycle()
             val darkTheme = when (settings?.themeMode) {
                 ThemeMode.LIGHT -> false
                 ThemeMode.DARK -> true
@@ -58,6 +63,9 @@ class MainActivity : AppCompatActivity() {
                     saveFailed = saveFailed,
                     onSaveFailureShown = appViewModel::onSaveFailureShown,
                     onUpdateSettings = appViewModel::update,
+                    account = account,
+                    onSignOut = accountViewModel::signOut,
+                    onRetrySync = accountViewModel::retrySync,
                 )
             }
         }

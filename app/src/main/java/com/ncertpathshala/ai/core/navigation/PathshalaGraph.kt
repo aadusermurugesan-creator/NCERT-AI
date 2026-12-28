@@ -3,7 +3,10 @@ package com.ncertpathshala.ai.core.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -15,6 +18,7 @@ import com.ncertpathshala.ai.core.common.ScreenColumn
 import com.ncertpathshala.ai.data.sample.SampleContent
 import com.ncertpathshala.ai.data.sample.Score
 import com.ncertpathshala.ai.domain.model.AppSettings
+import com.ncertpathshala.ai.domain.model.AuthState
 import com.ncertpathshala.ai.domain.model.StudyPosition
 import com.ncertpathshala.ai.domain.model.Subject
 import com.ncertpathshala.ai.domain.model.SubjectArea
@@ -22,6 +26,7 @@ import com.ncertpathshala.ai.feature.ai.AiAssistantScreen
 import com.ncertpathshala.ai.feature.analytics.AnalyticsScreen
 import com.ncertpathshala.ai.feature.audio.ListenScreen
 import com.ncertpathshala.ai.feature.audio.PlayerScreen
+import com.ncertpathshala.ai.feature.auth.AuthViewModel
 import com.ncertpathshala.ai.feature.auth.ForgotPasswordScreen
 import com.ncertpathshala.ai.feature.auth.LoginScreen
 import com.ncertpathshala.ai.feature.auth.RegistrationScreen
@@ -38,6 +43,7 @@ import com.ncertpathshala.ai.feature.practice.MockExamScreen
 import com.ncertpathshala.ai.feature.practice.MockTestScreen
 import com.ncertpathshala.ai.feature.practice.PracticeScreen
 import com.ncertpathshala.ai.feature.practice.PreviousYearQuestionsScreen
+import com.ncertpathshala.ai.feature.profile.AccountUiState
 import com.ncertpathshala.ai.feature.profile.BookmarksScreen
 import com.ncertpathshala.ai.feature.profile.DownloadsScreen
 import com.ncertpathshala.ai.feature.profile.ProfileScreen
@@ -50,6 +56,9 @@ internal fun NavGraphBuilder.pathshalaGraph(
     // Read through State: NavHost keeps this builder, so a plain value would go stale.
     settingsState: State<AppSettings>,
     onUpdateSettings: ((AppSettings) -> AppSettings) -> Unit,
+    accountState: State<AccountUiState>,
+    onSignOut: () -> Unit,
+    onRetrySync: () -> Unit,
     onOpenTab: (TopLevelDestination) -> Unit,
 ) {
     val open: (String) -> Unit = { route -> navController.navigate(route) { launchSingleTop = true } }
@@ -82,18 +91,56 @@ internal fun NavGraphBuilder.pathshalaGraph(
     }
     composable(TopLevelDestination.PRACTICE.route) { PracticeScreen(onOpen = open) }
     composable(TopLevelDestination.PROFILE.route) {
-        ProfileScreen(settings = settingsState.value, onUpdateSettings = onUpdateSettings, onOpen = open)
+        ProfileScreen(
+            settings = settingsState.value,
+            account = accountState.value,
+            onUpdateSettings = onUpdateSettings,
+            onSignOut = onSignOut,
+            onRetrySync = onRetrySync,
+            onOpen = open,
+        )
     }
 
+    // After signing in or registering, return to the screen that opened the forms.
+    val leaveSignIn: () -> Unit = {
+        if (!navController.popBackStack(Routes.LOGIN, inclusive = true)) {
+            navController.popBackStack(Routes.REGISTER, inclusive = true)
+        }
+    }
     composable(Routes.LOGIN) {
+        val viewModel: AuthViewModel = hiltViewModel()
+        val form by viewModel.form.collectAsStateWithLifecycle()
+        LaunchedEffect(form.succeeded) { if (form.succeeded) leaveSignIn() }
         LoginScreen(
+            configured = accountState.value.auth != AuthState.NotConfigured,
+            form = form,
+            onSubmit = viewModel::signIn,
             onBack = back,
             onRegister = { open(Routes.REGISTER) },
             onForgotPassword = { open(Routes.FORGOT_PASSWORD) },
         )
     }
-    composable(Routes.REGISTER) { RegistrationScreen(onBack = back) }
-    composable(Routes.FORGOT_PASSWORD) { ForgotPasswordScreen(onBack = back) }
+    composable(Routes.REGISTER) {
+        val viewModel: AuthViewModel = hiltViewModel()
+        val form by viewModel.form.collectAsStateWithLifecycle()
+        LaunchedEffect(form.succeeded) { if (form.succeeded) leaveSignIn() }
+        RegistrationScreen(
+            configured = accountState.value.auth != AuthState.NotConfigured,
+            form = form,
+            onSubmit = viewModel::register,
+            onBack = back,
+        )
+    }
+    composable(Routes.FORGOT_PASSWORD) {
+        val viewModel: AuthViewModel = hiltViewModel()
+        val form by viewModel.form.collectAsStateWithLifecycle()
+        ForgotPasswordScreen(
+            configured = accountState.value.auth != AuthState.NotConfigured,
+            form = form,
+            onSubmit = viewModel::sendPasswordReset,
+            onBack = back,
+        )
+    }
 
     composable(Routes.AREA_CLASSES) { entry ->
         val area = SubjectArea.entries.firstOrNull { it.name == entry.arguments?.getString("area") }

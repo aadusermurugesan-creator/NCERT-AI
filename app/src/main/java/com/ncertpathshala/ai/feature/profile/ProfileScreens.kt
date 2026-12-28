@@ -21,24 +21,34 @@ import com.ncertpathshala.ai.core.common.SectionCard
 import com.ncertpathshala.ai.core.navigation.Routes
 import com.ncertpathshala.ai.data.sample.SampleContent
 import com.ncertpathshala.ai.domain.model.AppSettings
+import com.ncertpathshala.ai.domain.model.AuthState
+import com.ncertpathshala.ai.domain.model.ProfileLimits
+import com.ncertpathshala.ai.domain.model.SyncStatus
 import com.ncertpathshala.ai.feature.home.CurriculumContent
 
-private const val MAX_NAME_LENGTH = 40
-
-/** Student profile kept on this device until accounts exist. */
+/** Student profile and preferences, synced to the account when signed in. */
 @Composable
 fun ProfileScreen(
     settings: AppSettings,
+    account: AccountUiState,
     onUpdateSettings: ((AppSettings) -> AppSettings) -> Unit,
+    onSignOut: () -> Unit,
+    onRetrySync: () -> Unit,
     onOpen: (String) -> Unit,
 ) {
-    var name by rememberSaveable { mutableStateOf(settings.studentName) }
+    // Keyed on the stored name so that a profile loaded from the account is shown.
+    var name by rememberSaveable(settings.studentName) { mutableStateOf(settings.studentName) }
+    val signedIn = account.auth as? AuthState.SignedIn
 
     ScreenColumn(stringResource(R.string.nav_profile), "screen_profile") {
-        Text(stringResource(R.string.profile_not_signed_in))
+        if (signedIn == null) {
+            Text(stringResource(R.string.profile_not_signed_in))
+        } else {
+            AccountCard(signedIn.email, account.sync, onSignOut, onRetrySync)
+        }
         OutlinedTextField(
             value = name,
-            onValueChange = { name = it.take(MAX_NAME_LENGTH) },
+            onValueChange = { name = it.take(ProfileLimits.MAX_NAME_LENGTH) },
             label = { Text(stringResource(R.string.profile_name_label)) },
             singleLine = true,
             modifier = Modifier.testTag("profile_name"),
@@ -63,20 +73,58 @@ fun ProfileScreen(
                 )
             }
         }
-        listOf(
+        val accountLinks = if (signedIn == null) {
+            listOf(Routes.LOGIN to R.string.auth_login_title, Routes.REGISTER to R.string.auth_register_title)
+        } else {
+            emptyList()
+        }
+        (listOf(
             Routes.SETTINGS to R.string.settings_title,
             Routes.BOOKMARKS to R.string.bookmarks_title,
             Routes.DOWNLOADS to R.string.downloads_title,
             Routes.ANALYTICS to R.string.analytics_title,
-            Routes.LOGIN to R.string.auth_login_title,
-            Routes.REGISTER to R.string.auth_register_title,
-        ).forEach { (route, label) ->
+        ) + accountLinks).forEach { (route, label) ->
             SecondaryButton(
                 text = stringResource(label),
                 onClick = { onOpen(route) },
                 modifier = Modifier.testTag("profile_$route"),
             )
         }
+    }
+}
+
+@Composable
+private fun AccountCard(
+    email: String,
+    sync: SyncStatus,
+    onSignOut: () -> Unit,
+    onRetrySync: () -> Unit,
+) {
+    SectionCard(stringResource(R.string.profile_account_title)) {
+        Text(
+            stringResource(R.string.profile_signed_in_as, email),
+            modifier = Modifier.testTag("profile_email"),
+        )
+        val statusRes = when (sync) {
+            SyncStatus.IDLE -> null
+            SyncStatus.SYNCING -> R.string.profile_sync_running
+            SyncStatus.SYNCED -> R.string.profile_sync_done
+            SyncStatus.FAILED -> R.string.profile_sync_failed
+        }
+        if (statusRes != null) Text(stringResource(statusRes))
+        if (sync == SyncStatus.FAILED) {
+            SecondaryButton(
+                text = stringResource(R.string.action_retry),
+                onClick = onRetrySync,
+                modifier = Modifier.testTag("profile_sync_retry"),
+            )
+        }
+        Text(stringResource(R.string.profile_sign_out_note))
+        SecondaryButton(
+            text = stringResource(R.string.profile_sign_out),
+            onClick = onSignOut,
+            modifier = Modifier.testTag("profile_sign_out"),
+        )
     }
 }
 

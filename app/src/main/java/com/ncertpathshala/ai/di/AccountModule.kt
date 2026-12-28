@@ -1,0 +1,49 @@
+package com.ncertpathshala.ai.di
+
+import android.content.Context
+import com.google.firebase.FirebaseApp
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.ncertpathshala.ai.data.remote.FirebaseAuthRepository
+import com.ncertpathshala.ai.data.remote.FirestoreProfileRepository
+import com.ncertpathshala.ai.data.remote.UnconfiguredAuthRepository
+import com.ncertpathshala.ai.data.remote.UnconfiguredProfileRepository
+import com.ncertpathshala.ai.data.repository.AppCompatLanguageStore
+import com.ncertpathshala.ai.domain.repository.AuthRepository
+import com.ncertpathshala.ai.domain.repository.LanguageStore
+import com.ncertpathshala.ai.domain.repository.ProfileRepository
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+/** Chooses real or unconfigured account services for this build. */
+@Module
+@InstallIn(SingletonComponent::class)
+object AccountModule {
+    @Provides
+    @Singleton
+    fun authRepository(@ApplicationContext context: Context): AuthRepository =
+        if (isFirebaseConfigured(context)) {
+            FirebaseAuthRepository(FirebaseAuth.getInstance())
+        } else {
+            UnconfiguredAuthRepository()
+        }
+
+    @Provides
+    @Singleton
+    fun profileRepository(@ApplicationContext context: Context): ProfileRepository =
+        if (isFirebaseConfigured(context)) {
+            FirestoreProfileRepository(FirebaseFirestore.getInstance())
+        } else {
+            UnconfiguredProfileRepository()
+        }
+
+    @Provides
+    fun languageStore(store: AppCompatLanguageStore): LanguageStore = store
+
+    /** Firebase initialises itself only when google-services.json was part of the build. */
+    private fun isFirebaseConfigured(context: Context) = FirebaseApp.getApps(context).isNotEmpty()
+}

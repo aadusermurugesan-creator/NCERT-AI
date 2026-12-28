@@ -43,3 +43,21 @@ CI run #1 (commit 2ce00dd, branch phase1) succeeded, including instrumented test
 - Onboarding is shown outside the navigation graph, so the graph's start destination is always Home.
 - Passwords are not placed in saved instance state.
 - App bundle language splits are disabled so every language is installed.
+
+## 2026-12-28: Phase 2 verified
+Reported by the user: CI run #2 (branch phase2) green and phone checks passed.
+
+## 2026-12-28: Phase 3
+| Item | Version | Checked against |
+|---|---|---|
+| Firebase BoM (Auth 25.0.0, Firestore 27.3.0, App Check 20.1.1) | 35.3.0 | firebase.google.com/support/release-notes/android |
+| google-services plugin | 4.6.0 | same page and docs/android/setup |
+| coroutines-play-services | 1.11.0 | same version as the existing coroutines libraries |
+| firebase-tools, firebase, rules-unit-testing | 16.0.1, 13.5.1, 6.0.0 | npm registry; lock file committed |
+| actions/setup-node | v7 | a search showing the 7.0.0 release |
+
+- The Firestore emulator needs Java 25 (docs/emulator-suite/install_and_configure and firebase-tools source), so CI installs it next to Java 17.
+- KTX Firebase modules are discontinued; the main modules are used.
+- The google-services plugin is applied only when `app/google-services.json` exists.
+- Domain interfaces hide Firebase, so ProfileSync is tested on the JVM and an unconfigured build uses stubs that always fail.
+- Cleartext traffic is allowed only in debug builds and only to 10.0.2.2.

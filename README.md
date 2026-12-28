@@ -4,7 +4,7 @@ Learn. Practice. Listen. Revise. Succeed.
 
 Android app (Kotlin, Jetpack Compose, Material 3, MVVM, Hilt) for government exam preparation on an NCERT foundation.
 
-**Current state:** Phase 1 (foundation) is verified: CI passed and the APK ran on a phone. Phase 2 (all screens, language and theme switching) is written but **not yet built or tested**. See `PROJECT_STATUS.md`.
+**Current state:** Phases 1 and 2 are verified. Phase 3 (accounts and student profile) is written but **not yet built or tested**. See `PROJECT_STATUS.md`.
 
 | Item | Value |
 |---|---|
@@ -57,6 +57,39 @@ If a step fails, keep the log: it is the first real build feedback for this proj
 
 A debug APK is for testing only. Each build machine (including each CI run) may sign with a different debug key, so uninstall the old version if Android refuses an update.
 
+## Firebase setup (sign-in and profile)
+
+The app builds and runs without this; the account screens then say that sign-in is not configured.
+
+1. In the [Firebase console](https://console.firebase.google.com) create a project.
+2. **Add app > Android**, package name `com.ncertpathshala.ai`. Download `google-services.json` and put it at `app/google-services.json`. It is listed in `.gitignore`.
+3. **Authentication > Get started > Sign-in method > Email/Password**: enable it. Keep **Email enumeration protection** on (**Authentication > Settings > User actions**).
+4. **Firestore Database > Create database**, in **production mode**. The location cannot be changed later; choose one close to your students.
+5. Publish the rules: open **Firestore Database > Rules**, replace the text with the contents of `firestore.rules`, and click **Publish**. Or from a terminal (Node 22+):
+   ```bash
+   npx firebase-tools login
+   npx firebase-tools deploy --only firestore:rules --project YOUR_PROJECT_ID
+   ```
+6. **So that the CI tester APK can sign in (optional):** in GitHub, **Settings > Secrets and variables > Actions > New repository secret**, name `GOOGLE_SERVICES_JSON`, value the whole file.
+
+Never add a service account key to this repository; the app does not need one.
+
+### App Check
+
+Leave enforcement **off** until tokens show as verified in the console's App Check metrics.
+
+- **Debug builds** use the debug provider. Run the app, find the debug token in Logcat (search for `DebugAppCheckProvider`), then add it under **App Check > Apps > Manage debug tokens**. Keep the token private.
+- **Release builds** use Play Integrity. This needs release signing and a Play Console listing (Phase 10): link the Cloud project under **App integrity** and register the SHA-256 fingerprint in App Check.
+
+### Account tests
+
+CI runs them against local Firebase emulators with the project ID `demo-pathshala`, which needs no credentials. To run the rules tests yourself (Node 22+ and JDK 25+):
+
+```bash
+npm ci --prefix firestore-tests
+firestore-tests/node_modules/.bin/firebase emulators:exec --project demo-pathshala --only firestore "npm --prefix firestore-tests test"
+```
+
 ## Language and theme
 
 Open **Settings** from Home or Profile to choose System default, English or Tamil, and System, Light or Dark.
@@ -65,10 +98,10 @@ Open **Settings** from Home or Profile to choose System default, English or Tami
 
 ```
 app/src/main/java/com/ncertpathshala/ai/
-  core/      common UI, navigation, theme
-  data/      repository implementations
+  core/      common UI, navigation, theme, App Check
+  data/      repository implementations, Firebase access
   di/        Hilt modules
-  domain/    models and repository interfaces
+  domain/    models, repository interfaces and profile sync
   feature/   one package per screen group (onboarding, auth, home, ... profile)
 ```
 Packages for database, network and other features are added by the phase that first needs them.

@@ -107,8 +107,17 @@ fun SectionCard(title: String, content: @Composable ColumnScope.() -> Unit) {
 
 /** Full-width button. The height is a minimum, so long Tamil labels can wrap. */
 @Composable
-fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Button(onClick = onClick, modifier = modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+fun PrimaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier.fillMaxWidth().heightIn(min = 48.dp),
+    ) {
         Text(text, textAlign = TextAlign.Center)
     }
 }
