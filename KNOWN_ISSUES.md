@@ -2,7 +2,7 @@
 
 | ID | Severity | Issue |
 |---|---|---|
-| 1 | High | Phases 3 to 7 have not been compiled by the Android toolchain, linted or run. Expect errors on the first build. |
+| 1 | High | Phases 3 to 9 have not been compiled by the Android toolchain, linted or run. Expect errors on the first build. |
 | 2 | Medium (risk) | Firebase BoM 35.3.0 and google-services 4.6.0 are unproven with this toolchain. |
 | 3 | Medium | Tamil text is a draft and needs review by a native reader. |
 | 4 | Medium (risk) | Long Tamil labels and large fonts have not been checked on a device. |
@@ -14,7 +14,7 @@
 | 10 | Note | Release signing and code shrinking are not configured (Phase 10). |
 | 11 | Low | The wrapper JAR is from Gradle 8.14.9 while the distribution is 9.5.1. |
 | 12 | Low | Networking libraries and MockK are deferred to the phases that use them. |
-| 13 | **High** | Signing out (or switching account) permanently deletes bookmarks, notes and lesson progress: they are not copied to the account. The Profile screen says so, but does not ask for confirmation. |
+| 13 | Fixed, unverified | Sign-out now asks first, saves pending study data, and asks again if that fails. Playlists, audio bookmarks, reading positions and unfinished tests are still removed (the dialog says so). A session that ends by itself (account disabled, password changed elsewhere) still clears the device without asking. |
 | 14 | Medium | On sign-in the account profile replaces the device profile, including language. Changes made while a sync had failed can be overwritten at the next start. |
 | 15 | Medium | No account deletion in the app. Google Play requires it before publishing. |
 | 16 | Low | No email verification; anyone can register an address they do not own. |
@@ -23,8 +23,8 @@
 | 19 | Medium (risk) | Room 2.8.5 with KSP 2.3.13 and Kotlin 2.4.21, and kotlinx-serialization 1.12.0, have not been resolved or built together. |
 | 20 | Medium | Only development sample content exists: two sample chapters. Most classes and subjects show "coming soon". |
 | 21 | Low | `app/schemas/` is empty until the first build. The migration test builds version 1 from SQL kept in the test, because version 1 was never released or exported. |
-| 22 | Low | No cloud synchronisation of content or study data (progress sync is Phase 9). |
-| 23 | Low | Examination tables exist but no screen uses them yet (Phase 8). Quiz and test scores are still not saved. |
+| 22 | Low | Study content is not synchronised from the cloud. |
+| 23 | Low | The old `exam_records` table is unused; results are in `test_results`. |
 | 24 | Low | Search is a substring match (no ranking or stemming), limited to 50 results. Case is ignored for English letters only. |
 | 25 | Low | Reading position is stored per list item, not per line. "Continue reading" on a chapter appears only for the most recently read chapter. |
 | 26 | Low | A content pack cannot be removed once imported without a code change. |
@@ -41,6 +41,16 @@
 | 37 | Low | No previous-year question audio: there are no verified questions. |
 | 38 | Low | Daily revision takes the last-read chapter, then others in class order (5 at most); it does not use performance data (Phase 9). |
 | 39 | Low | The assistant conversation is not saved, and retrieval is lexical within one chosen chapter. |
+| 40 | High (blocked) | No verified previous-year question bank: the app only links to official pages (reproduction needs permission). Most links were not opened; see docs/pyq/SOURCES.md. |
+| 41 | Medium | Exam patterns were read through summaries, and TNPSC, SSC, SBI, TNUSRB and TN TRB are unverified. UPSC notices give no question count, so the app uses 1 mark and 1 minute per question. |
+| 42 | Medium (blocked) | Only three sample MCQs (physics) exist, so most tests have no questions and weak or strong chapters rarely appear. |
+| 43 | Medium (risk) | Firestore rules for study data and their tests have never run: the emulator could not be downloaded in the development session. Publish the new rules before using sync. |
+| 44 | Medium | Sync runs only while the app is open (no background job). Each full sync reads all of the student's study documents, so read costs grow with use. |
+| 45 | Low | Conflicting edits are settled by device clocks: the later change wins. |
+| 46 | Low | Guest data on a device is uploaded to (merged into) the account that next signs in. |
+| 47 | Low | Daily learning time counts study screens left open in the foreground; background listening is not counted. |
+| 48 | Low | A test started before a device restart is timed by the wall clock after it, so changing the clock then can alter the remaining time (never beyond what was already used). |
+| 49 | Low | No Compose test for the sign-out dialog, analytics or previous-year screens. |
 
 ## To resolve before later phases
 - Approved and licensed NCERT source material (Phase 4). Do not copy textbook content without permission.

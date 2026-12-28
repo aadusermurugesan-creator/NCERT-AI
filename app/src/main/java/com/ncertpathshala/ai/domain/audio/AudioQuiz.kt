@@ -41,6 +41,9 @@ class AudioQuiz(
 
     private var choice: CompletableDeferred<Int?>? = null
 
+    /** The chosen option of each question so far, or -1. */
+    val answers: MutableList<Int> = MutableList(questions.size) { -1 }
+
     fun select(option: Int) {
         if (option in 0..3) choice?.complete(option)
     }
@@ -50,6 +53,7 @@ class AudioQuiz(
         var incorrect = 0
         questions.forEachIndexed { index, question ->
             val selected = ask(index, question)
+            answers[index] = selected ?: -1
             when (selected) {
                 null -> Unit
                 question.correctIndex -> correct++

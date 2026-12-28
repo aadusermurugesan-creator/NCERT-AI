@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -26,7 +27,12 @@ import com.ncertpathshala.ai.feature.ai.AiAssistantScreen
 import com.ncertpathshala.ai.feature.ai.AiPracticeScreen
 import com.ncertpathshala.ai.feature.ai.AiPracticeViewModel
 import com.ncertpathshala.ai.feature.ai.AiViewModel
+import com.ncertpathshala.ai.data.repository.dayOf
+import com.ncertpathshala.ai.domain.exam.TestKind
+import com.ncertpathshala.ai.domain.exam.dailyQuestions
+import com.ncertpathshala.ai.feature.activity.ActivityLogViewModel
 import com.ncertpathshala.ai.feature.analytics.AnalyticsScreen
+import com.ncertpathshala.ai.feature.analytics.AnalyticsViewModel
 import com.ncertpathshala.ai.feature.auth.AuthViewModel
 import com.ncertpathshala.ai.feature.auth.ForgotPasswordScreen
 import com.ncertpathshala.ai.feature.auth.LoginScreen
@@ -41,14 +47,21 @@ import com.ncertpathshala.ai.feature.learning.LoadState
 import com.ncertpathshala.ai.feature.learning.PracticeQuestionsViewModel
 import com.ncertpathshala.ai.feature.practice.ExamResultScreen
 import com.ncertpathshala.ai.feature.practice.McqPracticeScreen
-import com.ncertpathshala.ai.feature.practice.MockExamScreen
-import com.ncertpathshala.ai.feature.practice.MockTestScreen
+import com.ncertpathshala.ai.feature.practice.ExamScreen
+import com.ncertpathshala.ai.feature.practice.ExamViewModel
+import com.ncertpathshala.ai.feature.practice.PyqViewModel
+import com.ncertpathshala.ai.feature.practice.QuizRun
+import com.ncertpathshala.ai.feature.practice.TestHubScreen
+import com.ncertpathshala.ai.feature.practice.TestHubViewModel
 import com.ncertpathshala.ai.feature.practice.PracticeScreen
 import com.ncertpathshala.ai.feature.practice.PreviousYearQuestionsScreen
 import com.ncertpathshala.ai.feature.profile.AccountUiState
 import com.ncertpathshala.ai.feature.profile.ProfileScreen
 import com.ncertpathshala.ai.feature.profile.SettingsScreen
 import com.ncertpathshala.ai.feature.subjects.SubjectSelectionScreen
+
+/** The sign-out button and its confirmation. */
+internal class SignOutActions(val request: () -> Unit, val confirm: () -> Unit, val cancel: () -> Unit)
 
 /** Every destination inside the bottom navigation scaffold. */
 internal fun NavGraphBuilder.pathshalaGraph(
@@ -57,7 +70,8 @@ internal fun NavGraphBuilder.pathshalaGraph(
     settingsState: State<AppSettings>,
     onUpdateSettings: ((AppSettings) -> AppSettings) -> Unit,
     accountState: State<AccountUiState>,
-    onSignOut: () -> Unit,
+    signOut: SignOutActions,
+    log: ActivityLogViewModel,
     onRetrySync: () -> Unit,
     onOpenTab: (TopLevelDestination) -> Unit,
 ) {
@@ -91,7 +105,9 @@ internal fun NavGraphBuilder.pathshalaGraph(
             settings = settingsState.value,
             account = accountState.value,
             onUpdateSettings = onUpdateSettings,
-            onSignOut = onSignOut,
+            onSignOut = signOut.request,
+            onConfirmSignOut = signOut.confirm,
+            onCancelSignOut = signOut.cancel,
             onRetrySync = onRetrySync,
             onOpen = open,
         )
@@ -208,25 +224,65 @@ internal fun NavGraphBuilder.pathshalaGraph(
             onBack = back,
         )
     }
-    composable(Routes.PYQ) { PreviousYearQuestionsScreen(onBack = back) }
+    composable(Routes.PYQ) {
+        val viewModel: PyqViewModel = hiltViewModel()
+        val links by viewModel.links.collectAsStateWithLifecycle()
+        PreviousYearQuestionsScreen(links = links, onBack = back)
+    }
     composable(Routes.MOCK) {
-        MockExamScreen(onStartSample = { open(Routes.MOCK_TEST) }, onBack = back)
+        val viewModel: TestHubViewModel = hiltViewModel()
+        val ui by viewModel.state.collectAsStateWithLifecycle()
+        val failed by viewModel.failed.collectAsStateWithLifecycle()
+        val started by viewModel.started.collectAsStateWithLifecycle()
+        LaunchedEffect(started) {
+            started?.let {
+                viewModel.onOpened()
+                open(Routes.exam(it))
+            }
+        }
+        TestHubScreen(
+            ui = ui,
+            failed = failed,
+            onStart = viewModel::start,
+            onResume = { open(Routes.exam(it)) },
+            onDiscard = viewModel::discard,
+            onDailyQuiz = { open(Routes.QUIZ) },
+            onPreviousPapers = { open(Routes.PYQ) },
+            onBack = back,
+        )
+    }
+    composable(Routes.EXAM) {
+        val viewModel: ExamViewModel = hiltViewModel()
+        val state by viewModel.state.collectAsStateWithLifecycle()
+        ExamScreen(
+            state = state,
+            onSelect = viewModel::select,
+            onClear = viewModel::clearAnswer,
+            onToggleMark = viewModel::toggleMark,
+            onGoTo = viewModel::goTo,
+            onSubmit = viewModel::submit,
+            onPersist = viewModel::persist,
+            onBack = back,
+        )
     }
 
-    // The finished test is removed from the back stack so Back cannot resubmit it.
-    fun showResult(from: String, score: Score) {
+    // The finished quiz is removed from the back stack so Back cannot resubmit it.
+    fun showResult(from: String, run: QuizRun, kind: TestKind) {
+        log.recordQuiz(run.id, kind, run.questions, run.answers)
+        val score = run.score
         navController.navigate(Routes.result(score.correct, score.incorrect, score.unanswered)) {
             popUpTo(from) { inclusive = true }
         }
     }
     composable(Routes.QUIZ) {
         PracticeQuestions(back) { questions ->
-            McqPracticeScreen(questions, onFinished = { showResult(Routes.QUIZ, it) }, onBack = back)
-        }
-    }
-    composable(Routes.MOCK_TEST) {
-        PracticeQuestions(back) { questions ->
-            MockTestScreen(questions, onSubmitted = { showResult(Routes.MOCK_TEST, it) }, onBack = back)
+            val daily = remember(questions) { dailyQuestions(questions, dayOf(System.currentTimeMillis())) }
+            McqPracticeScreen(
+                daily,
+                onFinished = { showResult(Routes.QUIZ, it, TestKind.DAILY) },
+                onBack = back,
+                title = stringResource(R.string.test_kind_daily),
+            )
         }
     }
     composable(Routes.AI_PRACTICE) {
@@ -237,7 +293,7 @@ internal fun NavGraphBuilder.pathshalaGraph(
             chapters = chapters,
             state = state,
             onSelectChapter = viewModel::load,
-            onFinished = { showResult(Routes.AI_PRACTICE, it) },
+            onFinished = { showResult(Routes.AI_PRACTICE, it, TestKind.AI_PRACTICE) },
             onBack = back,
         )
     }
@@ -258,7 +314,26 @@ internal fun NavGraphBuilder.pathshalaGraph(
     }
 
     composable(Routes.ANALYTICS) {
-        AnalyticsScreen(onPractise = { open(Routes.QUIZ) }, onBack = back)
+        val viewModel: AnalyticsViewModel = hiltViewModel()
+        val ui by viewModel.state.collectAsStateWithLifecycle()
+        val action by viewModel.action.collectAsStateWithLifecycle()
+        LaunchedEffect(action.startedTest) {
+            action.startedTest?.let {
+                viewModel.onTestOpened()
+                open(Routes.exam(it))
+            }
+        }
+        AnalyticsScreen(
+            ui = ui,
+            action = action,
+            targetMinutes = settingsState.value.dailyTargetMinutes,
+            onPractise = { open(Routes.QUIZ) },
+            onPractiseChapter = viewModel::practise,
+            onReviseChapter = { open(Routes.chapter(it)) },
+            onCreatePlaylist = viewModel::createPlaylist,
+            onOpenLibrary = { open(Routes.AUDIO_LIBRARY) },
+            onBack = back,
+        )
     }
     composable(Routes.SETTINGS) {
         SettingsScreen(

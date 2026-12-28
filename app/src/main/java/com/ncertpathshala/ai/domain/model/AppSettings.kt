@@ -19,4 +19,6 @@ data class AppSettings(
     val lastPosition: StudyPosition? = null,
     /** The account whose data is currently on this device, or null for a guest. */
     val accountUid: String? = null,
+    /** Random ID of this installation, used to label its study time. */
+    val deviceId: String = "",
 )

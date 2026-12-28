@@ -57,3 +57,12 @@ fun ComposeTestRule.useDeviceLanguage() {
     }
     waitForIdle()
 }
+
+/** A test left unfinished by an earlier run hides the start buttons. */
+fun ComposeTestRule.discardRunningTest() {
+    waitUntil(TIMEOUT_MILLIS) { exists("mock_start") || exists("exam_discard") }
+    if (exists("exam_discard")) {
+        scrollAndClick("exam_discard")
+        waitForTag("mock_start")
+    }
+}

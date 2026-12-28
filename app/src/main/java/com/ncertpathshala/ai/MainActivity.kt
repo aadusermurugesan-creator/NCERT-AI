@@ -64,7 +64,9 @@ class MainActivity : AppCompatActivity() {
                     onSaveFailureShown = appViewModel::onSaveFailureShown,
                     onUpdateSettings = appViewModel::update,
                     account = account,
-                    onSignOut = accountViewModel::signOut,
+                    onSignOut = accountViewModel::requestSignOut,
+                    onConfirmSignOut = accountViewModel::confirmSignOut,
+                    onCancelSignOut = accountViewModel::cancelSignOut,
                     onRetrySync = accountViewModel::retrySync,
                 )
             }

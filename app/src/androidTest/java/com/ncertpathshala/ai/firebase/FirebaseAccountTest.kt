@@ -9,6 +9,21 @@ import com.ncertpathshala.ai.domain.model.AuthError
 import com.ncertpathshala.ai.domain.model.AuthResult
 import com.ncertpathshala.ai.domain.model.AuthState
 import com.ncertpathshala.ai.domain.model.StudentProfile
+import com.ncertpathshala.ai.data.remote.FirestoreStudyStore
+import com.ncertpathshala.ai.domain.analytics.ChapterScore
+import com.ncertpathshala.ai.domain.analytics.TestRecord
+import com.ncertpathshala.ai.domain.exam.TestKind
+import com.ncertpathshala.ai.domain.exam.label
+import com.ncertpathshala.ai.domain.sync.DeviceTime
+import com.ncertpathshala.ai.domain.sync.ITEMS
+import com.ncertpathshala.ai.domain.sync.RESULTS
+import com.ncertpathshala.ai.domain.sync.StudyItem
+import com.ncertpathshala.ai.domain.sync.TIMES
+import com.ncertpathshala.ai.domain.sync.documentId
+import com.ncertpathshala.ai.domain.sync.itemFromDocument
+import com.ncertpathshala.ai.domain.sync.resultFromDocument
+import com.ncertpathshala.ai.domain.sync.timeFromDocument
+import com.ncertpathshala.ai.domain.sync.toDocument
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withTimeout
@@ -125,6 +140,35 @@ class FirebaseAccountTest {
 
         assertDenied { profiles.save(uid, profile.copy(name = "x".repeat(41))) }
         assertDenied { profiles.save(uid, profile.copy(preferredClass = 99)) }
+    }
+
+    @Test
+    fun studyDataIsAcceptedFromItsOwnerOnly() = test {
+        val store = FirestoreStudyStore(client.firestore)
+        val owner = register()
+        val note = StudyItem(StudyItem.NOTE, "t1", "c1", "remember", false, 100)
+        val result = TestRecord(
+            "r1", TestKind.MOCK, label("Paper"), "", 5, 2, 1, 0, 2.0, 3.0,
+            listOf(ChapterScore("c1", "PHYSICS", 2, 1)),
+        )
+        val time = DeviceTime("2026-12-28", "device", 60)
+
+        // The same documents twice: a retry after a lost reply must be accepted.
+        repeat(2) {
+            store.write(owner, ITEMS, note.documentId(), note.toDocument())
+            store.write(owner, RESULTS, result.id, result.toDocument())
+            store.write(owner, TIMES, time.documentId(), time.toDocument())
+        }
+
+        assertEquals(listOf(note), store.list(owner, ITEMS).mapNotNull(::itemFromDocument))
+        assertEquals(listOf(result), store.list(owner, RESULTS).mapNotNull(::resultFromDocument))
+        assertEquals(listOf(time), store.list(owner, TIMES).mapNotNull(::timeFromDocument))
+        assertDenied { store.write(owner, ITEMS, note.documentId(), note.copy(updatedAt = 99).toDocument()) }
+
+        auth.signOut()
+        register()
+        assertDenied { store.list(owner, ITEMS) }
+        assertDenied { store.write(owner, ITEMS, note.documentId(), note.toDocument()) }
     }
 
     private suspend fun register(): String {

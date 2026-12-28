@@ -24,16 +24,21 @@ import com.ncertpathshala.ai.domain.model.McqQuestion
 import com.ncertpathshala.ai.domain.model.Score
 import com.ncertpathshala.ai.domain.usecase.scoreOf
 import com.ncertpathshala.ai.feature.learning.localized
+import java.util.UUID
+
+/** A finished quiz. [id] is the same if it is reported twice. */
+data class QuizRun(val id: String, val score: Score, val questions: List<McqQuestion>, val answers: List<Int>)
 
 /** MCQ practice: each answer is checked before moving on. */
 @Composable
 fun McqPracticeScreen(
     questions: List<McqQuestion>,
-    onFinished: (Score) -> Unit,
+    onFinished: (QuizRun) -> Unit,
     onBack: () -> Unit,
     title: String? = null,
 ) {
     if (questions.isEmpty()) return NoQuestions(R.string.quiz_title, "screen_quiz", onBack)
+    val runId = rememberSaveable { UUID.randomUUID().toString() }
     var index by rememberSaveable { mutableIntStateOf(0) }
     var checked by rememberSaveable { mutableStateOf(false) }
     var answers by rememberSaveable { mutableStateOf(IntArray(questions.size) { -1 }) }
@@ -61,7 +66,7 @@ fun McqPracticeScreen(
                 text = stringResource(if (isLast) R.string.quiz_finish else R.string.action_next),
                 onClick = {
                     if (isLast) {
-                        onFinished(scoreOf(questions, answers))
+                        onFinished(QuizRun(runId, scoreOf(questions, answers), questions, answers.toList()))
                     } else {
                         index++
                         checked = false
@@ -77,42 +82,6 @@ fun McqPracticeScreen(
                 modifier = Modifier.testTag("quiz_check"),
             )
         }
-    }
-}
-
-/** Sample examination: move freely between questions, then submit. */
-@Composable
-fun MockTestScreen(questions: List<McqQuestion>, onSubmitted: (Score) -> Unit, onBack: () -> Unit) {
-    if (questions.isEmpty()) return NoQuestions(R.string.mock_test_title, "screen_mock_test", onBack)
-    var index by rememberSaveable { mutableIntStateOf(0) }
-    var answers by rememberSaveable { mutableStateOf(IntArray(questions.size) { -1 }) }
-
-    ScreenColumn(stringResource(R.string.mock_test_title), "screen_mock_test", onBack = onBack) {
-        if (questions[index].isSample) SampleNotice()
-        Text(stringResource(R.string.quiz_progress, index + 1, questions.size))
-        QuestionOptions(questions[index], selected = answers[index], enabled = true) { option ->
-            answers = answers.copyOf().also { it[index] = option }
-        }
-        if (index > 0) {
-            SecondaryButton(
-                text = stringResource(R.string.action_previous),
-                onClick = { index-- },
-                modifier = Modifier.testTag("mock_previous"),
-            )
-        }
-        if (index < questions.lastIndex) {
-            SecondaryButton(
-                text = stringResource(R.string.action_next),
-                onClick = { index++ },
-                modifier = Modifier.testTag("mock_next"),
-            )
-        }
-        Text(stringResource(R.string.mock_unanswered, answers.count { it < 0 }))
-        PrimaryButton(
-            text = stringResource(R.string.mock_submit),
-            onClick = { onSubmitted(scoreOf(questions, answers)) },
-            modifier = Modifier.testTag("mock_submit"),
-        )
     }
 }
 

@@ -52,7 +52,9 @@ fun HomeRoute(
         ) {
             Text(stringResource(R.string.settings_title))
         }
-        DailyTarget(settings.dailyTargetMinutes) { minutes ->
+        val today: TodayViewModel = hiltViewModel()
+        val todaySeconds by today.seconds.collectAsStateWithLifecycle()
+        DailyTarget(settings.dailyTargetMinutes, todaySeconds) { minutes ->
             onUpdateSettings { it.copy(dailyTargetMinutes = minutes) }
         }
         val overview: StudyOverviewViewModel = hiltViewModel()
@@ -65,7 +67,7 @@ fun HomeRoute(
 }
 
 @Composable
-private fun DailyTarget(selected: Int, onSelect: (Int) -> Unit) {
+private fun DailyTarget(selected: Int, todaySeconds: Int?, onSelect: (Int) -> Unit) {
     SectionCard(stringResource(R.string.home_target_title)) {
         ChipGroup(
             options = ProfileLimits.DAILY_TARGETS,
@@ -74,7 +76,9 @@ private fun DailyTarget(selected: Int, onSelect: (Int) -> Unit) {
             tag = { "target_$it" },
             onSelect = onSelect,
         )
-        Text(stringResource(R.string.home_target_note))
+        if (todaySeconds != null) {
+            Text(stringResource(R.string.home_target_note, todaySeconds / 60, selected))
+        }
     }
 }
 

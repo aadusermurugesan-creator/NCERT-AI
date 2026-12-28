@@ -42,6 +42,7 @@ data class BlockRow(val id: String, val titleEn: String, val titleTa: String, va
 data class OptionRow(
     val questionId: String,
     val chapterId: String,
+    val subjectId: String,
     val explanationEn: String?,
     val explanationTa: String?,
     val isSample: Boolean,
@@ -274,7 +275,7 @@ interface ContentDao {
     /** One row per option of every multiple-choice question, in display order. */
     @Query(
         """
-        SELECT q.id AS questionId, q.chapterId AS chapterId, een.text AS explanationEn,
+        SELECT q.id AS questionId, q.chapterId AS chapterId, b.subjectId AS subjectId, een.text AS explanationEn,
             eta.text AS explanationTa, s.isSample AS isSample, qen.text AS questionEn, qta.text AS questionTa,
             a.isCorrect AS isCorrect, aen.text AS optionEn, ata.text AS optionTa
         FROM questions q

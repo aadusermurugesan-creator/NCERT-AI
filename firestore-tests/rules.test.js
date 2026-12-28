@@ -141,3 +141,76 @@ describe('AI collections', () => {
     }
   });
 });
+
+describe('study data', () => {
+  const item = (changes = {}) => ({
+    type: 'note', itemId: 't1', extra: 'c1', body: 'text', deleted: false, updatedAt: 100, ...changes,
+  });
+  const result = (changes = {}) => ({
+    id: 'r1', kind: 'MOCK', labelEn: 'Paper', labelTa: 'Paper', subject: '', finishedAt: 5,
+    correct: 2, incorrect: 1, unanswered: 0, score: 1.67, maxScore: 3,
+    chapters: [{ chapterId: 'c1', subject: 'PHYSICS', correct: 2, incorrect: 1 }], ...changes,
+  });
+  const time = (changes = {}) => ({ day: '2026-12-28', deviceId: 'd1', seconds: 60, ...changes });
+
+  const paths = [
+    ['study', 'note_t1', item()],
+    ['results', 'r1', result()],
+    ['studyTime', '2026-12-28_d1', time()],
+  ];
+  const at = (db, collectionName, id) => doc(db, 'users', 'alice', collectionName, id);
+
+  test('the owner writes, repeats, reads, lists and deletes', async () => {
+    for (const [name, id, data] of paths) {
+      await assertSucceeds(setDoc(at(as('alice'), name, id), data));
+      await assertSucceeds(setDoc(at(as('alice'), name, id), data));
+      await assertSucceeds(getDoc(at(as('alice'), name, id)));
+      await assertSucceeds(getDocs(collection(as('alice'), 'users', 'alice', name)));
+      await assertSucceeds(deleteDoc(at(as('alice'), name, id)));
+    }
+  });
+
+  test('others and signed-out users can do nothing', async () => {
+    for (const [name, id, data] of paths) {
+      await env.withSecurityRulesDisabled(async (context) => {
+        await setDoc(at(context.firestore(), name, id), data);
+      });
+      for (const db of [as('mallory'), anonymous()]) {
+        await assertFails(getDoc(at(db, name, id)));
+        await assertFails(getDocs(collection(db, 'users', 'alice', name)));
+        await assertFails(setDoc(at(db, name, id), data));
+        await assertFails(deleteDoc(at(db, name, id)));
+      }
+    }
+  });
+
+  test('an older change cannot replace a newer one', async () => {
+    await assertSucceeds(setDoc(at(as('alice'), 'study', 'note_t1'), item()));
+    await assertFails(setDoc(at(as('alice'), 'study', 'note_t1'), item({ updatedAt: 99, body: 'old' })));
+    await assertSucceeds(setDoc(at(as('alice'), 'study', 'note_t1'), item({ updatedAt: 101, deleted: true })));
+  });
+
+  test('results cannot be changed and study time cannot shrink', async () => {
+    await assertSucceeds(setDoc(at(as('alice'), 'results', 'r1'), result()));
+    await assertFails(setDoc(at(as('alice'), 'results', 'r1'), result({ score: 3 })));
+    await assertSucceeds(setDoc(at(as('alice'), 'studyTime', '2026-12-28_d1'), time()));
+    await assertFails(setDoc(at(as('alice'), 'studyTime', '2026-12-28_d1'), time({ seconds: 59 })));
+    await assertSucceeds(setDoc(at(as('alice'), 'studyTime', '2026-12-28_d1'), time({ seconds: 61 })));
+  });
+
+  test('invalid documents are rejected', async () => {
+    const bad = [
+      ['study', 'note_t1', item({ type: 'admin' })],
+      ['study', 'note_other', item()],
+      ['study', 'note_t1', item({ body: 'x'.repeat(2001) })],
+      ['study', 'note_t1', item({ extraField: 1 })],
+      ['results', 'r2', result()],
+      ['results', 'r1', result({ correct: -1 })],
+      ['studyTime', '2026-12-28_d1', time({ seconds: 90000 })],
+      ['studyTime', 'today_d1', time({ day: 'today' })],
+    ];
+    for (const [name, id, data] of bad) {
+      await assertFails(setDoc(at(as('alice'), name, id), data));
+    }
+  });
+});

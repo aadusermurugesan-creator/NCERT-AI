@@ -236,3 +236,20 @@ The stand-ins check this project's own code. They cannot show that library calls
 7. Sleep timer of 5 minutes with the app closed.
 8. Audio quiz: notice, answer, no answer, leave the screen.
 9. Add a bookmark and a playlist; play both; delete a download.
+
+## Phases 8 and 9 (development session, 2026-12-28)
+| Check | Result |
+|---|---|
+| JVM tests with Kotlin 2.0.21 and stand-ins for ViewModel and coroutines-test (engine, scoring, selection, patterns, PYQ catalogue, attempt codec, analytics, sync, sign-out, and some earlier tests) | 56 passed |
+| Type-check of main sources against hand-written stand-ins (some untouched UI and Firebase files replaced by stubs) | No errors |
+| String parity and placeholders, English and Tamil | Passed |
+| Syntax of all Kotlin files, XML and the rules test script | Passed |
+| Firestore rules tests, instrumented tests, Gradle build, KSP, lint | NOT RUN |
+
+### Manual checks (phone)
+1. Start a test, answer, mark, force stop the app, reopen: answers remain and the time has moved on.
+2. Change the phone's clock during a test: the remaining time does not change. Restart the phone during a test.
+3. Let a test run out with the app closed: it opens as submitted.
+4. Check a negative score by hand. Open several previous-year links.
+5. In airplane mode, bookmark, write a note and finish a quiz; reconnect; check the documents in Firestore and on a second device.
+6. Sign out online and offline: the dialog appears and nothing is lost without confirmation.

@@ -17,6 +17,11 @@ import com.ncertpathshala.ai.data.repository.AppCompatLanguageStore
 import com.ncertpathshala.ai.domain.repository.AuthRepository
 import com.ncertpathshala.ai.domain.repository.LanguageStore
 import com.ncertpathshala.ai.domain.repository.ProfileRepository
+import com.ncertpathshala.ai.data.remote.AndroidNetworkMonitor
+import com.ncertpathshala.ai.data.remote.FirestoreStudyStore
+import com.ncertpathshala.ai.data.remote.UnconfiguredStudyStore
+import com.ncertpathshala.ai.domain.repository.NetworkMonitor
+import com.ncertpathshala.ai.domain.sync.CloudStudyStore
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -54,6 +59,18 @@ object AccountModule {
         } else {
             UnconfiguredAiRepository()
         }
+
+    @Provides
+    @Singleton
+    fun cloudStudyStore(@ApplicationContext context: Context): CloudStudyStore =
+        if (isFirebaseConfigured(context)) {
+            FirestoreStudyStore(FirebaseFirestore.getInstance())
+        } else {
+            UnconfiguredStudyStore()
+        }
+
+    @Provides
+    fun networkMonitor(@ApplicationContext context: Context): NetworkMonitor = AndroidNetworkMonitor(context)
 
     @Provides
     fun languageStore(store: AppCompatLanguageStore): LanguageStore = store

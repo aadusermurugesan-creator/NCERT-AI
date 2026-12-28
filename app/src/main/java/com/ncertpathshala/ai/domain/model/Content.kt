@@ -79,6 +79,8 @@ data class McqQuestion(
     val isSample: Boolean,
     val chapterId: String = "",
     val explanation: LocalizedText? = null,
+    /** Null for questions that do not come from the content on the device. */
+    val subject: Subject? = null,
 )
 
 /** A chapter, topic, note or question shown in search results and bookmarks. */

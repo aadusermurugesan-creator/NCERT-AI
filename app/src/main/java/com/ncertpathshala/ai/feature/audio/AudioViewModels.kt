@@ -17,6 +17,12 @@ import com.ncertpathshala.ai.data.audio.PlayerConnection
 import com.ncertpathshala.ai.data.audio.PlayerState
 import com.ncertpathshala.ai.data.audio.TtsEngine
 import com.ncertpathshala.ai.data.audio.audioProblem
+import com.ncertpathshala.ai.domain.analytics.testRecord
+import com.ncertpathshala.ai.domain.exam.MarkingScheme
+import com.ncertpathshala.ai.domain.exam.TestKind
+import com.ncertpathshala.ai.domain.exam.label
+import com.ncertpathshala.ai.domain.exam.resultOf
+import com.ncertpathshala.ai.domain.repository.ActivityRepository
 import com.ncertpathshala.ai.domain.audio.AudioCategory
 import com.ncertpathshala.ai.domain.audio.AudioQuiz
 import com.ncertpathshala.ai.domain.audio.LessonId
@@ -27,6 +33,7 @@ import com.ncertpathshala.ai.domain.model.McqQuestion
 import com.ncertpathshala.ai.domain.repository.ContentRepository
 import com.ncertpathshala.ai.domain.repository.StudyRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.util.UUID
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Job
@@ -305,6 +312,7 @@ class AudioQuizViewModel @Inject constructor(
     content: ContentRepository,
     private val tts: TtsEngine,
     private val connection: PlayerConnection,
+    private val activity: ActivityRepository,
 ) : ViewModel() {
     val questions: StateFlow<List<McqQuestion>> = listState(content.observePracticeQuestions())
 
@@ -330,6 +338,7 @@ class AudioQuizViewModel @Inject constructor(
             try {
                 next.run()
                 _state.value = next.state.value
+                record(chosen, next.answers.toList())
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
@@ -338,6 +347,18 @@ class AudioQuizViewModel @Inject constructor(
             } finally {
                 mirror.cancel()
             }
+        }
+    }
+
+    private suspend fun record(chosen: List<McqQuestion>, answers: List<Int>) {
+        // A result that cannot be stored must not look like a speech problem.
+        runCatching {
+            activity.recordResult(
+                testRecord(
+                    UUID.randomUUID().toString(), TestKind.AUDIO_QUIZ, label(""), "",
+                    System.currentTimeMillis(), resultOf(chosen, answers, MarkingScheme()), chosen, answers,
+                ),
+            )
         }
     }
 

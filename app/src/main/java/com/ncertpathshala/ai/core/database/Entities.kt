@@ -261,3 +261,48 @@ data class PlaylistEntity(@PrimaryKey(autoGenerate = true) val id: Long = 0, val
     ],
 )
 data class PlaylistItemEntity(val playlistId: Long, val lessonId: String, val position: Int)
+
+/* Added in database version 4. */
+
+/** A timed test with its questions and answers, so it survives the process ending. */
+@Entity(tableName = "exam_attempts")
+data class ExamAttemptEntity(
+    @PrimaryKey val id: String,
+    val payload: String,
+    val startedAt: Long,
+    val submittedAt: Long?,
+)
+
+/** One finished quiz or test. */
+@Entity(tableName = "test_results", indices = [Index(value = ["finishedAt"])])
+data class TestResultEntity(
+    @PrimaryKey val id: String,
+    val kind: String,
+    val labelEn: String,
+    val labelTa: String,
+    val subjectId: String,
+    val finishedAt: Long,
+    val correct: Int,
+    val incorrect: Int,
+    val unanswered: Int,
+    val score: Double,
+    val maxScore: Double,
+    val chapters: String,
+    val synced: Boolean,
+)
+
+/** Seconds on study screens per day and device. */
+@Entity(tableName = "study_time", primaryKeys = ["day", "deviceId"])
+data class StudyTimeEntity(val day: String, val deviceId: String, val seconds: Int, val synced: Boolean)
+
+/** The latest change to a bookmark, completion or note, kept for cloud sync. */
+@Entity(tableName = "study_changes", primaryKeys = ["type", "itemId"])
+data class StudyChangeEntity(
+    val type: String,
+    val itemId: String,
+    val extra: String,
+    val body: String,
+    val deleted: Boolean,
+    val updatedAt: Long,
+    val dirty: Boolean,
+)

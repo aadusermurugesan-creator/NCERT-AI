@@ -110,11 +110,14 @@ class AppNavigationTest {
     fun sampleTestCanBeSubmitted() {
         compose.onNodeWithTag("nav_practice").performClick()
         compose.scrollAndClick("practice_mock")
+        compose.waitForTag("screen_mock")
+        compose.discardRunningTest()
         compose.scrollAndClick("mock_start")
         compose.scrollAndClick("option_0")
         compose.scrollAndClick("mock_submit")
+        compose.onNodeWithTag("submit_confirm").performClick()
 
-        compose.onNodeWithTag("screen_result").assertIsDisplayed()
+        compose.waitForTag("screen_result")
     }
 
     @Test

@@ -81,3 +81,11 @@ Reported by the user: CI run #2 (branch phase2) green and phone checks passed.
 - TTS is Android `TextToSpeech.synthesizeToFile`: no key, offline after the voice is installed.
 - Database version 3: the two audio tables (never written before) were recreated without a chapter foreign key, so download records survive a content update; listening tables added.
 - Sample pack version 2 adds explanations for the quiz.
+
+## 2026-12-28: Phases 8 and 9
+- No dependency or plugin versions changed or added. New permission: ACCESS_NETWORK_STATE.
+- Examination patterns are Kotlin data checked against docs/pyq/exam_patterns.json by a unit test; the PYQ catalogue asset is checked to equal docs/pyq.
+- Attempts keep a snapshot of their questions, so a content update cannot change a review.
+- Timing uses elapsedRealtime within a boot (BOOT_COUNT) and the wall clock after a restart, with a high-water mark.
+- Sync pulls before pushing; rules refuse an older change, a changed result or less study time.
+- The Firestore emulator download (storage.googleapis.com) is blocked in the development session, so the rules tests were not run.

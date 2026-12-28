@@ -19,7 +19,7 @@ object Routes {
     const val AI_ASSISTANT = "ai_assistant"
     const val PYQ = "pyq"
     const val MOCK = "mock"
-    const val MOCK_TEST = "mock_test"
+    const val EXAM = "exam/{attemptId}"
     const val QUIZ = "quiz"
     const val PLAYER = "player"
     const val AUDIO_QUIZ = "audio_quiz"
@@ -34,6 +34,8 @@ object Routes {
     const val CONTENT = "content/{topicId}"
     const val SECTION = "section/{chapterId}/{section}"
     const val RESULT = "result/{correct}/{incorrect}/{unanswered}"
+
+    fun exam(attemptId: String) = "exam/$attemptId"
 
     fun areaClasses(area: SubjectArea) = "area_classes/${area.name}"
 

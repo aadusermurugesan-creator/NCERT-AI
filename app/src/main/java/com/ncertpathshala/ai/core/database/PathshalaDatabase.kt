@@ -9,10 +9,11 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 /**
  * Version history: 1 = content, bookmarks and progress; 2 = notes and reading positions;
- * 3 = audio lessons without a chapter key, listening positions, audio bookmarks and playlists.
+ * 3 = audio lessons without a chapter key, listening positions, audio bookmarks and playlists;
+ * 4 = test attempts, results, study time and the change log used for cloud sync.
  */
 @Database(
-    version = 3,
+    version = 4,
     exportSchema = true,
     entities = [
         ClassEntity::class,
@@ -38,6 +39,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         AudioBookmarkEntity::class,
         PlaylistEntity::class,
         PlaylistItemEntity::class,
+        ExamAttemptEntity::class,
+        TestResultEntity::class,
+        StudyTimeEntity::class,
+        StudyChangeEntity::class,
     ],
 )
 abstract class PathshalaDatabase : RoomDatabase() {
@@ -48,6 +53,8 @@ abstract class PathshalaDatabase : RoomDatabase() {
     abstract fun recordsDao(): RecordsDao
 
     abstract fun audioDao(): AudioDao
+
+    abstract fun examDao(): ExamDao
 
     companion object {
         const val NAME = "pathshala.db"
@@ -107,10 +114,52 @@ abstract class PathshalaDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `exam_attempts` (`id` TEXT NOT NULL, `payload` TEXT NOT NULL, " +
+                        "`startedAt` INTEGER NOT NULL, `submittedAt` INTEGER, PRIMARY KEY(`id`))",
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `test_results` (`id` TEXT NOT NULL, `kind` TEXT NOT NULL, " +
+                        "`labelEn` TEXT NOT NULL, `labelTa` TEXT NOT NULL, `subjectId` TEXT NOT NULL, " +
+                        "`finishedAt` INTEGER NOT NULL, `correct` INTEGER NOT NULL, " +
+                        "`incorrect` INTEGER NOT NULL, `unanswered` INTEGER NOT NULL, `score` REAL NOT NULL, " +
+                        "`maxScore` REAL NOT NULL, `chapters` TEXT NOT NULL, `synced` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`id`))",
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_test_results_finishedAt` ON `test_results` (`finishedAt`)",
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `study_time` (`day` TEXT NOT NULL, `deviceId` TEXT NOT NULL, " +
+                        "`seconds` INTEGER NOT NULL, `synced` INTEGER NOT NULL, PRIMARY KEY(`day`, `deviceId`))",
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `study_changes` (`type` TEXT NOT NULL, `itemId` TEXT NOT NULL, " +
+                        "`extra` TEXT NOT NULL, `body` TEXT NOT NULL, `deleted` INTEGER NOT NULL, " +
+                        "`updatedAt` INTEGER NOT NULL, `dirty` INTEGER NOT NULL, PRIMARY KEY(`type`, `itemId`))",
+                )
+                // Data saved before this version still has to reach the account.
+                db.execSQL(
+                    "INSERT INTO study_changes SELECT 'bookmark', itemId, itemType, '', 0, createdAt, 1 " +
+                        "FROM bookmarks",
+                )
+                db.execSQL(
+                    "INSERT INTO study_changes SELECT 'progress', topicId, chapterId, '', 0, completedAt, 1 " +
+                        "FROM student_progress",
+                )
+                db.execSQL(
+                    "INSERT INTO study_changes SELECT 'note', targetId, chapterId, body, 0, updatedAt, 1 " +
+                        "FROM notes",
+                )
+            }
+        }
+
         /** No destructive fallback: a missing migration must fail rather than delete data. */
         fun build(context: Context, name: String = NAME): PathshalaDatabase =
             Room.databaseBuilder(context, PathshalaDatabase::class.java, name)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                 .build()
     }
 }

@@ -117,6 +117,7 @@ class RoomContentRepository @Inject constructor(
                     correctIndex = options.indexOfFirst { it.isCorrect },
                     isSample = options.first().isSample,
                     chapterId = options.first().chapterId,
+                    subject = Subject.entries.firstOrNull { it.name == options.first().subjectId },
                     explanation = options.first().explanationEn?.let { en ->
                         options.first().explanationTa?.let { ta -> LocalizedText(en, ta) }
                     },

@@ -1,0 +1,452 @@
+{
+ "date_checked": "2026-12-28",
+ "method": "WebFetch summaries of official documents; values are paraphrased, not downloaded or checked page by page. null = not stated in the text read or not applicable. subject_map null = syllabus text read names no such area.",
+ "app_subjects": [
+  "Mathematics",
+  "Physics",
+  "Chemistry",
+  "Biology",
+  "History",
+  "Geography",
+  "Civics",
+  "Economics"
+ ],
+ "exams": [
+  {
+   "exam_id": "upsc_cse_prelims",
+   "name": "UPSC Civil Services (Preliminary)",
+   "cycle": 2026,
+   "status": "verified",
+   "source": [
+    "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf"
+   ],
+   "papers": [
+    {
+     "name": "General Studies I",
+     "questions": null,
+     "marks": 200,
+     "duration_minutes": 120,
+     "negative_marking": "1/3 of the question marks per wrong answer",
+     "languages": [
+      "English",
+      "Hindi"
+     ],
+     "note": "Question count not in 2026 notice; the 2023 paper has 100"
+    },
+    {
+     "name": "General Studies II (CSAT), qualifying 33%",
+     "questions": null,
+     "marks": 200,
+     "duration_minutes": 120,
+     "negative_marking": "1/3 of the question marks per wrong answer",
+     "languages": [
+      "English",
+      "Hindi"
+     ]
+    }
+   ],
+   "subject_map": {
+    "Mathematics": "Paper II: basic numeracy, data interpretation (Class X level)",
+    "Physics": "Paper I: general science",
+    "Chemistry": "Paper I: general science",
+    "Biology": "Paper I: general science; environmental ecology, biodiversity",
+    "History": "Indian history and freedom movement",
+    "Geography": "Indian and world geography",
+    "Civics": "Indian polity and governance",
+    "Economics": "Economic and social development"
+   },
+   "other_topics": [
+    "Current events",
+    "Comprehension",
+    "Logical reasoning",
+    "Decision making"
+   ]
+  },
+  {
+   "exam_id": "upsc_nda",
+   "name": "UPSC NDA and NA (II)",
+   "cycle": 2025,
+   "status": "verified",
+   "source": [
+    "https://www.upsc.gov.in/uploads/2026/05/National-Defence-Academy-and-Naval-Academy-Examination-II-2025-Notice-E.pdf"
+   ],
+   "papers": [
+    {
+     "name": "Mathematics",
+     "questions": null,
+     "marks": 300,
+     "duration_minutes": 150,
+     "negative_marking": "1/3 of the question marks per wrong answer",
+     "languages": [
+      "English",
+      "Hindi"
+     ]
+    },
+    {
+     "name": "General Ability Test",
+     "questions": null,
+     "marks": 600,
+     "duration_minutes": 150,
+     "negative_marking": "1/3 of the question marks per wrong answer",
+     "languages": [
+      "English",
+      "Hindi (General Knowledge part only)"
+     ]
+    }
+   ],
+   "subject_map": {
+    "Mathematics": "Algebra, matrices, trigonometry, coordinate geometry, calculus, vectors, statistics and probability",
+    "Physics": "GAT, about 25% of GK",
+    "Chemistry": "GAT, about 15% of GK",
+    "Biology": "GAT General Science, about 10% of GK",
+    "History": "GAT History/freedom movement/social studies, about 20% of GK (shared with Civics)",
+    "Geography": "GAT, about 20% of GK",
+    "Civics": "Within the history and social studies block: Constitution, administration, Panchayati Raj",
+    "Economics": "Within the social studies block: Five-Year Plans"
+   },
+   "other_topics": [
+    "English",
+    "Current events"
+   ]
+  },
+  {
+   "exam_id": "upsc_cds",
+   "name": "UPSC CDS (II)",
+   "cycle": 2026,
+   "status": "verified",
+   "source": [
+    "https://upsc.gov.in/uploads/2026/06/Notif-CDS-II-2026-Engl-200526.pdf"
+   ],
+   "papers": [
+    {
+     "name": "English",
+     "questions": null,
+     "marks": 100,
+     "duration_minutes": 120,
+     "negative_marking": "1/3 of the question marks per wrong answer",
+     "languages": [
+      "English"
+     ]
+    },
+    {
+     "name": "General Knowledge",
+     "questions": null,
+     "marks": 100,
+     "duration_minutes": 120,
+     "negative_marking": "1/3 of the question marks per wrong answer",
+     "languages": [
+      "English",
+      "Hindi"
+     ]
+    },
+    {
+     "name": "Elementary Mathematics (not for OTA)",
+     "questions": null,
+     "marks": 100,
+     "duration_minutes": 120,
+     "negative_marking": "1/3 of the question marks per wrong answer",
+     "languages": [
+      "English",
+      "Hindi"
+     ]
+    }
+   ],
+   "subject_map": {
+    "Mathematics": "Arithmetic, number theory, algebra, trigonometry, geometry, mensuration, statistics",
+    "Physics": "Everyday science (GK)",
+    "Chemistry": "Everyday science (GK)",
+    "Biology": "Everyday science (GK)",
+    "History": "Indian history",
+    "Geography": "Geography",
+    "Civics": null,
+    "Economics": null
+   },
+   "other_topics": [
+    "Current events",
+    "English"
+   ]
+  },
+  {
+   "exam_id": "upsc_capf_ac",
+   "name": "UPSC CAPF (Assistant Commandants)",
+   "cycle": 2026,
+   "status": "verified_with_note",
+   "source": [
+    "https://www.upsc.gov.in/uploads/2026/07/ExamNotifi_CAPF_AC_Exam_2026_Eng_20022026.pdf"
+   ],
+   "papers": [
+    {
+     "name": "I: General Ability and Intelligence",
+     "questions": null,
+     "marks": 250,
+     "duration_minutes": 120,
+     "negative_marking": "1/3 of the question marks per wrong answer",
+     "languages": [
+      "English",
+      "Hindi"
+     ]
+    },
+    {
+     "name": "II: General Studies, Essay and Comprehension (descriptive)",
+     "questions": null,
+     "marks": 200,
+     "duration_minutes": 180,
+     "negative_marking": null,
+     "languages": [
+      "essay English/Hindi",
+      "rest English"
+     ]
+    }
+   ],
+   "subject_map": {
+    "Mathematics": "Quantitative aptitude, data interpretation",
+    "Physics": "General science",
+    "Chemistry": "General science",
+    "Biology": "General science, biotechnology, environment",
+    "History": "History of India",
+    "Geography": "Indian and world geography",
+    "Civics": "Indian polity",
+    "Economics": "Indian economy"
+   },
+   "other_topics": [
+    "Current events",
+    "Logical reasoning"
+   ]
+  },
+  {
+   "exam_id": "ctet",
+   "name": "CTET (Sept 2026 bulletin)",
+   "cycle": 2026,
+   "status": "verified",
+   "source": [
+    "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/05/202605111250310617.pdf"
+   ],
+   "papers": [
+    {
+     "name": "Paper I (Classes I-V)",
+     "questions": 150,
+     "marks": 150,
+     "duration_minutes": 150,
+     "negative_marking": "none",
+     "languages": [
+      "bilingual English/Hindi main paper",
+      "Tamil offered as a language option (code 17)"
+     ]
+    },
+    {
+     "name": "Paper II (Classes VI-VIII)",
+     "questions": 150,
+     "marks": 150,
+     "duration_minutes": 150,
+     "negative_marking": "none",
+     "languages": [
+      "bilingual English/Hindi main paper",
+      "Tamil offered as a language option (code 17)"
+     ]
+    }
+   ],
+   "subject_map": {
+    "Mathematics": "Paper I: 30 q; Paper II: 30 q (number system, algebra, geometry, mensuration, data handling)",
+    "Physics": "Paper II Science (30 q): electricity, magnets, motion, natural phenomena",
+    "Chemistry": "Paper II Science: materials",
+    "Biology": "Paper II Science: food, world of the living",
+    "History": "Paper II Social Studies (60 q)",
+    "Geography": "Paper II Social Studies",
+    "Civics": "Paper II Social Studies: Social and Political Life",
+    "Economics": null
+   },
+   "other_topics": [
+    "Child Development and Pedagogy",
+    "Language I",
+    "Language II",
+    "Environmental Studies (Paper I)"
+   ]
+  },
+  {
+   "exam_id": "rrb_ntpc_ug",
+   "name": "RRB NTPC (CEN 06/2024)",
+   "cycle": 2024,
+   "status": "verified_one_CEN_only",
+   "source": [
+    "https://www.rrbcdg.gov.in/uploads/2024/06-NTPCUG/Detailed%20CEN%2006-2024%20NTPC.pdf"
+   ],
+   "papers": [
+    {
+     "name": "CBT-1",
+     "questions": 100,
+     "marks": 100,
+     "duration_minutes": 90,
+     "negative_marking": "1/3 mark per wrong answer",
+     "languages": [
+      "English",
+      "Tamil",
+      "other regional languages"
+     ]
+    },
+    {
+     "name": "CBT-2",
+     "questions": 120,
+     "marks": 120,
+     "duration_minutes": 90,
+     "negative_marking": "1/3 mark per wrong answer",
+     "languages": [
+      "English",
+      "Tamil",
+      "other regional languages"
+     ]
+    }
+   ],
+   "subject_map": {
+    "Mathematics": "CBT-1 30 q, CBT-2 35 q",
+    "Physics": "General Awareness: science and technology",
+    "Chemistry": "General Awareness: science and technology",
+    "Biology": "General Awareness: science and technology",
+    "History": "General Awareness",
+    "Geography": "General Awareness",
+    "Civics": "General Awareness: polity",
+    "Economics": "General Awareness: economy"
+   },
+   "other_topics": [
+    "General Intelligence and Reasoning",
+    "Current affairs"
+   ]
+  },
+  {
+   "exam_id": "ibps_po",
+   "name": "IBPS PO/MT (CRP-XVI)",
+   "cycle": 2026,
+   "status": "verified",
+   "source": [
+    "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf"
+   ],
+   "papers": [
+    {
+     "name": "Preliminary",
+     "questions": 100,
+     "marks": 100,
+     "duration_minutes": 60,
+     "negative_marking": "0.25 of the question marks",
+     "languages": [
+      "English",
+      "Hindi"
+     ]
+    },
+    {
+     "name": "Main objective",
+     "questions": 170,
+     "marks": 200,
+     "duration_minutes": 160,
+     "negative_marking": "0.25 of the question marks",
+     "languages": [
+      "English",
+      "Hindi"
+     ]
+    },
+    {
+     "name": "Main descriptive (English)",
+     "questions": 2,
+     "marks": 25,
+     "duration_minutes": 30,
+     "negative_marking": null,
+     "languages": [
+      "English"
+     ]
+    }
+   ],
+   "subject_map": {
+    "Mathematics": "Quantitative Aptitude; Data Analysis and Interpretation",
+    "Physics": null,
+    "Chemistry": null,
+    "Biology": null,
+    "History": null,
+    "Geography": null,
+    "Civics": null,
+    "Economics": "General/Economy/Banking/Financial Awareness"
+   },
+   "other_topics": [
+    "English",
+    "Reasoning"
+   ]
+  }
+ ],
+ "unverified": [
+  {
+   "exam_id": "tnpsc_group1",
+   "name": "TNPSC Group I",
+   "status": "not_verified",
+   "reason": "tnpsc.gov.in fetch refused (robots.txt unreadable)"
+  },
+  {
+   "exam_id": "tnpsc_group2_2a",
+   "name": "TNPSC Group II/IIA",
+   "status": "not_verified",
+   "reason": "Same; syllabus URL: https://tnpsc.gov.in/static_pdf/syllabus/final_g2_2a_syll_english.pdf"
+  },
+  {
+   "exam_id": "tnpsc_group4",
+   "name": "TNPSC Group IV",
+   "status": "not_verified",
+   "reason": "Same; syllabus URL: https://tnpsc.gov.in/static_pdf/syllabus/final_g4_syll_english.pdf"
+  },
+  {
+   "exam_id": "ssc_cgl",
+   "name": "SSC CGL",
+   "status": "not_verified",
+   "reason": "ssc.gov.in fetch refused; notice URL: https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2025.pdf"
+  },
+  {
+   "exam_id": "ssc_chsl",
+   "name": "SSC CHSL",
+   "status": "not_verified",
+   "reason": "Same; notice URL: https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsl_2026.pdf"
+  },
+  {
+   "exam_id": "ssc_mts",
+   "name": "SSC MTS",
+   "status": "not_verified",
+   "reason": "Same; notice URL: https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_mts_2025.pdf"
+  },
+  {
+   "exam_id": "sbi_po",
+   "name": "SBI PO",
+   "status": "not_verified",
+   "reason": "Current advertisement fetch failed; the careers page text is outdated and was not used"
+  },
+  {
+   "exam_id": "tnusrb_si",
+   "name": "TNUSRB SI",
+   "status": "not_verified",
+   "reason": "Fetch refused; syllabus URL: https://www.tnusrb.tn.gov.in/pdfs/SI_2025_Syllabus.pdf"
+  },
+  {
+   "exam_id": "tnusrb_constable",
+   "name": "TNUSRB Constable",
+   "status": "not_verified",
+   "reason": "Not fetched"
+  },
+  {
+   "exam_id": "tn_trb_tet",
+   "name": "TNTET / TN TRB",
+   "status": "not_verified",
+   "reason": "Fetch refused"
+  },
+  {
+   "exam_id": "state_psc_other",
+   "name": "State PSCs other than TNPSC",
+   "status": "not_verified",
+   "reason": "Not researched"
+  },
+  {
+   "exam_id": "defence_other",
+   "name": "Agniveer, AFCAT and other non-UPSC defence",
+   "status": "not_verified",
+   "reason": "Not researched"
+  },
+  {
+   "exam_id": "rrb_other",
+   "name": "RRB Group D, ALP, JE, Technician",
+   "status": "not_verified",
+   "reason": "Not extracted"
+  }
+ ]
+}

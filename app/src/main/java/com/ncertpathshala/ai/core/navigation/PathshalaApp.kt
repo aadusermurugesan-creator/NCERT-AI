@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -27,8 +28,16 @@ import androidx.navigation.compose.rememberNavController
 import com.ncertpathshala.ai.R
 import com.ncertpathshala.ai.core.common.LoadingState
 import com.ncertpathshala.ai.domain.model.AppSettings
+import com.ncertpathshala.ai.feature.activity.ActivityLogViewModel
+import com.ncertpathshala.ai.feature.activity.TrackStudyTime
 import com.ncertpathshala.ai.feature.onboarding.OnboardingScreen
 import com.ncertpathshala.ai.feature.profile.AccountUiState
+
+/** Time on these screens counts towards the daily target. */
+private val STUDY_ROUTES = setOf(
+    Routes.CHAPTER, Routes.CONTENT, Routes.SECTION, Routes.QUIZ, Routes.EXAM, Routes.AI_PRACTICE,
+    Routes.AI_ASSISTANT, Routes.AUDIO_QUIZ, Routes.PLAYER,
+)
 
 /** Root layout: onboarding on first launch, then bottom navigation and the graph. */
 @Composable
@@ -40,6 +49,8 @@ fun PathshalaApp(
     onUpdateSettings: ((AppSettings) -> AppSettings) -> Unit,
     account: AccountUiState,
     onSignOut: () -> Unit,
+    onConfirmSignOut: () -> Unit,
+    onCancelSignOut: () -> Unit,
     onRetrySync: () -> Unit,
 ) {
     // The tag lets UI tests confirm which theme is applied.
@@ -58,6 +69,8 @@ fun PathshalaApp(
                 onUpdateSettings = onUpdateSettings,
                 account = account,
                 onSignOut = onSignOut,
+                onConfirmSignOut = onConfirmSignOut,
+                onCancelSignOut = onCancelSignOut,
                 onRetrySync = onRetrySync,
             )
         }
@@ -73,9 +86,13 @@ private fun MainScaffold(
     onUpdateSettings: ((AppSettings) -> AppSettings) -> Unit,
     account: AccountUiState,
     onSignOut: () -> Unit,
+    onConfirmSignOut: () -> Unit,
+    onCancelSignOut: () -> Unit,
     onRetrySync: () -> Unit,
     navController: NavHostController = rememberNavController(),
 ) {
+    // Outside the NavHost, so it belongs to the activity and outlives every screen.
+    val log: ActivityLogViewModel = hiltViewModel()
     val settingsState = rememberUpdatedState(settings)
     val accountState = rememberUpdatedState(account)
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -87,6 +104,8 @@ private fun MainScaffold(
             selectedTab = checkNotNull(currentRoute)
         }
     }
+
+    TrackStudyTime(studying = currentRoute in STUDY_ROUTES, onTime = log::addStudyTime)
 
     val snackbarHostState = remember { SnackbarHostState() }
     val saveError = stringResource(R.string.error_save)
@@ -121,7 +140,8 @@ private fun MainScaffold(
                 settingsState = settingsState,
                 onUpdateSettings = onUpdateSettings,
                 accountState = accountState,
-                onSignOut = onSignOut,
+                signOut = SignOutActions(onSignOut, onConfirmSignOut, onCancelSignOut),
+                log = log,
                 onRetrySync = onRetrySync,
                 onOpenTab = { destination ->
                     navController.openTab(destination, reselected = false)

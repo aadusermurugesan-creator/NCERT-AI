@@ -1,6 +1,8 @@
 package com.ncertpathshala.ai.feature.profile
 
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,6 +32,8 @@ fun ProfileScreen(
     account: AccountUiState,
     onUpdateSettings: ((AppSettings) -> AppSettings) -> Unit,
     onSignOut: () -> Unit,
+    onConfirmSignOut: () -> Unit,
+    onCancelSignOut: () -> Unit,
     onRetrySync: () -> Unit,
     onOpen: (String) -> Unit,
 ) {
@@ -37,11 +41,15 @@ fun ProfileScreen(
     var name by rememberSaveable(settings.studentName) { mutableStateOf(settings.studentName) }
     val signedIn = account.auth as? AuthState.SignedIn
 
+    SignOutDialog(account.signOut, onConfirmSignOut, onCancelSignOut)
+
     ScreenColumn(stringResource(R.string.nav_profile), "screen_profile") {
         if (signedIn == null) {
             Text(stringResource(R.string.profile_not_signed_in))
         } else {
-            AccountCard(signedIn.email, account.sync, onSignOut, onRetrySync)
+            // A failure of either sync is shown, and one retry repeats both.
+            val status = if (account.studySync == SyncStatus.FAILED) SyncStatus.FAILED else account.sync
+            AccountCard(signedIn.email, status, onSignOut, onRetrySync)
         }
         OutlinedTextField(
             value = name,
@@ -123,4 +131,41 @@ private fun AccountCard(
             modifier = Modifier.testTag("profile_sign_out"),
         )
     }
+}
+
+/** Nothing is removed until the student confirms here. */
+@Composable
+internal fun SignOutDialog(step: SignOutStep, onConfirm: () -> Unit, onCancel: () -> Unit) {
+    if (step == SignOutStep.None) return
+    val message = when (step) {
+        is SignOutStep.Confirm -> if (step.unsynced == 0) {
+            stringResource(R.string.sign_out_confirm)
+        } else {
+            stringResource(R.string.sign_out_confirm_pending, step.unsynced)
+        }
+
+        is SignOutStep.Unsaved -> stringResource(R.string.sign_out_unsaved, step.unsynced)
+        SignOutStep.Saving, SignOutStep.None -> stringResource(R.string.sign_out_saving)
+    }
+    AlertDialog(
+        onDismissRequest = onCancel,
+        title = { Text(stringResource(R.string.sign_out_title)) },
+        text = { Text(message) },
+        confirmButton = {
+            if (step != SignOutStep.Saving) {
+                TextButton(onClick = onConfirm, modifier = Modifier.testTag("sign_out_confirm")) {
+                    Text(
+                        stringResource(
+                            if (step is SignOutStep.Unsaved) R.string.sign_out_anyway else R.string.profile_sign_out,
+                        ),
+                    )
+                }
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onCancel, modifier = Modifier.testTag("sign_out_cancel")) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
 }

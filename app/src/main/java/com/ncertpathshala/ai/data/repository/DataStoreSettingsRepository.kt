@@ -39,6 +39,7 @@ private object Keys {
     val LAST_CLASS = intPreferencesKey("last_class")
     val LAST_SUBJECT = stringPreferencesKey("last_subject")
     val ACCOUNT_UID = stringPreferencesKey("account_uid")
+    val DEVICE_ID = stringPreferencesKey("device_id")
 }
 
 /** Stores [AppSettings] in Preferences DataStore. */
@@ -77,6 +78,7 @@ class DataStoreSettingsRepository @Inject constructor(
                 null
             },
             accountUid = this[Keys.ACCOUNT_UID],
+            deviceId = this[Keys.DEVICE_ID] ?: defaults.deviceId,
         )
     }
 
@@ -87,6 +89,7 @@ class DataStoreSettingsRepository @Inject constructor(
         this[Keys.DAILY_TARGET] = settings.dailyTargetMinutes
         this[Keys.PLAYBACK_SPEED] = settings.playbackSpeed
         this[Keys.BOOKMARKS] = settings.bookmarkedTopicIds
+        this[Keys.DEVICE_ID] = settings.deviceId
         val preferredClass = settings.preferredClass
         if (preferredClass == null) {
             remove(Keys.PREFERRED_CLASS)

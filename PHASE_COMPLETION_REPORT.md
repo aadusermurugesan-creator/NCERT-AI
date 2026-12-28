@@ -100,3 +100,18 @@ Verified only with mocks: secure invocation logic, JSON parsing, invalid output,
 3. Spoken multiple-choice quiz with a safety notice.
 
 No audio has been generated or played.
+
+## Phase 8: implemented, not verified
+1. Chapter, subject, full syllabus and daily tests, and practice tests with 13 examination paper patterns from docs/pyq (source and check date shown).
+2. Timer, question palette, previous and next, mark for review, clear, confirmed submit, review with explanations.
+3. Configurable marks and negative marking for custom tests, computed with exact fractions.
+4. Attempts stored in Room on every change; time is recomputed from device clocks after process death.
+5. Previous-year screen with links to official pages only, showing how each was checked. No question text and no PYQ test.
+
+## Phase 9: implemented, not verified
+1. Dashboard from stored activity only: lessons, attempts, accuracy, subjects, chapters, weak and strong, daily time, seven days, mock scores.
+2. Rule-based suggestions (not an AI model): weak chapters, revisits, today's target, revision audio playlist.
+3. Offline-first sync of bookmarks, completion, notes, results and study time to the student's own documents, with rules and tests.
+4. Sign-out confirmation.
+
+Database version 4, with a migration from 3 that queues existing bookmarks, completion and notes for upload.

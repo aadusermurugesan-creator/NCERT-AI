@@ -3,6 +3,10 @@ package com.ncertpathshala.ai.di
 import com.ncertpathshala.ai.data.repository.DataStoreSettingsRepository
 import com.ncertpathshala.ai.data.repository.RoomContentRepository
 import com.ncertpathshala.ai.data.repository.RoomCurriculumRepository
+import com.ncertpathshala.ai.data.repository.RoomExamRepository
+import com.ncertpathshala.ai.domain.repository.ActivityRepository
+import com.ncertpathshala.ai.domain.repository.ExamRepository
+import com.ncertpathshala.ai.domain.sync.LocalStudyData
 import com.ncertpathshala.ai.data.repository.RoomStudyRepository
 import com.ncertpathshala.ai.domain.repository.ContentRepository
 import com.ncertpathshala.ai.domain.repository.CurriculumRepository
@@ -28,6 +32,15 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindPersonalDataStore(implementation: RoomStudyRepository): PersonalDataStore
+
+    @Binds
+    abstract fun bindActivityRepository(implementation: RoomStudyRepository): ActivityRepository
+
+    @Binds
+    abstract fun bindLocalStudyData(implementation: RoomStudyRepository): LocalStudyData
+
+    @Binds
+    abstract fun bindExamRepository(implementation: RoomExamRepository): ExamRepository
 
     @Binds
     abstract fun bindSettingsRepository(implementation: DataStoreSettingsRepository): SettingsRepository

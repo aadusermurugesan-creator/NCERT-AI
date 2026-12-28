@@ -16,8 +16,8 @@ import com.ncertpathshala.ai.core.common.LoadingState
 import com.ncertpathshala.ai.core.common.PrimaryButton
 import com.ncertpathshala.ai.core.common.ScreenColumn
 import com.ncertpathshala.ai.domain.model.ChapterItem
-import com.ncertpathshala.ai.domain.model.Score
 import com.ncertpathshala.ai.feature.practice.McqPracticeScreen
+import com.ncertpathshala.ai.feature.practice.QuizRun
 
 /** Pick a chapter, then practise its reviewed AI questions. */
 @Composable
@@ -25,7 +25,7 @@ fun AiPracticeScreen(
     chapters: List<ChapterItem>,
     state: AiPracticeState,
     onSelectChapter: (String) -> Unit,
-    onFinished: (Score) -> Unit,
+    onFinished: (QuizRun) -> Unit,
     onBack: () -> Unit,
 ) {
     var started by rememberSaveable(state.chapterId) { mutableStateOf(false) }
