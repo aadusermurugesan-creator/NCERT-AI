@@ -4562,6 +4562,13 @@
           "en": "Product or feature",
           "ta": "விளைபொருள்/சிறப்பு"
          }
+        },
+        {
+         "id": "wh11_c2_v4_h2",
+         "title": {
+          "en": "Type of activity",
+          "ta": "தொழில் வகை"
+         }
         }
        ],
        "items": [
@@ -4577,6 +4584,13 @@
            "title": {
             "en": "Best wines",
             "ta": "சிறந்த மது"
+           }
+          },
+          {
+           "id": "wh11_c2_v4_r1c2",
+           "title": {
+            "en": "Vine growing",
+            "ta": "திராட்சை வளர்ப்பு"
            }
           }
          ]
@@ -4594,6 +4608,13 @@
             "en": "Wheat sent to Rome",
             "ta": "ரோமுக்குக் கோதுமை"
            }
+          },
+          {
+           "id": "wh11_c2_v4_r2c2",
+           "title": {
+            "en": "Grain farming",
+            "ta": "தானிய வேளாண்மை"
+           }
           }
          ]
         },
@@ -4610,6 +4631,13 @@
             "en": "Olive oil",
             "ta": "ஒலிவ எண்ணெய்"
            }
+          },
+          {
+           "id": "wh11_c2_v4_r3c2",
+           "title": {
+            "en": "Olive growing",
+            "ta": "ஒலிவ வளர்ப்பு"
+           }
           }
          ]
         },
@@ -4625,6 +4653,13 @@
            "title": {
             "en": "Semi-nomadic herding",
             "ta": "அரை நாடோடி மேய்ப்பு"
+           }
+          },
+          {
+           "id": "wh11_c2_v4_r4c2",
+           "title": {
+            "en": "Animal herding",
+            "ta": "கால்நடை மேய்ப்பு"
            }
           }
          ]
