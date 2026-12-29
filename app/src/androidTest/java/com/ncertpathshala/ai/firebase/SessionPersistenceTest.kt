@@ -28,15 +28,27 @@ class SessionPersistenceTest {
             "sign_in" -> runBlocking {
                 auth.signOut()
                 assertEquals(AuthResult.Success, auth.register(newEmail(), PASSWORD))
+                waitForSessionWrite()
             }
 
             "verify_then_sign_out" -> {
-                assertTrue(auth.currentState is AuthState.SignedIn)
+                assertTrue("The session was not restored", auth.currentState is AuthState.SignedIn)
                 auth.signOut()
+                waitForSessionWrite()
             }
 
             "verify_signed_out" -> assertEquals(AuthState.SignedOut, auth.currentState)
             else -> throw AssertionError("Unknown step $step")
         }
+    }
+
+    /**
+     * The SDK saves the session in the background, and the test process is killed
+     * as soon as the test returns. Give the write time to reach disk.
+     */
+    private fun waitForSessionWrite() = Thread.sleep(SESSION_WRITE_MILLIS)
+
+    private companion object {
+        const val SESSION_WRITE_MILLIS = 3_000L
     }
 }
