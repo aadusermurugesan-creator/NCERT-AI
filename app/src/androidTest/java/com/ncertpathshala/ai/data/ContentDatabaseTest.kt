@@ -35,7 +35,7 @@ private class MemorySettings(initial: AppSettings) : SettingsRepository {
 }
 
 /** Topics in all bundled packs: 2 in the sample and 26 in the history study aid. */
-private const val TOPIC_COUNT = 28
+private const val TOPIC_COUNT = 29
 
 /** The real database, bundled packs and repositories, using a separate database file. */
 @RunWith(AndroidJUnit4::class)
@@ -98,7 +98,8 @@ class ContentDatabaseTest {
         assertTrue(checkNotNull(content.observeChapter("wh11_c7").first()).hasVisuals)
 
         val visuals = content.observeVisuals("wh11_c7").first()
-        val comparison = visuals.single { it.type == VisualType.COMPARISON }
+        val comparison = visuals.single { it.id == "wh11_c7_v1" }
+        assertEquals(VisualType.COMPARISON, comparison.type)
         assertEquals(listOf("Japan", "China"), comparison.columns.map { it.en })
         assertTrue(comparison.items.all { it.cells.size == 2 })
         val timeline = visuals.first { it.type == VisualType.TIMELINE }
