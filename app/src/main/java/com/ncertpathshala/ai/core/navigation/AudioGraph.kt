@@ -22,6 +22,8 @@ import com.ncertpathshala.ai.feature.audio.PlayRequest
 import com.ncertpathshala.ai.feature.audio.PlayerScreen
 import com.ncertpathshala.ai.feature.audio.PlayerViewModel
 import com.ncertpathshala.ai.feature.audio.Selection
+import com.ncertpathshala.ai.feature.reader.PdfReaderScreen
+import com.ncertpathshala.ai.feature.reader.PdfReaderViewModel
 
 /** The language of the screen, as a content language code. */
 @Composable
@@ -83,7 +85,21 @@ internal fun NavGraphBuilder.audioGraph(
             onOpenQuiz = { open(Routes.AUDIO_QUIZ) },
             onOpenPlayer = { open(Routes.PLAYER) },
             onOpenDownloads = { open(Routes.DOWNLOADS) },
+            onOpenPdfReader = { open(Routes.PDF_READER) },
             onOpenLibrary = { open(Routes.AUDIO_LIBRARY) },
+        )
+    }
+    composable(Routes.PDF_READER) {
+        val viewModel: PdfReaderViewModel = hiltViewModel()
+        val state by viewModel.state.collectAsStateWithLifecycle()
+        PdfReaderScreen(
+            state = state,
+            onOpen = viewModel::open,
+            onPlay = viewModel::play,
+            onPause = viewModel::pause,
+            onPage = viewModel::goToPage,
+            onSpeed = viewModel::setSpeed,
+            onBack = back,
         )
     }
     composable(Routes.PLAYER) {

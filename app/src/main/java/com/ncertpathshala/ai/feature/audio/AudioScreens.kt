@@ -58,6 +58,7 @@ fun ListenScreen(
     onOpenPlayer: () -> Unit,
     onOpenDownloads: () -> Unit,
     onOpenLibrary: () -> Unit,
+    onOpenPdfReader: () -> Unit,
 ) {
     ScreenColumn(stringResource(R.string.listen_title), "screen_listen") {
         Text(stringResource(R.string.audio_driving_note), style = MaterialTheme.typography.bodySmall)
@@ -67,6 +68,11 @@ fun ListenScreen(
             label = { stringResource(languageLabel(it)) },
             tag = { "audio_language_$it" },
             onSelect = onSelectLanguage,
+        )
+        SecondaryButton(
+            text = stringResource(R.string.pdf_title),
+            onClick = onOpenPdfReader,
+            modifier = Modifier.testTag("listen_pdf"),
         )
         SectionCard(stringResource(R.string.ai_choose_chapter)) {
             ChipGroup(

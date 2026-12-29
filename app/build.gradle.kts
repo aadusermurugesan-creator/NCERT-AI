@@ -89,6 +89,7 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler)
     implementation(libs.serialization.json)
+    implementation(libs.pdfbox.android)
 
     implementation(libs.hilt.android)
     implementation(libs.androidx.hilt.viewmodel.compose)

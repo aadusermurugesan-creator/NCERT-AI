@@ -15,6 +15,7 @@ object Routes {
     const val SETTINGS = "settings"
     const val BOOKMARKS = "bookmarks"
     const val DOWNLOADS = "downloads"
+    const val PDF_READER = "pdf_reader"
     const val ANALYTICS = "analytics"
     const val AI_ASSISTANT = "ai_assistant"
     const val PYQ = "pyq"

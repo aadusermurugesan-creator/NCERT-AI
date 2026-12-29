@@ -106,12 +106,18 @@ class TtsEngine @Inject constructor(@ApplicationContext private val context: Con
     }
 
     /** Speaks aloud, for the audio quiz. */
-    fun speaker(language: String) = QuizSpeaker { text ->
+    fun speaker(language: String, rate: Float = 1f) = QuizSpeaker { text ->
         mutex.withLock {
             val tts = engine()
             tts.useLanguage(language)
-            splitForSpeech(text, TextToSpeech.getMaxSpeechInputLength()).forEach { piece ->
-                awaitUtterance { id -> tts.speak(piece, TextToSpeech.QUEUE_FLUSH, Bundle(), id) }
+            tts.setSpeechRate(rate)
+            try {
+                splitForSpeech(text, TextToSpeech.getMaxSpeechInputLength()).forEach { piece ->
+                    awaitUtterance { id -> tts.speak(piece, TextToSpeech.QUEUE_FLUSH, Bundle(), id) }
+                }
+            } finally {
+                // The engine is shared, and lesson audio is generated at normal speed.
+                tts.setSpeechRate(1f)
             }
         }
     }

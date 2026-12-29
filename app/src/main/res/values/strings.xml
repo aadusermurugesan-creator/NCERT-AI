@@ -399,4 +399,17 @@
     <string name="visual_concept_map">Concept map</string>
     <string name="visual_comparison">Comparison</string>
     <string name="visual_step">Step %1$d</string>
+    <string name="pdf_title">Read a PDF aloud</string>
+    <string name="pdf_hint">Your file stays on this phone. Scanned pages cannot be read yet. Keep the app open while it reads.</string>
+    <string name="pdf_choose">Choose PDF</string>
+    <string name="pdf_page">Page %1$d of %2$d</string>
+    <string name="pdf_pause">Pause</string>
+    <string name="pdf_previous">Previous page</string>
+    <string name="pdf_next">Next page</string>
+    <string name="pdf_blank_page">This page has no readable text.</string>
+    <string name="pdf_no_text">No text was found. This looks like a scanned PDF.</string>
+    <string name="pdf_open_failed">This PDF could not be opened. It may be damaged or password protected.</string>
+    <string name="pdf_too_large">This PDF is too large for this phone. Try one chapter.</string>
+    <string name="pdf_voice_missing">Install the English or Tamil voice in your phone\'s text-to-speech settings.</string>
+    <string name="pdf_speech_failed">The phone could not read this aloud. Try again.</string>
 </resources>
